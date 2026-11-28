@@ -1,0 +1,212 @@
+<!-- ... existing code ... -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kegel Trainer">
+    <meta name="theme-color" id="theme-color-meta" content="#F6F5F0">
+    <title>Kegel Trainer</title>
+
+    <!-- PWA Web-App-Manifest für echten Offline-Betrieb -->
+    <link rel="manifest" href="./manifest.json">
+
+    <!-- Dynamisch per Offscreen-Canvas generiertes 180x180 PNG iOS-Icon & SVG-Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" id="apple-touch-icon" href="">
+    <link rel="icon" type="image/svg+xml" id="favicon-svg" href="">
+<!-- ... existing code ... -->
+        .header-sub {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        .offline-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: var(--phase-pulse-bg);
+            color: var(--phase-pulse);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background-color: var(--text-muted);
+        }
+        .status-dot.active { background-color: var(--primary); }
+        .status-dot.warn { background-color: var(--phase-pulse); }
+
+        .pwa-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 8px;
+            font-size: 12.5px;
+        }
+        .pwa-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+<!-- ... existing code ... -->
+        <header class="app-header">
+            <div>
+                <p id="hdr-kicker" class="kicker">Beckenbodentraining</p>
+                <h1 id="hdr-title" class="header-title">Willkommen zurück</h1>
+                <p id="hdr-sub" class="header-sub">Beginnen Sie Ihr Training</p>
+                <div id="offline-chip" class="offline-chip hidden">
+                    <span class="status-dot warn"></span>
+                    <span>Offline-Modus aktiv</span>
+                </div>
+            </div>
+            <div class="header-actions">
+<!-- ... existing code ... -->
+                <div class="tile-box" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                    <div>
+                        <p style="font-size:14px; font-weight:700;">Peripheres Licht-Signal</p>
+                        <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Sanftes Rand-Leuchten bei Phasenwechsel</p>
+                    </div>
+                    <button id="sw-light" onclick="toggleSetting('lightSignalEnabled')" class="switch" aria-label="Licht-Signal umschalten">
+                        <span class="switch-knob"></span>
+                    </button>
+                </div>
+
+                <!-- Sektion: Offline-Betrieb (PWA) -->
+                <div class="tile-box">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <p style="font-size:14px; font-weight:700;">Offline-Betrieb (PWA)</p>
+                        <span id="net-status" class="pill" style="background:var(--bg-card); color:var(--text-muted); font-size:11px;">Online</span>
+                    </div>
+                    <div class="pwa-row">
+                        <span class="pwa-badge">
+                            <span id="pwa-dot" class="status-dot"></span>
+                            <span id="pwa-status">Wird geprüft...</span>
+                        </span>
+                    </div>
+                    <button id="btn-sw-update" onclick="updateServiceWorkerCache()" class="ctrl-btn" style="width:100%; min-height:42px; margin-top:12px; border-radius:12px; background:var(--bg-card); font-size:13px;">
+                        Cache aktualisieren
+                    </button>
+                    <p id="sw-update-msg" class="hidden" style="font-size:11.5px; font-weight:700; color:var(--primary); text-align:center; margin-top:8px;"></p>
+                </div>
+
+                <button id="btn-reset" onclick="handleResetData()" style="width:100%; min-height:46px; border-radius:14px; border:1px solid var(--goal); color:var(--goal); font-size:13px; font-weight:700;">
+<!-- ... existing code ... -->
+            // Aufbau (4–6)
+            { id: 4,  group: 'Aufbau',          title: 'Aufbau – Level 4',              contractSec: 6,  restSec: 6,  reps: 10, sets: 2, setRestSec: 15, pulses: 0,  pulseSec: 1.0 },
+            { id: 5,  group: 'Aufbau',          title: 'Aufbau – Level 5',              contractSec: 8,  restSec: 8,  reps: 10, sets: 2, setRestSec: 15, pulses: 6,  pulseSec: 1.0 },
+            { id: 6,  group: 'Aufbau',          title: 'Aufbau – Level 6',              contractSec: 10, restSec: 6,  reps: 10, sets: 2, setRestSec: 15, pulses: 8,  pulseSec: 1.0 },
+            // Fortgeschritten (7–8)
+            { id: 7,  group: 'Fortgeschritten', title: 'Fortgeschritten – Level 7',     contractSec: 12, restSec: 6,  reps: 10, sets: 2, setRestSec: 15, pulses: 10, pulseSec: 0.9 },
+            { id: 8,  group: 'Fortgeschritten', title: 'Fortgeschritten – Level 8',     contractSec: 15, restSec: 8,  reps: 10, sets: 2, setRestSec: 15, pulses: 10, pulseSec: 0.9 },
+<!-- ... existing code ... -->
+            document.getElementById('ios-vib-note').classList.toggle('hidden', isVibrationSupported());
+            renderPwaStatus();
+            resetStep = false;
+            document.getElementById('btn-reset').textContent = 'Trainingsdaten zurücksetzen';
+            document.getElementById('reset-msg').classList.add('hidden');
+        }
+<!-- ... existing code ... -->
+        // =========================================================================
+        // 8. PWA SERVICE WORKER & OFFLINE-STATUS
+        // =========================================================================
+        let swRegistration = null;
+        let swState = 'preview'; // 'active' | 'installing' | 'preview'
+
+        function renderPwaStatus() {
+            const online = navigator.onLine;
+            const chip = document.getElementById('offline-chip');
+            if (chip) chip.classList.toggle('hidden', online);
+
+            const netEl = document.getElementById('net-status');
+            if (netEl) {
+                netEl.textContent = online ? 'Online' : 'Offline';
+                netEl.style.color = online ? 'var(--primary)' : 'var(--phase-pulse)';
+                netEl.style.background = online ? 'var(--primary-tint)' : 'var(--phase-pulse-bg)';
+            }
+
+            const dot = document.getElementById('pwa-dot');
+            const st = document.getElementById('pwa-status');
+            if (!dot || !st) return;
+
+            dot.classList.remove('active', 'warn');
+            if (swState === 'active') {
+                dot.classList.add('active');
+                st.textContent = 'Aktiv & Offline-bereit';
+            } else if (swState === 'installing') {
+                dot.classList.add('warn');
+                st.textContent = 'Wird aktiviert...';
+            } else {
+                st.textContent = 'Nur über HTTPS-Hosting aktiv (Vorschau)';
+            }
+        }
+
+        async function registerServiceWorker() {
+            const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+            if (!('serviceWorker' in navigator) || !isHttp) {
+                swState = 'preview';
+                renderPwaStatus();
+                return;
+            }
+            try {
+                swState = 'installing';
+                renderPwaStatus();
+                swRegistration = await navigator.serviceWorker.register('./sw.js');
+                if (swRegistration.active || navigator.serviceWorker.controller) {
+                    swState = 'active';
+                } else {
+                    const worker = swRegistration.installing || swRegistration.waiting;
+                    if (worker) {
+                        worker.addEventListener('statechange', () => {
+                            if (worker.state === 'activated') {
+                                swState = 'active';
+                                renderPwaStatus();
+                            }
+                        });
+                    }
+                }
+            } catch (e) {
+                swState = 'preview';
+            }
+            renderPwaStatus();
+        }
+
+        async function updateServiceWorkerCache() {
+            const msg = document.getElementById('sw-update-msg');
+            msg.classList.remove('hidden');
+            if (!swRegistration) {
+                msg.textContent = 'Kein aktiver Service Worker in dieser Umgebung.';
+                setTimeout(() => msg.classList.add('hidden'), 3000);
+                return;
+            }
+            try {
+                msg.textContent = 'Suche nach Updates...';
+                await swRegistration.update();
+                msg.textContent = 'Cache ist auf dem neuesten Stand.';
+            } catch (e) {
+                msg.textContent = 'Update im Offline-Modus nicht möglich.';
+            }
+            setTimeout(() => msg.classList.add('hidden'), 3000);
+        }
+
+        window.addEventListener('online', renderPwaStatus);
+        window.addEventListener('offline', renderPwaStatus);
+
+        // Start
+        window.addEventListener('DOMContentLoaded', () => {
+            applyTheme(appState.theme);
+            updateDashboard();
+            renderPwaStatus();
+            registerServiceWorker();
+        });
+    </script>
+</body>
+</html>
