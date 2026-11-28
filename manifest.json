@@ -1,7 +1,7 @@
 {
   "name": "Fokus Timer",
   "short_name": "Fokus Timer",
-  "description": "Diskreter Trainings- und Fokus-Timer mit Intensitäts-Graph, Level-Fortschritt und Offline-Betrieb",
+  "description": "Diskreter Trainings- und Fokus-Timer mit Licht-Fahrstuhl, Stufen-Graph, Inkognito-Modus und Offline-Betrieb",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
