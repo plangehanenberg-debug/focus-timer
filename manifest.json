@@ -1,12 +1,12 @@
 {
-  "name": "Kegel Trainer – Beckenboden",
-  "short_name": "Kegel Trainer",
-  "description": "Eigenständige Beckenbodentraining-App mit 10 Stufen, eigenem Workout-Planer und Offline-Betrieb.",
+  "name": "Fokus Timer",
+  "short_name": "Fokus Timer",
+  "description": "Diskreter Trainings- und Fokus-Timer mit Offline-Betrieb",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F6F5F0",
-  "theme_color": "#2D7D6E",
+  "background_color": "#F6F7F5",
+  "theme_color": "#2A7B6F",
   "lang": "de"
 }
