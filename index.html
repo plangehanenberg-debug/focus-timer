@@ -1946,4 +1946,737 @@
             playNote(isClear ? 349.23 : 329.63, 0.11, 0.32);
           } else if (type === 'pulse') {
             playNote(isClear ? 740 : 587.33, 0, 0.12);
-          } else
+          } else if (type === 'complete') {
+            playNote(523.25, 0, 0.22);
+            playNote(659.25, 0.12, 0.22);
+            playNote(783.99, 0.24, 0.4);
+          } else {
+            playNote(480, 0, 0.14);
+          }
+        } catch (e) {}
+      }
+
+      function triggerVibrate(pattern) {
+        if (!appState.vibrate || !isVibrationSupported()) return;
+        try {
+          navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+
+      let flashTimeout = null;
+      function triggerFlash(colorVar) {
+        if (!appState.flash) return;
+        const el = document.getElementById('edge-flash');
+        if (!el) return;
+        el.style.setProperty('--flash-color', colorVar || 'var(--primary)');
+        el.classList.add('flash-active');
+        clearTimeout(flashTimeout);
+        flashTimeout = setTimeout(() => {
+          el.classList.remove('flash-active');
+        }, 280);
+      }
+
+      function triggerPhaseFeedback(phaseType) {
+        if (phaseType === 'contract') {
+          playTone('contract');
+          triggerVibrate([90]);
+          triggerFlash('var(--phase-contract)');
+        } else if (phaseType === 'rest' || phaseType === 'setRest') {
+          playTone('rest');
+          triggerVibrate([50, 60, 50]);
+          triggerFlash('var(--phase-rest)');
+        } else if (phaseType === 'pulse') {
+          playTone('pulse');
+          triggerVibrate([40]);
+          triggerFlash('var(--phase-pulse)');
+        } else if (phaseType === 'complete') {
+          playTone('complete');
+          triggerVibrate([80, 60, 120]);
+          triggerFlash('var(--primary)');
+        }
+      }
+
+      /* =========================================================
+         5. DASHBOARD RENDERING
+         ========================================================= */
+      function updateDashboard() {
+        const discreet = !!appState.discreet;
+        document.title = discreet ? 'Fokus Timer' : 'Kegel Trainer';
+        document.getElementById('hdr-kicker').textContent = discreet ? 'Fokus-Timer' : 'Beckenbodentraining';
+        document.getElementById('hdr-sub').textContent = discreet ? 'Bereit für Ihre Atem-Session' : 'Beginnen Sie Ihr Training';
+        document.getElementById('lbl-next-workout').textContent = discreet ? 'Nächste Session' : 'Nächstes Workout';
+        document.getElementById('btn-discreet').classList.toggle('active', discreet);
+
+        const active = getActiveWorkout();
+        const durText = formatMinutes(estimateDurationSec(active));
+        const nextNum = appState.totalSessions + 1;
+        document.getElementById('dash-workout-title').textContent = discreet
+          ? (appState.selectedMode === 'custom' ? 'Eigener Rhythmus' : 'Fokus-Stufe ' + active.id)
+          : active.title;
+        document.getElementById('dash-workout-sub').textContent =
+          'Sitzung ' + nextNum + ' · ca. ' + durText;
+
+        const todayCount = appState.history[getTodayKey()] || 0;
+        const goal = appState.dailyGoal;
+        const remaining = Math.max(0, goal - todayCount);
+        const unit = discreet ? (remaining === 1 ? 'Session' : 'Sessions') : (remaining === 1 ? 'Workout' : 'Workouts');
+        document.getElementById('dash-goal-text').textContent =
+          remaining === 0 ? 'Tagesziel erreicht!' : remaining + ' ' + unit + ' fällig';
+        document.getElementById('dash-goal-count').textContent = todayCount + ' / ' + goal;
+        const pct = Math.min(100, Math.round((todayCount / Math.max(1, goal)) * 100));
+        const bar = document.getElementById('dash-goal-bar');
+        bar.style.width = pct + '%';
+        bar.classList.toggle('done', remaining === 0);
+
+        [1, 2, 3].forEach((minCount) => {
+          const val = getStreak(minCount);
+          document.getElementById('streak-val-' + minCount).textContent = val;
+          document.getElementById('streak-box-' + minCount).classList.toggle('achieved', todayCount >= minCount);
+        });
+
+        renderWeekChart();
+      }
+
+      function renderWeekChart() {
+        const container = document.getElementById('week-chart');
+        container.innerHTML = '';
+        const dayNames = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+        const today = new Date();
+        const maxVal = Math.max(appState.dailyGoal, 3);
+
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(today);
+          d.setDate(today.getDate() - i);
+          const key = formatDateKey(d);
+          const count = appState.history[key] || 0;
+          const heightPct = count > 0 ? Math.max(16, Math.min(100, Math.round((count / maxVal) * 100))) : 0;
+
+          const col = document.createElement('div');
+          col.className = 'day-col' + (i === 0 ? ' today' : '') + (count >= appState.dailyGoal ? ' goal-met' : '');
+          col.innerHTML =
+            '<div class="day-bar-wrap" title="' + count + ' Einheiten">' +
+            '<div class="day-bar" style="height:' + heightPct + '%"></div>' +
+            '</div>' +
+            '<span class="day-lbl">' + dayNames[d.getDay()] + '</span>';
+          container.appendChild(col);
+        }
+      }
+
+      /* =========================================================
+         6. SHEETS & DOCK VISIBILITY
+         ========================================================= */
+      function updateDockVisibility() {
+        const anySheetOpen = document.querySelector('.sheet-backdrop.open') !== null;
+        const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden');
+        document.getElementById('start-dock').classList.toggle('hidden', anySheetOpen || playerOpen);
+      }
+
+      function openSheet(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        updateDockVisibility();
+      }
+
+      function closeSheet(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        updateDockVisibility();
+      }
+
+      function renderLevelsSheet() {
+        const container = document.getElementById('panel-levels');
+        container.innerHTML = '';
+        const groups = ['Basis', 'Aufbau', 'Fortgeschritten', 'Experte'];
+
+        groups.forEach((group) => {
+          const heading = document.createElement('div');
+          heading.className = 'level-group-title';
+          heading.textContent = group;
+          container.appendChild(heading);
+
+          LEVELS.filter((l) => l.group === group).forEach((lvl) => {
+            const btn = document.createElement('button');
+            const isSelected = appState.selectedMode === 'level' && appState.selectedLevelId === lvl.id;
+            btn.className = 'level-item' + (isSelected ? ' selected' : '');
+            const pulseTxt = lvl.pulses > 0 ? ' · ' + lvl.pulses + ' Pulse' : '';
+            btn.innerHTML =
+              '<div>' +
+              '<div class="level-name">' + (appState.discreet ? 'Fokus-Stufe ' + lvl.id : lvl.title) + '</div>' +
+              '<div class="level-desc tabular">' + lvl.contractSec + 's Halten · ' + lvl.restSec + 's Pause · ' + lvl.reps + '×' + lvl.sets + pulseTxt + '</div>' +
+              '</div>' +
+              '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(lvl)) + '</span>';
+            btn.addEventListener('click', () => {
+              appState.selectedMode = 'level';
+              appState.selectedLevelId = lvl.id;
+              saveState();
+              updateDashboard();
+              closeSheet('sheet-levels');
+            });
+            container.appendChild(btn);
+          });
+        });
+      }
+
+      function renderCustomBuilder() {
+        const cw = appState.customWorkout;
+        document.getElementById('val-contractSec').textContent = cw.contractSec + 's';
+        document.getElementById('val-restSec').textContent = cw.restSec + 's';
+        document.getElementById('val-reps').textContent = cw.reps;
+        document.getElementById('val-sets').textContent = cw.sets;
+        document.getElementById('val-setRestSec').textContent = cw.setRestSec + 's';
+        document.getElementById('val-pulses').textContent = cw.pulses;
+        document.getElementById('custom-duration').textContent = 'ca. ' + formatMinutes(estimateDurationSec(cw));
+      }
+
+      function renderSettingsSheet() {
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.themeChoice === appState.theme);
+        });
+        document.querySelectorAll('#sound-profile-group .pill-opt').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.sound === appState.soundProfile);
+        });
+        document.getElementById('rng-volume').value = appState.volume;
+        document.getElementById('chk-vibrate').checked = !!appState.vibrate;
+        document.getElementById('chk-flash').checked = !!appState.flash;
+        document.getElementById('ios-vib-note').classList.toggle('hidden', isVibrationSupported());
+        renderPwaStatus();
+        resetStep = false;
+        document.getElementById('btn-reset').textContent = 'Trainingsdaten zurücksetzen';
+        document.getElementById('reset-msg').classList.add('hidden');
+      }
+
+      function renderStatsSheet() {
+        const todayCount = appState.history[getTodayKey()] || 0;
+        document.getElementById('stat-total-sessions').textContent = appState.totalSessions;
+        document.getElementById('stat-today-sessions').textContent = todayCount;
+        const w = getActiveWorkout();
+        const pulseInfo = w.pulses > 0 ? ', ' + w.pulses + ' schnelle Pulse (' + (w.pulseSec || 0.9) + 's)' : '';
+        document.getElementById('stat-active-spec').textContent =
+          'Aktives Profil: ' + w.contractSec + 's Anspannen, ' + w.restSec + 's Entspannen, ' +
+          w.reps + ' Wiederholungen × ' + w.sets + ' Satz/Sätze' + pulseInfo + '.';
+      }
+
+      /* =========================================================
+         7. 60FPS WORKOUT PLAYER + WAKE LOCK
+         ========================================================= */
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 118;
+      let wakeLock = null;
+      let playerSteps = [];
+      let currentStepIdx = 0;
+      let stepElapsedMs = 0;
+      let totalWorkoutMs = 0;
+      let completedWorkoutMs = 0;
+      let lastFrameTs = 0;
+      let rafId = null;
+      let isPaused = false;
+      let playerMuted = false;
+
+      async function acquireWakeLock() {
+        try {
+          if ('wakeLock' in navigator) {
+            wakeLock = await navigator.wakeLock.request('screen');
+          }
+        } catch (e) {}
+      }
+
+      function releaseWakeLock() {
+        try {
+          if (wakeLock) {
+            wakeLock.release();
+            wakeLock = null;
+          }
+        } catch (e) {}
+      }
+
+      function buildWorkoutSteps(w) {
+        const discreet = !!appState.discreet;
+        const steps = [
+          {
+            type: 'prep',
+            label: 'Bereit',
+            cue: discreet ? 'Bequem sitzen und ruhig atmen' : 'Ruhig weiteratmen, Bauch & Gesäß locker lassen',
+            durationMs: 3000,
+            meta: 'Vorbereitung'
+          }
+        ];
+
+        for (let s = 1; s <= w.sets; s++) {
+          for (let r = 1; r <= w.reps; r++) {
+            steps.push({
+              type: 'contract',
+              label: discreet ? 'Fokus' : 'Anspannen',
+              cue: discreet ? 'Ruhig ausatmen und halten' : 'Ausatmen & sanft nach innen ziehen',
+              durationMs: w.contractSec * 1000,
+              meta: 'Satz ' + s + '/' + w.sets + ' · Wdh. ' + r + '/' + w.reps
+            });
+            steps.push({
+              type: 'rest',
+              label: 'Entspannen',
+              cue: discreet ? 'Sanft einatmen und lösen' : 'Vollständig lösen & locker lassen',
+              durationMs: w.restSec * 1000,
+              meta: 'Satz ' + s + '/' + w.sets + ' · Wdh. ' + r + '/' + w.reps
+            });
+          }
+          if (s < w.sets) {
+            steps.push({
+              type: 'setRest',
+              label: 'Satzpause',
+              cue: 'Kurz durchatmen vor dem nächsten Satz',
+              durationMs: w.setRestSec * 1000,
+              meta: 'Pause nach Satz ' + s
+            });
+          }
+        }
+
+        if (w.pulses > 0) {
+          steps.push({
+            type: 'setRest',
+            label: 'Gleich Pulse',
+            cue: 'Bereit machen für schnelle Impulse',
+            durationMs: 4000,
+            meta: 'Übergang'
+          });
+          const pMs = Math.round((w.pulseSec || 0.9) * 1000);
+          for (let p = 1; p <= w.pulses; p++) {
+            steps.push({
+              type: 'pulse',
+              label: discreet ? 'Impuls' : 'Kurz spannen',
+              cue: 'Schnell & präzise anspannen',
+              durationMs: pMs,
+              meta: 'Puls ' + p + '/' + w.pulses
+            });
+            steps.push({
+              type: 'rest',
+              label: 'Lösen',
+              cue: 'Kurz locker lassen',
+              durationMs: pMs,
+              meta: 'Puls ' + p + '/' + w.pulses
+            });
+          }
+        }
+
+        return steps;
+      }
+
+      function getPhaseColor(type) {
+        if (type === 'contract') return 'var(--phase-contract)';
+        if (type === 'rest' || type === 'setRest') return 'var(--phase-rest)';
+        if (type === 'pulse') return 'var(--phase-pulse)';
+        return 'var(--phase-prep)';
+      }
+
+      function applyStepUI() {
+        const step = playerSteps[currentStepIdx];
+        const nextStep = playerSteps[currentStepIdx + 1];
+        const color = getPhaseColor(step.type);
+
+        document.getElementById('player-step-info').textContent = step.meta;
+        document.getElementById('phase-label').textContent = step.label;
+        document.getElementById('phase-label').style.color = color;
+        document.getElementById('player-cue').textContent = step.cue;
+        document.getElementById('ring-fg').style.stroke = color;
+
+        const core = document.getElementById('organic-core');
+        core.className = 'organic-core phase-' + (step.type === 'setRest' ? 'rest' : step.type);
+
+        const nextEl = document.getElementById('player-next-up');
+        if (nextStep) {
+          const sec = (nextStep.durationMs / 1000).toFixed(nextStep.durationMs % 1000 === 0 ? 0 : 1);
+          nextEl.textContent = 'Als Nächstes: ' + nextStep.label + ' (' + sec + 's)';
+        } else {
+          nextEl.textContent = 'Letzte Phase dieser Einheit';
+        }
+      }
+
+      function startWorkout() {
+        unlockAudio();
+        const w = getActiveWorkout();
+        playerSteps = buildWorkoutSteps(w);
+        totalWorkoutMs = playerSteps.reduce((acc, s) => acc + s.durationMs, 0);
+        currentStepIdx = 0;
+        stepElapsedMs = 0;
+        completedWorkoutMs = 0;
+        isPaused = false;
+        playerMuted = appState.soundProfile === 'off';
+
+        document.getElementById('player-level-title').textContent = appState.discreet
+          ? (appState.selectedMode === 'custom' ? 'Eigener Rhythmus' : 'Fokus-Stufe ' + w.id)
+          : w.title;
+        document.getElementById('btn-player-pause').textContent = 'Pause';
+        document.getElementById('player-active-view').classList.remove('hidden');
+        document.getElementById('player-bottom-controls').classList.remove('hidden');
+        document.getElementById('player-complete-view').classList.add('hidden');
+        document.getElementById('player-overlay').classList.remove('hidden');
+        document.getElementById('btn-player-mute').classList.toggle('active', playerMuted);
+
+        updateDockVisibility();
+        acquireWakeLock();
+        applyStepUI();
+        lastFrameTs = performance.now();
+        rafId = requestAnimationFrame(tickPlayer);
+      }
+
+      function tickPlayer(now) {
+        if (isPaused) {
+          lastFrameTs = now;
+          rafId = requestAnimationFrame(tickPlayer);
+          return;
+        }
+
+        const dt = Math.min(250, now - lastFrameTs);
+        lastFrameTs = now;
+        stepElapsedMs += dt;
+
+        const step = playerSteps[currentStepIdx];
+        if (stepElapsedMs >= step.durationMs) {
+          completedWorkoutMs += step.durationMs;
+          currentStepIdx++;
+          stepElapsedMs = 0;
+
+          if (currentStepIdx >= playerSteps.length) {
+            finishWorkout();
+            return;
+          }
+
+          applyStepUI();
+          if (!playerMuted) {
+            triggerPhaseFeedback(playerSteps[currentStepIdx].type);
+          } else {
+            triggerVibrate([60]);
+            triggerFlash(getPhaseColor(playerSteps[currentStepIdx].type));
+          }
+        }
+
+        const cur = playerSteps[currentStepIdx];
+        const remainingMs = Math.max(0, cur.durationMs - stepElapsedMs);
+        const progress = Math.min(1, stepElapsedMs / cur.durationMs);
+        const offset = RING_CIRCUMFERENCE * progress;
+        document.getElementById('ring-fg').style.strokeDashoffset = offset.toFixed(2);
+        document.getElementById('phase-timer').textContent = Math.ceil(remainingMs / 1000);
+
+        const overallPct = Math.min(100, ((completedWorkoutMs + stepElapsedMs) / Math.max(1, totalWorkoutMs)) * 100);
+        document.getElementById('overall-fill').style.width = overallPct.toFixed(1) + '%';
+
+        rafId = requestAnimationFrame(tickPlayer);
+      }
+
+      function finishWorkout() {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        releaseWakeLock();
+
+        const todayKey = getTodayKey();
+        appState.history[todayKey] = (appState.history[todayKey] || 0) + 1;
+        appState.totalSessions += 1;
+        saveState();
+        updateDashboard();
+
+        if (!playerMuted) triggerPhaseFeedback('complete');
+        document.getElementById('overall-fill').style.width = '100%';
+        document.getElementById('player-active-view').classList.add('hidden');
+        document.getElementById('player-bottom-controls').classList.add('hidden');
+        document.getElementById('player-complete-view').classList.remove('hidden');
+        document.getElementById('complete-sub').textContent =
+          'Heute absolviert: ' + appState.history[todayKey] + ' von ' + appState.dailyGoal + ' Einheiten.';
+      }
+
+      function stopWorkout() {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+        releaseWakeLock();
+        document.getElementById('player-overlay').classList.add('hidden');
+        updateDockVisibility();
+      }
+
+      /* =========================================================
+         8. PWA SERVICE WORKER & OFFLINE STATUS
+         ========================================================= */
+      let swRegistration = null;
+      let swState = 'preview'; // 'active' | 'installing' | 'preview'
+
+      function renderPwaStatus() {
+        const online = navigator.onLine;
+        const chip = document.getElementById('offline-chip');
+        if (chip) chip.classList.toggle('hidden', online);
+
+        const netEl = document.getElementById('net-status');
+        if (netEl) {
+          netEl.textContent = online ? 'Online' : 'Offline';
+          netEl.style.color = online ? 'var(--primary)' : 'var(--phase-pulse)';
+          netEl.style.backgroundColor = online ? 'var(--primary-tint)' : 'var(--phase-pulse-bg)';
+        }
+
+        const dot = document.getElementById('pwa-dot');
+        const st = document.getElementById('pwa-status');
+        if (!dot || !st) return;
+
+        dot.classList.remove('active', 'warn');
+        if (swState === 'active') {
+          dot.classList.add('active');
+          st.textContent = 'Aktiv & Offline-bereit';
+        } else if (swState === 'installing') {
+          dot.classList.add('warn');
+          st.textContent = 'Wird aktiviert...';
+        } else {
+          st.textContent = 'Nur über HTTPS-Hosting aktiv';
+        }
+      }
+
+      async function registerServiceWorker() {
+        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        if (!('serviceWorker' in navigator) || !isHttp) {
+          swState = 'preview';
+          renderPwaStatus();
+          return;
+        }
+        try {
+          swState = 'installing';
+          renderPwaStatus();
+          swRegistration = await navigator.serviceWorker.register('./sw.js');
+          if (swRegistration.active || navigator.serviceWorker.controller) {
+            swState = 'active';
+            renderPwaStatus();
+          } else {
+            const worker = swRegistration.installing || swRegistration.waiting;
+            if (worker) {
+              worker.addEventListener('statechange', () => {
+                if (worker.state === 'activated') {
+                  swState = 'active';
+                  renderPwaStatus();
+                }
+              });
+            }
+          }
+        } catch (e) {
+          swState = 'preview';
+          renderPwaStatus();
+        }
+      }
+
+      async function updateServiceWorkerCache() {
+        const msg = document.getElementById('sw-update-msg');
+        msg.classList.remove('hidden');
+        if (!swRegistration) {
+          msg.textContent = 'Kein aktiver Service Worker in dieser Umgebung.';
+          return;
+        }
+        try {
+          msg.textContent = 'Suche nach Updates...';
+          await swRegistration.update();
+          msg.textContent = 'Cache ist auf dem neuesten Stand.';
+        } catch (e) {
+          msg.textContent = 'Update im Offline-Modus nicht möglich.';
+        }
+      }
+
+      /* =========================================================
+         9. EVENT LISTENERS & INIT
+         ========================================================= */
+      function bindEvents() {
+        document.getElementById('btn-start').addEventListener('click', startWorkout);
+
+        document.getElementById('btn-discreet').addEventListener('click', () => {
+          appState.discreet = !appState.discreet;
+          saveState();
+          updateDashboard();
+        });
+
+        document.getElementById('btn-open-levels').addEventListener('click', () => {
+          renderLevelsSheet();
+          renderCustomBuilder();
+          openSheet('sheet-levels');
+        });
+
+        document.getElementById('btn-workout-info').addEventListener('click', () => {
+          renderStatsSheet();
+          openSheet('sheet-stats');
+        });
+
+        document.getElementById('btn-open-goal').addEventListener('click', () => {
+          document.querySelectorAll('.goal-opt').forEach((b) => {
+            b.classList.toggle('active', Number(b.dataset.goal) === appState.dailyGoal);
+          });
+          openSheet('sheet-goal');
+        });
+
+        document.getElementById('btn-open-stats').addEventListener('click', () => {
+          renderStatsSheet();
+          openSheet('sheet-stats');
+        });
+
+        document.getElementById('btn-settings').addEventListener('click', () => {
+          renderSettingsSheet();
+          openSheet('sheet-settings');
+        });
+
+        // Close buttons & backdrop tap
+        document.querySelectorAll('[data-close]').forEach((btn) => {
+          btn.addEventListener('click', () => closeSheet(btn.dataset.close));
+        });
+
+        document.querySelectorAll('.sheet-backdrop').forEach((bd) => {
+          bd.addEventListener('click', (e) => {
+            if (e.target === bd) closeSheet(bd.id);
+          });
+        });
+
+        // Level/Custom tabs
+        document.getElementById('tab-levels').addEventListener('click', () => {
+          document.getElementById('tab-levels').classList.add('active');
+          document.getElementById('tab-custom').classList.remove('active');
+          document.getElementById('panel-levels').classList.remove('hidden');
+          document.getElementById('panel-custom').classList.add('hidden');
+        });
+
+        document.getElementById('tab-custom').addEventListener('click', () => {
+          document.getElementById('tab-custom').classList.add('active');
+          document.getElementById('tab-levels').classList.remove('active');
+          document.getElementById('panel-custom').classList.remove('hidden');
+          document.getElementById('panel-levels').classList.add('hidden');
+          renderCustomBuilder();
+        });
+
+        // Presets
+        document.querySelectorAll('.preset-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = PRESETS[btn.dataset.preset];
+            if (!p) return;
+            appState.customWorkout = Object.assign({ title: 'Eigene Übung' }, p);
+            renderCustomBuilder();
+          });
+        });
+
+        // Custom steppers
+        const limits = {
+          contractSec: [2, 30],
+          restSec: [2, 30],
+          reps: [3, 30],
+          sets: [1, 5],
+          setRestSec: [5, 60],
+          pulses: [0, 30]
+        };
+
+        document.querySelectorAll('.step-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const field = btn.dataset.field;
+            const delta = Number(btn.dataset.delta);
+            const [min, max] = limits[field];
+            const next = Math.max(min, Math.min(max, (appState.customWorkout[field] || 0) + delta));
+            appState.customWorkout[field] = next;
+            renderCustomBuilder();
+          });
+        });
+
+        document.getElementById('btn-save-custom').addEventListener('click', () => {
+          appState.selectedMode = 'custom';
+          saveState();
+          updateDashboard();
+          closeSheet('sheet-levels');
+        });
+
+        // Goal options
+        document.querySelectorAll('.goal-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.dailyGoal = Number(btn.dataset.goal);
+            saveState();
+            updateDashboard();
+            document.querySelectorAll('.goal-opt').forEach((b) => {
+              b.classList.toggle('active', Number(b.dataset.goal) === appState.dailyGoal);
+            });
+          });
+        });
+
+        // Settings
+        document.querySelectorAll('.theme-btn').forEach((btn) => {
+          btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
+        });
+
+        document.querySelectorAll('#sound-profile-group .pill-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.soundProfile = btn.dataset.sound;
+            saveState();
+            renderSettingsSheet();
+          });
+        });
+
+        document.getElementById('rng-volume').addEventListener('input', (e) => {
+          appState.volume = Number(e.target.value);
+          saveState();
+        });
+
+        document.getElementById('chk-vibrate').addEventListener('change', (e) => {
+          appState.vibrate = e.target.checked;
+          saveState();
+        });
+
+        document.getElementById('chk-flash').addEventListener('change', (e) => {
+          appState.flash = e.target.checked;
+          saveState();
+        });
+
+        document.getElementById('btn-test-signals').addEventListener('click', () => {
+          unlockAudio();
+          playTone('contract');
+          triggerVibrate([90, 50, 90]);
+          triggerFlash('var(--primary)');
+        });
+
+        document.getElementById('btn-update-cache').addEventListener('click', updateServiceWorkerCache);
+
+        document.getElementById('btn-reset').addEventListener('click', () => {
+          const msg = document.getElementById('reset-msg');
+          if (!resetStep) {
+            resetStep = true;
+            document.getElementById('btn-reset').textContent = 'Wirklich alles löschen? (Erneut tippen)';
+            msg.textContent = 'Alle gespeicherten Sessions und Serien werden unwiderruflich entfernt.';
+            msg.classList.remove('hidden');
+          } else {
+            appState.totalSessions = 0;
+            appState.history = {};
+            saveState();
+            updateDashboard();
+            resetStep = false;
+            document.getElementById('btn-reset').textContent = 'Trainingsdaten zurücksetzen';
+            msg.textContent = 'Trainingsdaten wurden zurückgesetzt.';
+          }
+        });
+
+        // Player controls
+        document.getElementById('btn-player-close').addEventListener('click', stopWorkout);
+        document.getElementById('btn-complete-done').addEventListener('click', stopWorkout);
+
+        document.getElementById('btn-player-pause').addEventListener('click', () => {
+          isPaused = !isPaused;
+          document.getElementById('btn-player-pause').textContent = isPaused ? 'Fortsetzen' : 'Pause';
+          if (!isPaused) lastFrameTs = performance.now();
+        });
+
+        document.getElementById('btn-player-skip').addEventListener('click', () => {
+          if (currentStepIdx < playerSteps.length) {
+            stepElapsedMs = playerSteps[currentStepIdx].durationMs;
+          }
+        });
+
+        document.getElementById('btn-player-mute').addEventListener('click', () => {
+          playerMuted = !playerMuted;
+          document.getElementById('btn-player-mute').classList.toggle('active', playerMuted);
+        });
+
+        window.addEventListener('online', renderPwaStatus);
+        window.addEventListener('offline', renderPwaStatus);
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        applyTheme(appState.theme);
+        updateDashboard();
+        renderPwaStatus();
+        registerServiceWorker();
+      });
+    })();
+  </script>
+</body>
+</html>
+```[cite: 5]
