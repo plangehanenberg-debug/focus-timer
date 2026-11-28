@@ -1,4 +1,4 @@
-const CACHE_NAME = 'focus-timer-v2';
+const CACHE_NAME = 'focus-timer-v3';
 const ASSETS = [
   './',
   './index.html',

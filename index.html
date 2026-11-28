@@ -28,7 +28,8 @@
       --accent-goal-tint: rgba(217, 107, 82, 0.12);
       --accent-streak: #6B68A8;
       --accent-streak-tint: rgba(107, 104, 168, 0.12);
-      --phase-contract: #2A7B6F;
+      --phase-soft: #4F9A8F;
+      --phase-contract: #1F685D;
       --phase-rest: #5B8FB9;
       --phase-pulse: #D96B52;
       --phase-pulse-bg: rgba(217, 107, 82, 0.14);
@@ -57,7 +58,8 @@
       --accent-goal-tint: rgba(212, 138, 59, 0.13);
       --accent-streak: #4F6D9A;
       --accent-streak-tint: rgba(79, 109, 154, 0.13);
-      --phase-contract: #1D6F8A;
+      --phase-soft: #4592AD;
+      --phase-contract: #15586E;
       --phase-rest: #4FA3A5;
       --phase-pulse: #D48A3B;
       --phase-pulse-bg: rgba(212, 138, 59, 0.15);
@@ -86,7 +88,8 @@
       --accent-goal-tint: rgba(91, 138, 114, 0.13);
       --accent-streak: #7C5378;
       --accent-streak-tint: rgba(124, 83, 120, 0.13);
-      --phase-contract: #C45A45;
+      --phase-soft: #DC836E;
+      --phase-contract: #A8432F;
       --phase-rest: #5B8A72;
       --phase-pulse: #D98A3C;
       --phase-pulse-bg: rgba(217, 138, 60, 0.15);
@@ -115,6 +118,7 @@
       --accent-goal-tint: rgba(232, 122, 100, 0.16);
       --accent-streak: #8A86D6;
       --accent-streak-tint: rgba(138, 134, 214, 0.16);
+      --phase-soft: #68D391;
       --phase-contract: #38B2AC;
       --phase-rest: #63B3ED;
       --phase-pulse: #E87A64;
@@ -334,6 +338,13 @@
       font-weight: 750;
       margin: 0 0 4px;
       line-height: 1.25;
+    }
+
+    .workout-tagline {
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 650;
+      margin-bottom: 6px;
     }
 
     .workout-meta-row {
@@ -697,6 +708,7 @@
     .level-desc {
       font-size: 12.5px;
       color: var(--text-muted);
+      line-height: 1.35;
     }
 
     .level-dur {
@@ -714,7 +726,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .preset-btn {
@@ -723,7 +735,7 @@
       color: var(--text-main);
       border-radius: 13px;
       padding: 10px 6px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -732,11 +744,38 @@
       transform: scale(0.96);
     }
 
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background-color: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mode-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .mode-pill.active {
+      background-color: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
     .control-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 0;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -969,7 +1008,7 @@
       padding: 10px 12px;
       border-radius: 12px;
       margin-top: 8px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     /* PWA status row */
@@ -1116,6 +1155,20 @@
       margin: 0 auto;
     }
 
+    .intensity-badge {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
     .ring-stage {
       position: relative;
       width: 264px;
@@ -1145,8 +1198,8 @@
     }
 
     .organic-core {
-      width: 174px;
-      height: 174px;
+      width: 178px;
+      height: 178px;
       border-radius: 50%;
       background-color: var(--primary-tint);
       display: flex;
@@ -1158,8 +1211,12 @@
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
     }
 
+    .organic-core.phase-soft {
+      transform: scale(0.92);
+    }
+
     .organic-core.phase-contract {
-      transform: scale(0.84);
+      transform: scale(0.80);
     }
 
     .organic-core.phase-rest {
@@ -1167,13 +1224,13 @@
     }
 
     .organic-core.phase-pulse {
-      transform: scale(0.88);
+      transform: scale(0.84);
     }
 
     .phase-label {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       margin-bottom: 4px;
     }
 
@@ -1184,7 +1241,7 @@
     }
 
     .player-cue {
-      margin-top: 22px;
+      margin-top: 20px;
       font-size: 15px;
       font-weight: 600;
       color: var(--text-muted);
@@ -1209,8 +1266,18 @@
       margin: 0 auto;
     }
 
+    .overall-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
     .overall-bar {
-      height: 6px;
+      height: 7px;
       border-radius: 999px;
       background-color: var(--surface-soft);
       overflow: hidden;
@@ -1333,9 +1400,10 @@
         </div>
         <button class="link-btn" id="btn-open-levels">Level wählen ›</button>
       </div>
-      <h2 class="workout-title" id="dash-workout-title">Basis – Level 1</h2>
+      <h2 class="workout-title" id="dash-workout-title">Basis 1 – Wahrnehmung & Lockerung</h2>
+      <div class="workout-tagline" id="dash-workout-tagline">Aktives Lösen + sanfte 50%-Aktivierung</div>
       <div class="workout-meta-row">
-        <div class="workout-sub tabular" id="dash-workout-sub">Sitzung 1 · ca. 1:30 Min.</div>
+        <div class="workout-sub tabular" id="dash-workout-sub">Sitzung 1 · ca. 1:35 Min.</div>
         <button class="pill-info" id="btn-workout-info">Details</button>
       </div>
     </section>
@@ -1430,27 +1498,35 @@
         <button class="sheet-close" data-close="sheet-levels" aria-label="Schließen">×</button>
       </div>
       <div class="tabs">
-        <button class="tab-btn active" id="tab-levels">10 Stufen</button>
+        <button class="tab-btn active" id="tab-levels">10 Programme (1,5–4,5 Min.)</button>
         <button class="tab-btn" id="tab-custom">Eigene Übung</button>
       </div>
       <div class="sheet-body">
         <div id="panel-levels"></div>
         <div id="panel-custom" class="hidden">
           <div class="preset-row">
-            <button class="preset-btn" data-preset="quick">Kurz-Booster</button>
-            <button class="preset-btn" data-preset="endurance">Ausdauer</button>
-            <button class="preset-btn" data-preset="power">Schnellkraft</button>
+            <button class="preset-btn" data-preset="relax">Lockerung & 50%</button>
+            <button class="preset-btn" data-preset="elevator">Fahrstuhl-Mix</button>
+            <button class="preset-btn" data-preset="power">Kompakt-Power</button>
           </div>
+
+          <div class="control-sub" style="margin-bottom:6px;font-weight:700;">Kontraktions-Profil</div>
+          <div class="mode-pills" id="custom-pattern-group">
+            <button class="mode-pill" data-pattern="standard">Klassisch (100%)</button>
+            <button class="mode-pill" data-pattern="soft">Sanft (50%)</button>
+            <button class="mode-pill" data-pattern="elevator">Fahrstuhl (50→100%)</button>
+          </div>
+
           <div class="control-row">
-            <div><div class="control-label">Anspannen</div><div class="control-sub">Sekunden pro Wdh.</div></div>
+            <div><div class="control-label">Haltedauer gesamt</div><div class="control-sub">Wird bei Fahrstuhl geteilt</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="contractSec" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-contractSec">8s</span>
+              <span class="step-val tabular" id="val-contractSec">6s</span>
               <button class="step-btn" data-field="contractSec" data-delta="1">+</button>
             </div>
           </div>
           <div class="control-row">
-            <div><div class="control-label">Entspannen</div><div class="control-sub">Pause zwischen Wdh.</div></div>
+            <div><div class="control-label">Entspannen</div><div class="control-sub">Vollständiges Lösen</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="restSec" data-delta="-1">−</button>
               <span class="step-val tabular" id="val-restSec">6s</span>
@@ -1461,28 +1537,20 @@
             <div><div class="control-label">Wiederholungen</div><div class="control-sub">Pro Satz</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="reps" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-reps">10</span>
+              <span class="step-val tabular" id="val-reps">8</span>
               <button class="step-btn" data-field="reps" data-delta="1">+</button>
             </div>
           </div>
           <div class="control-row">
-            <div><div class="control-label">Sätze (Sets)</div><div class="control-sub">Durchgänge</div></div>
+            <div><div class="control-label">Sätze (Sets)</div><div class="control-sub">Kompakte Durchgänge</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="sets" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-sets">2</span>
+              <span class="step-val tabular" id="val-sets">1</span>
               <button class="step-btn" data-field="sets" data-delta="1">+</button>
             </div>
           </div>
           <div class="control-row">
-            <div><div class="control-label">Satzpause</div><div class="control-sub">Sekunden zwischen Sätzen</div></div>
-            <div class="stepper">
-              <button class="step-btn" data-field="setRestSec" data-delta="-5">−</button>
-              <span class="step-val tabular" id="val-setRestSec">15s</span>
-              <button class="step-btn" data-field="setRestSec" data-delta="5">+</button>
-            </div>
-          </div>
-          <div class="control-row">
-            <div><div class="control-label">Schnelle Pulse</div><div class="control-sub">Kurze Impulse am Ende</div></div>
+            <div><div class="control-label">Schnelle Pulse</div><div class="control-sub">Reaktivität am Ende</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="pulses" data-delta="-2">−</button>
               <span class="step-val tabular" id="val-pulses">6</span>
@@ -1491,7 +1559,7 @@
           </div>
           <div class="custom-summary">
             <span>Geschätzte Gesamtdauer</span>
-            <span class="tabular" id="custom-duration">ca. 4:30 Min.</span>
+            <span class="tabular" id="custom-duration">ca. 2:10 Min.</span>
           </div>
           <button class="btn-primary-full" id="btn-save-custom">Eigene Übung übernehmen</button>
         </div>
@@ -1508,7 +1576,7 @@
         <button class="sheet-close" data-close="sheet-goal" aria-label="Schließen">×</button>
       </div>
       <div class="sheet-body">
-        <p class="header-sub" style="margin-top:0;">Wie viele Einheiten möchtest du pro Tag absolvieren?</p>
+        <p class="header-sub" style="margin-top:0;">Empfohlen sind 2–3 kompakte Einheiten (je 2–4 Min.) über den Tag verteilt.</p>
         <div class="goal-picker" id="goal-picker">
           <button class="goal-opt" data-goal="1">1</button>
           <button class="goal-opt" data-goal="2">2</button>
@@ -1527,7 +1595,7 @@
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle"></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Trainingsstatistik</h3>
+        <h3 class="sheet-title">Session-Aufbau & Statistik</h3>
         <button class="sheet-close" data-close="sheet-stats" aria-label="Schließen">×</button>
       </div>
       <div class="sheet-body">
@@ -1648,11 +1716,11 @@
         </svg>
       </button>
       <div class="player-title-wrap">
-        <div class="player-level" id="player-level-title">Basis – Level 1</div>
-        <div class="player-step-info tabular" id="player-step-info">Satz 1/1 · Wdh. 1/8</div>
+        <div class="player-level" id="player-level-title">Basis 1</div>
+        <div class="player-step-info tabular" id="player-step-info">Ankommen & Lösen</div>
       </div>
       <button class="icon-btn" id="btn-player-mute" aria-label="Ton stummschalten">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" id="mute-icon-svg">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
           <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
@@ -1661,18 +1729,19 @@
     </div>
 
     <div class="player-center" id="player-active-view">
+      <div class="intensity-badge" id="intensity-badge">0 % · Lösen & Ankommen</div>
       <div class="ring-stage">
         <svg class="ring-svg" width="264" height="264" viewBox="0 0 264 264">
           <circle class="ring-bg" cx="132" cy="132" r="118"></circle>
           <circle class="ring-fg" id="ring-fg" cx="132" cy="132" r="118" stroke-dasharray="741.42" stroke-dashoffset="0"></circle>
         </svg>
         <div class="organic-core" id="organic-core">
-          <div class="phase-label" id="phase-label">Bereit</div>
-          <div class="phase-timer tabular" id="phase-timer">3</div>
+          <div class="phase-label" id="phase-label">Ankommen</div>
+          <div class="phase-timer tabular" id="phase-timer">8</div>
         </div>
       </div>
-      <div class="player-cue" id="player-cue">Ruhig weiteratmen, Bauch locker lassen</div>
-      <div class="next-up" id="player-next-up">Als Nächstes: Anspannen (3s)</div>
+      <div class="player-cue" id="player-cue">Schultern, Bauch und Beckenboden bewusst fallen lassen</div>
+      <div class="next-up" id="player-next-up">Als Nächstes: Sanft halten (5s)</div>
     </div>
 
     <div class="player-center hidden" id="player-complete-view">
@@ -1689,6 +1758,10 @@
     </div>
 
     <div class="player-bottom" id="player-bottom-controls">
+      <div class="overall-meta tabular">
+        <span id="overall-pct-lbl">Fortschritt: 0 %</span>
+        <span id="player-remaining-total">Restzeit: 1:35</span>
+      </div>
       <div class="overall-bar"><div class="overall-fill" id="overall-fill"></div></div>
       <div class="player-controls">
         <button class="ctrl-btn ctrl-primary" id="btn-player-pause">Pause</button>
@@ -1702,25 +1775,169 @@
       'use strict';
 
       /* =========================================================
-         1. WORKOUT LEVELS (ALL 10 UNLOCKED)
+         1. PHYSIOLOGISCH STRUKTURIERTE PROGRAMME (1,5 – 4,5 MIN.)
+         Bausteine:
+         1) Down-Training / Lösen (8–10s)
+         2) Hauptteil: Sanft (50%), Klassisch (100%), Fahrstuhl (50%->100%->50%) oder Welle (30%->70%->100%->50%)
+         3) Schnellkraft-Pulse (0.8–1.0s)
          ========================================================= */
       const LEVELS = [
-        { id: 1, group: 'Basis', title: 'Basis – Level 1', contractSec: 3, restSec: 4, reps: 8, sets: 1, setRestSec: 10, pulses: 0, pulseSec: 1.0 },
-        { id: 2, group: 'Basis', title: 'Basis – Level 2', contractSec: 4, restSec: 4, reps: 10, sets: 1, setRestSec: 10, pulses: 0, pulseSec: 1.0 },
-        { id: 3, group: 'Basis', title: 'Basis – Level 3', contractSec: 5, restSec: 5, reps: 10, sets: 2, setRestSec: 15, pulses: 0, pulseSec: 1.0 },
-        { id: 4, group: 'Aufbau', title: 'Aufbau – Level 4', contractSec: 6, restSec: 6, reps: 10, sets: 2, setRestSec: 15, pulses: 0, pulseSec: 1.0 },
-        { id: 5, group: 'Aufbau', title: 'Aufbau – Level 5', contractSec: 8, restSec: 8, reps: 10, sets: 2, setRestSec: 15, pulses: 6, pulseSec: 1.0 },
-        { id: 6, group: 'Aufbau', title: 'Aufbau – Level 6', contractSec: 10, restSec: 6, reps: 10, sets: 2, setRestSec: 15, pulses: 8, pulseSec: 1.0 },
-        { id: 7, group: 'Fortgeschritten', title: 'Fortgeschritten – Level 7', contractSec: 12, restSec: 6, reps: 10, sets: 2, setRestSec: 15, pulses: 10, pulseSec: 0.9 },
-        { id: 8, group: 'Fortgeschritten', title: 'Fortgeschritten – Level 8', contractSec: 15, restSec: 8, reps: 10, sets: 2, setRestSec: 15, pulses: 10, pulseSec: 0.9 },
-        { id: 9, group: 'Experte', title: 'Experte – Level 9', contractSec: 18, restSec: 8, reps: 10, sets: 2, setRestSec: 20, pulses: 12, pulseSec: 0.8 },
-        { id: 10, group: 'Experte', title: 'Experte – Master-Session', contractSec: 20, restSec: 10, reps: 10, sets: 3, setRestSec: 20, pulses: 15, pulseSec: 0.8 }
+        {
+          id: 1,
+          group: 'Basis (Wahrnehmung & 50 %)',
+          title: 'Basis 1 – Lösen & Sanft aktivieren',
+          tagline: 'Aktives Lösen + 8× 50%-Spannung (ohne Pressen)',
+          pattern: 'soft',
+          downSec: 8,
+          contractSec: 5,
+          restSec: 6,
+          reps: 8,
+          sets: 1,
+          setRestSec: 12,
+          pulses: 0,
+          pulseSec: 1.0
+        },
+        {
+          id: 2,
+          group: 'Basis (Wahrnehmung & 50 %)',
+          title: 'Basis 2 – Sanfte Ausdauer + Impulse',
+          tagline: 'Lösen + 8× 6s (50 %) + 5 sanfte Impulse',
+          pattern: 'soft',
+          downSec: 8,
+          contractSec: 6,
+          restSec: 6,
+          reps: 8,
+          sets: 1,
+          setRestSec: 12,
+          pulses: 5,
+          pulseSec: 1.0
+        },
+        {
+          id: 3,
+          group: 'Aufbau (Koordination & Fahrstuhl)',
+          title: 'Aufbau 3 – Einstieg Fahrstuhl',
+          tagline: 'Stufenweise: 3s auf 50 % → 3s auf 100 % → 2s lösen',
+          pattern: 'elevator',
+          downSec: 8,
+          contractSec: 6,
+          restSec: 6,
+          reps: 8,
+          sets: 1,
+          setRestSec: 12,
+          pulses: 6,
+          pulseSec: 1.0
+        },
+        {
+          id: 4,
+          group: 'Aufbau (Koordination & Fahrstuhl)',
+          title: 'Aufbau 4 – Kraft & Kontrolliertes Nachgeben',
+          tagline: '10× 6s (100 %) + 8 schnelle Pulse',
+          pattern: 'standard',
+          downSec: 8,
+          contractSec: 6,
+          restSec: 6,
+          reps: 10,
+          sets: 1,
+          setRestSec: 12,
+          pulses: 8,
+          pulseSec: 0.9
+        },
+        {
+          id: 5,
+          group: 'Aufbau (Koordination & Fahrstuhl)',
+          title: 'Aufbau 5 – Welle & Dosierung',
+          tagline: 'Fließender Aufbau (50→100 %) & langsames Absenken',
+          pattern: 'wave',
+          downSec: 10,
+          contractSec: 8,
+          restSec: 7,
+          reps: 8,
+          sets: 1,
+          setRestSec: 12,
+          pulses: 8,
+          pulseSec: 0.9
+        },
+        {
+          id: 6,
+          group: 'Fortgeschritten (Kraftausdauer)',
+          title: 'Fortgeschritten 6 – Fahrstuhl Intensiv',
+          tagline: '8× 8s Fahrstuhl (50 % / 100 %) + 10 Pulse',
+          pattern: 'elevator',
+          downSec: 10,
+          contractSec: 8,
+          restSec: 6,
+          reps: 8,
+          sets: 1,
+          setRestSec: 15,
+          pulses: 10,
+          pulseSec: 0.9
+        },
+        {
+          id: 7,
+          group: 'Fortgeschritten (Kraftausdauer)',
+          title: 'Fortgeschritten 7 – 10-Sekunden-Fokus',
+          tagline: '10× 10s Halten (100 %) + 10 schnelle Pulse',
+          pattern: 'standard',
+          downSec: 10,
+          contractSec: 10,
+          restSec: 8,
+          reps: 10,
+          sets: 1,
+          setRestSec: 15,
+          pulses: 10,
+          pulseSec: 0.85
+        },
+        {
+          id: 8,
+          group: 'Fortgeschritten (Kraftausdauer)',
+          title: 'Fortgeschritten 8 – Doppel-Block Welle',
+          tagline: '2 kompakte Sätze (6× 8s Welle) + 12 Pulse',
+          pattern: 'wave',
+          downSec: 10,
+          contractSec: 8,
+          restSec: 6,
+          reps: 6,
+          sets: 2,
+          setRestSec: 15,
+          pulses: 12,
+          pulseSec: 0.85
+        },
+        {
+          id: 9,
+          group: 'Experte (Kompakt-Performance)',
+          title: 'Experte 9 – Präzisions-Fahrstuhl',
+          tagline: '2 Sätze à 6× 10s (50→100→50 %) + 14 Pulse',
+          pattern: 'elevator',
+          downSec: 10,
+          contractSec: 10,
+          restSec: 6,
+          reps: 6,
+          sets: 2,
+          setRestSec: 15,
+          pulses: 14,
+          pulseSec: 0.8
+        },
+        {
+          id: 10,
+          group: 'Experte (Kompakt-Performance)',
+          title: 'Experte 10 – Master-Routine (4,5 Min.)',
+          tagline: 'Lösen + 2× 7 Wdh. (10s Welle) + 16 Schnellkraft-Pulse',
+          pattern: 'wave',
+          downSec: 10,
+          contractSec: 10,
+          restSec: 6,
+          reps: 7,
+          sets: 2,
+          setRestSec: 15,
+          pulses: 16,
+          pulseSec: 0.8
+        }
       ];
 
       const PRESETS = {
-        quick: { contractSec: 5, restSec: 4, reps: 8, sets: 1, setRestSec: 10, pulses: 6, pulseSec: 0.9 },
-        endurance: { contractSec: 12, restSec: 6, reps: 10, sets: 2, setRestSec: 15, pulses: 4, pulseSec: 1.0 },
-        power: { contractSec: 4, restSec: 4, reps: 6, sets: 2, setRestSec: 15, pulses: 16, pulseSec: 0.8 }
+        relax: { pattern: 'soft', downSec: 10, contractSec: 5, restSec: 7, reps: 8, sets: 1, setRestSec: 12, pulses: 0, pulseSec: 1.0 },
+        elevator: { pattern: 'elevator', downSec: 8, contractSec: 8, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.9 },
+        power: { pattern: 'standard', downSec: 8, contractSec: 6, restSec: 5, reps: 8, sets: 1, setRestSec: 12, pulses: 14, pulseSec: 0.8 }
       };
 
       const THEME_META = {
@@ -1730,27 +1947,29 @@
         night: { bg: '#11161B', c1: '#1E2D36', c2: '#38B2AC' }
       };
 
-      const STORAGE_KEY = 'focus_timer_state_v2';
+      const STORAGE_KEY = 'focus_timer_state_v3';
 
       const defaultState = {
         theme: 'sage',
         discreet: false,
         dailyGoal: 3,
-        selectedMode: 'level', // 'level' | 'custom'
-        selectedLevelId: 1,
+        selectedMode: 'level',
+        selectedLevelId: 3,
         customWorkout: {
           title: 'Eigene Übung',
+          pattern: 'elevator',
+          downSec: 8,
           contractSec: 8,
           restSec: 6,
-          reps: 10,
-          sets: 2,
-          setRestSec: 15,
-          pulses: 6,
+          reps: 8,
+          sets: 1,
+          setRestSec: 12,
+          pulses: 8,
           pulseSec: 0.9
         },
         totalSessions: 0,
-        history: {}, // { 'YYYY-MM-DD': count }
-        soundProfile: 'soft', // 'soft' | 'clear' | 'off'
+        history: {},
+        soundProfile: 'soft',
         volume: 0.6,
         vibrate: true,
         flash: true
@@ -1761,7 +1980,7 @@
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('focus_timer_state_v2');
           if (!raw) return JSON.parse(JSON.stringify(defaultState));
           const parsed = JSON.parse(raw);
           return Object.assign({}, defaultState, parsed, {
@@ -1780,7 +1999,7 @@
       }
 
       /* =========================================================
-         2. DATE & STREAK HELPERS
+         2. DATE, STREAK & STEP BUILDER
          ========================================================= */
       function formatDateKey(date) {
         const y = date.getFullYear();
@@ -1814,27 +2033,206 @@
 
       function getActiveWorkout() {
         if (appState.selectedMode === 'custom') {
-          return Object.assign({ title: 'Eigene Übung' }, appState.customWorkout);
+          const cw = appState.customWorkout;
+          const mapNames = { standard: 'Klassisch (100 %)', soft: 'Sanft (50 %)', elevator: 'Fahrstuhl (50→100 %)' };
+          return Object.assign({
+            title: 'Eigene Übung',
+            tagline: (mapNames[cw.pattern] || 'Individuell') + ' · ' + cw.reps + '×' + cw.sets + (cw.pulses > 0 ? ' + ' + cw.pulses + ' Pulse' : '')
+          }, cw);
         }
         return LEVELS.find((l) => l.id === appState.selectedLevelId) || LEVELS[0];
       }
 
-      function estimateDurationSec(w) {
-        let total = 3; // prep
-        for (let s = 0; s < w.sets; s++) {
-          total += w.reps * (w.contractSec + w.restSec);
-          if (s < w.sets - 1) total += w.setRestSec;
+      function buildWorkoutSteps(w) {
+        const discreet = !!appState.discreet;
+        const downSec = w.downSec || 8;
+        const steps = [
+          {
+            type: 'prep',
+            intensity: '0 % · Lösen & Ankommen',
+            label: 'Ankommen',
+            cue: discreet
+              ? 'Bequem sitzen, Schultern & Bauch bewusst lösen'
+              : 'Beckenboden, Bauch & Gesäß bewusst locker lassen',
+            durationMs: downSec * 1000,
+            meta: 'Vorbereitung & Entspannung'
+          }
+        ];
+
+        const pattern = w.pattern || 'standard';
+
+        for (let s = 1; s <= w.sets; s++) {
+          for (let r = 1; r <= w.reps; r++) {
+            const meta = 'Satz ' + s + '/' + w.sets + ' · Wdh. ' + r + '/' + w.reps;
+            const totalHoldMs = w.contractSec * 1000;
+
+            if (pattern === 'soft') {
+              steps.push({
+                type: 'soft',
+                intensity: '50 % · Sanfte Spannung',
+                label: discreet ? 'Sanfter Fokus' : 'Sanft halten',
+                cue: discreet ? 'Ruhig ausatmen, halbe Intensität' : 'Nur 50 % anheben – ohne Bauch oder Po anzuspannen',
+                durationMs: totalHoldMs,
+                meta: meta
+              });
+              steps.push({
+                type: 'rest',
+                intensity: '0 % · Vollständig lösen',
+                label: 'Entspannen',
+                cue: 'Ganz weich werden und nachspüren',
+                durationMs: w.restSec * 1000,
+                meta: meta
+              });
+            } else if (pattern === 'elevator') {
+              const halfMs = Math.max(2000, Math.round(totalHoldMs / 2));
+              const stepDownMs = Math.min(2000, Math.round((w.restSec * 1000) / 3));
+              const fullRestMs = Math.max(3000, (w.restSec * 1000) - stepDownMs);
+
+              steps.push({
+                type: 'soft',
+                intensity: '50 % · Stufe 1',
+                label: discreet ? 'Stufe 1 (50 %)' : '50 % Anheben',
+                cue: 'Sanft bis zur Hälfte hochziehen',
+                durationMs: halfMs,
+                meta: meta
+              });
+              steps.push({
+                type: 'contract',
+                intensity: '100 % · Stufe 2',
+                label: discreet ? 'Stufe 2 (100 %)' : '100 % Halten',
+                cue: 'Weiter nach innen-oben ziehen und halten',
+                durationMs: halfMs,
+                meta: meta
+              });
+              steps.push({
+                type: 'soft',
+                intensity: '50 % · Kontrolliert ab',
+                label: discreet ? 'Halb lösen' : 'Halb nachgeben',
+                cue: 'Nicht fallen lassen – erst auf 50 % absenken',
+                durationMs: stepDownMs,
+                meta: meta
+              });
+              steps.push({
+                type: 'rest',
+                intensity: '0 % · Komplett lösen',
+                label: 'Ganz lösen',
+                cue: 'Jetzt vollständig entspannen & ruhig einatmen',
+                durationMs: fullRestMs,
+                meta: meta
+              });
+            } else if (pattern === 'wave') {
+              const buildMs = Math.max(2000, Math.round(totalHoldMs * 0.35));
+              const peakMs = Math.max(2000, totalHoldMs - buildMs);
+              const releaseMs = Math.min(2500, Math.round((w.restSec * 1000) * 0.35));
+              const fullRestMs = Math.max(3000, (w.restSec * 1000) - releaseMs);
+
+              steps.push({
+                type: 'soft',
+                intensity: '40→70 % · Aufbau',
+                label: discreet ? 'Aufbauen' : 'Welle aufbauen',
+                cue: 'Gleichmäßig mit dem Ausatmen steigern',
+                durationMs: buildMs,
+                meta: meta
+              });
+              steps.push({
+                type: 'contract',
+                intensity: '100 % · Scheitelpunkt',
+                label: discreet ? 'Maximum' : 'Voll halten',
+                cue: 'Spannung oben stabil halten, ruhig weiteratmen',
+                durationMs: peakMs,
+                meta: meta
+              });
+              steps.push({
+                type: 'soft',
+                intensity: '40 % · Abklingen',
+                label: discreet ? 'Absenken' : 'Sanft abbauen',
+                cue: 'Spannung kontrolliert wie eine Welle abbauen',
+                durationMs: releaseMs,
+                meta: meta
+              });
+              steps.push({
+                type: 'rest',
+                intensity: '0 % · Ruhephase',
+                label: 'Entspannen',
+                cue: 'Beckenboden komplett weich lassen',
+                durationMs: fullRestMs,
+                meta: meta
+              });
+            } else {
+              steps.push({
+                type: 'contract',
+                intensity: '100 % · Kraftausdauer',
+                label: discreet ? 'Fokus' : 'Anspannen',
+                cue: discreet ? 'Ruhig ausatmen und halten' : 'Ausatmen & kräftig nach innen-oben ziehen',
+                durationMs: totalHoldMs,
+                meta: meta
+              });
+              steps.push({
+                type: 'rest',
+                intensity: '0 % · Entspannung',
+                label: 'Entspannen',
+                cue: 'Vollständig lösen & locker lassen',
+                durationMs: w.restSec * 1000,
+                meta: meta
+              });
+            }
+          }
+
+          if (s < w.sets) {
+            steps.push({
+              type: 'setRest',
+              intensity: '0 % · Satzpause',
+              label: 'Satzpause',
+              cue: 'Tief in den Bauch atmen und komplett lockern',
+              durationMs: (w.setRestSec || 12) * 1000,
+              meta: 'Pause nach Satz ' + s
+            });
+          }
         }
+
         if (w.pulses > 0) {
-          total += 4 + w.pulses * ((w.pulseSec || 0.9) * 2);
+          steps.push({
+            type: 'setRest',
+            intensity: 'Vorbereitung · Schnellkraft',
+            label: 'Gleich Pulse',
+            cue: 'Bereit machen für schnelle, präzise Impulse',
+            durationMs: 4000,
+            meta: 'Übergang Schnellkraft'
+          });
+          const pMs = Math.round((w.pulseSec || 0.9) * 1000);
+          for (let p = 1; p <= w.pulses; p++) {
+            steps.push({
+              type: 'pulse',
+              intensity: '100 % · Schnellkraft',
+              label: discreet ? 'Impuls' : 'Kurz spannen',
+              cue: 'Explosiv anspannen',
+              durationMs: pMs,
+              meta: 'Puls ' + p + '/' + w.pulses
+            });
+            steps.push({
+              type: 'rest',
+              intensity: '0 % · Sofort lösen',
+              label: 'Lösen',
+              cue: 'Sofort wieder locker lassen',
+              durationMs: pMs,
+              meta: 'Puls ' + p + '/' + w.pulses
+            });
+          }
         }
-        return Math.round(total);
+
+        return steps;
+      }
+
+      function estimateDurationSec(w) {
+        const steps = buildWorkoutSteps(w);
+        const totalMs = steps.reduce((acc, s) => acc + s.durationMs, 0);
+        return Math.round(totalMs / 1000);
       }
 
       function formatMinutes(sec) {
         const m = Math.floor(sec / 60);
-        const s = sec % 60;
-        return m + ':' + String(s).padStart(2, '0') + ' Min.';
+        const s = Math.max(0, sec % 60);
+        return m + ':' + String(s).padStart(2, '0');
       }
 
       /* =========================================================
@@ -1889,7 +2287,7 @@
       }
 
       /* =========================================================
-         4. AUDIO, HAPTIC & LIGHT ENGINE (iOS-SAFE)
+         4. AUDIO, HAPTIC & LIGHT ENGINE (NUANCED TONES)
          ========================================================= */
       let audioCtx = null;
 
@@ -1938,12 +2336,14 @@
             osc.stop(now + startOffset + dur + 0.02);
           };
 
-          if (type === 'contract') {
-            playNote(isClear ? 523.25 : 440, 0, 0.22);
-            playNote(isClear ? 659.25 : 554.37, 0.1, 0.26);
+          if (type === 'soft') {
+            playNote(isClear ? 440 : 392, 0, 0.24);
+          } else if (type === 'contract') {
+            playNote(isClear ? 523.25 : 440, 0, 0.18);
+            playNote(isClear ? 659.25 : 554.37, 0.09, 0.26);
           } else if (type === 'rest') {
-            playNote(isClear ? 440 : 392, 0, 0.26);
-            playNote(isClear ? 349.23 : 329.63, 0.11, 0.32);
+            playNote(isClear ? 440 : 392, 0, 0.22);
+            playNote(isClear ? 349.23 : 329.63, 0.1, 0.30);
           } else if (type === 'pulse') {
             playNote(isClear ? 740 : 587.33, 0, 0.12);
           } else if (type === 'complete') {
@@ -1977,13 +2377,17 @@
       }
 
       function triggerPhaseFeedback(phaseType) {
-        if (phaseType === 'contract') {
+        if (phaseType === 'soft') {
+          playTone('soft');
+          triggerVibrate([55]);
+          triggerFlash('var(--phase-soft)');
+        } else if (phaseType === 'contract') {
           playTone('contract');
-          triggerVibrate([90]);
+          triggerVibrate([100]);
           triggerFlash('var(--phase-contract)');
         } else if (phaseType === 'rest' || phaseType === 'setRest') {
           playTone('rest');
-          triggerVibrate([50, 60, 50]);
+          triggerVibrate([45, 55, 45]);
           triggerFlash('var(--phase-rest)');
         } else if (phaseType === 'pulse') {
           playTone('pulse');
@@ -2008,11 +2412,14 @@
         document.getElementById('btn-discreet').classList.toggle('active', discreet);
 
         const active = getActiveWorkout();
-        const durText = formatMinutes(estimateDurationSec(active));
+        const durText = formatMinutes(estimateDurationSec(active)) + ' Min.';
         const nextNum = appState.totalSessions + 1;
         document.getElementById('dash-workout-title').textContent = discreet
-          ? (appState.selectedMode === 'custom' ? 'Eigener Rhythmus' : 'Fokus-Stufe ' + active.id)
+          ? (appState.selectedMode === 'custom' ? 'Eigener Rhythmus' : 'Fokus-Programm ' + active.id)
           : active.title;
+        document.getElementById('dash-workout-tagline').textContent = discreet
+          ? 'Atem- & Entspannungsfokus'
+          : active.tagline;
         document.getElementById('dash-workout-sub').textContent =
           'Sitzung ' + nextNum + ' · ca. ' + durText;
 
@@ -2088,7 +2495,12 @@
       function renderLevelsSheet() {
         const container = document.getElementById('panel-levels');
         container.innerHTML = '';
-        const groups = ['Basis', 'Aufbau', 'Fortgeschritten', 'Experte'];
+        const groups = [
+          'Basis (Wahrnehmung & 50 %)',
+          'Aufbau (Koordination & Fahrstuhl)',
+          'Fortgeschritten (Kraftausdauer)',
+          'Experte (Kompakt-Performance)'
+        ];
 
         groups.forEach((group) => {
           const heading = document.createElement('div');
@@ -2100,13 +2512,12 @@
             const btn = document.createElement('button');
             const isSelected = appState.selectedMode === 'level' && appState.selectedLevelId === lvl.id;
             btn.className = 'level-item' + (isSelected ? ' selected' : '');
-            const pulseTxt = lvl.pulses > 0 ? ' · ' + lvl.pulses + ' Pulse' : '';
             btn.innerHTML =
               '<div>' +
-              '<div class="level-name">' + (appState.discreet ? 'Fokus-Stufe ' + lvl.id : lvl.title) + '</div>' +
-              '<div class="level-desc tabular">' + lvl.contractSec + 's Halten · ' + lvl.restSec + 's Pause · ' + lvl.reps + '×' + lvl.sets + pulseTxt + '</div>' +
+              '<div class="level-name">' + (appState.discreet ? 'Fokus-Programm ' + lvl.id : lvl.title) + '</div>' +
+              '<div class="level-desc">' + lvl.tagline + '</div>' +
               '</div>' +
-              '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(lvl)) + '</span>';
+              '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(lvl)) + ' Min.</span>';
             btn.addEventListener('click', () => {
               appState.selectedMode = 'level';
               appState.selectedLevelId = lvl.id;
@@ -2121,13 +2532,15 @@
 
       function renderCustomBuilder() {
         const cw = appState.customWorkout;
+        document.querySelectorAll('#custom-pattern-group .mode-pill').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.pattern === (cw.pattern || 'standard'));
+        });
         document.getElementById('val-contractSec').textContent = cw.contractSec + 's';
         document.getElementById('val-restSec').textContent = cw.restSec + 's';
         document.getElementById('val-reps').textContent = cw.reps;
         document.getElementById('val-sets').textContent = cw.sets;
-        document.getElementById('val-setRestSec').textContent = cw.setRestSec + 's';
         document.getElementById('val-pulses').textContent = cw.pulses;
-        document.getElementById('custom-duration').textContent = 'ca. ' + formatMinutes(estimateDurationSec(cw));
+        document.getElementById('custom-duration').textContent = 'ca. ' + formatMinutes(estimateDurationSec(cw)) + ' Min.';
       }
 
       function renderSettingsSheet() {
@@ -2152,14 +2565,21 @@
         document.getElementById('stat-total-sessions').textContent = appState.totalSessions;
         document.getElementById('stat-today-sessions').textContent = todayCount;
         const w = getActiveWorkout();
-        const pulseInfo = w.pulses > 0 ? ', ' + w.pulses + ' schnelle Pulse (' + (w.pulseSec || 0.9) + 's)' : '';
-        document.getElementById('stat-active-spec').textContent =
-          'Aktives Profil: ' + w.contractSec + 's Anspannen, ' + w.restSec + 's Entspannen, ' +
-          w.reps + ' Wiederholungen × ' + w.sets + ' Satz/Sätze' + pulseInfo + '.';
+        const patternDesc = {
+          soft: 'Sanfte Aktivierung (50 % Intensität, ohne Pressen)',
+          elevator: 'Fahrstuhl-Steuerung (50 % → 100 % → 50 % → 0 %)',
+          wave: 'Wellen-Verlauf (40→70 % Aufbau, 100 % Scheitel, sanft abbauen)',
+          standard: 'Klassische Kraftausdauer (100 % Anspannen & vollständiges Lösen)'
+        };
+        document.getElementById('stat-active-spec').innerHTML =
+          '<strong>Aktives Programm:</strong> ' + w.title + '<br>' +
+          '<strong>Ablauf:</strong> ' + (w.downSec || 8) + 's Ankommen & Lösen → ' +
+          (patternDesc[w.pattern] || w.tagline) +
+          (w.pulses > 0 ? ' → ' + w.pulses + ' Schnellkraft-Pulse.' : '.');
       }
 
       /* =========================================================
-         7. 60FPS WORKOUT PLAYER + WAKE LOCK
+         7. 60FPS WORKOUT PLAYER + REMAINING TIME + WAKE LOCK
          ========================================================= */
       const RING_CIRCUMFERENCE = 2 * Math.PI * 118;
       let wakeLock = null;
@@ -2190,77 +2610,8 @@
         } catch (e) {}
       }
 
-      function buildWorkoutSteps(w) {
-        const discreet = !!appState.discreet;
-        const steps = [
-          {
-            type: 'prep',
-            label: 'Bereit',
-            cue: discreet ? 'Bequem sitzen und ruhig atmen' : 'Ruhig weiteratmen, Bauch & Gesäß locker lassen',
-            durationMs: 3000,
-            meta: 'Vorbereitung'
-          }
-        ];
-
-        for (let s = 1; s <= w.sets; s++) {
-          for (let r = 1; r <= w.reps; r++) {
-            steps.push({
-              type: 'contract',
-              label: discreet ? 'Fokus' : 'Anspannen',
-              cue: discreet ? 'Ruhig ausatmen und halten' : 'Ausatmen & sanft nach innen ziehen',
-              durationMs: w.contractSec * 1000,
-              meta: 'Satz ' + s + '/' + w.sets + ' · Wdh. ' + r + '/' + w.reps
-            });
-            steps.push({
-              type: 'rest',
-              label: 'Entspannen',
-              cue: discreet ? 'Sanft einatmen und lösen' : 'Vollständig lösen & locker lassen',
-              durationMs: w.restSec * 1000,
-              meta: 'Satz ' + s + '/' + w.sets + ' · Wdh. ' + r + '/' + w.reps
-            });
-          }
-          if (s < w.sets) {
-            steps.push({
-              type: 'setRest',
-              label: 'Satzpause',
-              cue: 'Kurz durchatmen vor dem nächsten Satz',
-              durationMs: w.setRestSec * 1000,
-              meta: 'Pause nach Satz ' + s
-            });
-          }
-        }
-
-        if (w.pulses > 0) {
-          steps.push({
-            type: 'setRest',
-            label: 'Gleich Pulse',
-            cue: 'Bereit machen für schnelle Impulse',
-            durationMs: 4000,
-            meta: 'Übergang'
-          });
-          const pMs = Math.round((w.pulseSec || 0.9) * 1000);
-          for (let p = 1; p <= w.pulses; p++) {
-            steps.push({
-              type: 'pulse',
-              label: discreet ? 'Impuls' : 'Kurz spannen',
-              cue: 'Schnell & präzise anspannen',
-              durationMs: pMs,
-              meta: 'Puls ' + p + '/' + w.pulses
-            });
-            steps.push({
-              type: 'rest',
-              label: 'Lösen',
-              cue: 'Kurz locker lassen',
-              durationMs: pMs,
-              meta: 'Puls ' + p + '/' + w.pulses
-            });
-          }
-        }
-
-        return steps;
-      }
-
       function getPhaseColor(type) {
+        if (type === 'soft') return 'var(--phase-soft)';
         if (type === 'contract') return 'var(--phase-contract)';
         if (type === 'rest' || type === 'setRest') return 'var(--phase-rest)';
         if (type === 'pulse') return 'var(--phase-pulse)';
@@ -2278,8 +2629,14 @@
         document.getElementById('player-cue').textContent = step.cue;
         document.getElementById('ring-fg').style.stroke = color;
 
+        const badge = document.getElementById('intensity-badge');
+        badge.textContent = step.intensity || '';
+        badge.style.color = color;
+        badge.style.borderColor = color;
+
         const core = document.getElementById('organic-core');
-        core.className = 'organic-core phase-' + (step.type === 'setRest' ? 'rest' : step.type);
+        const coreClass = (step.type === 'setRest' || step.type === 'prep') ? 'rest' : step.type;
+        core.className = 'organic-core phase-' + coreClass;
 
         const nextEl = document.getElementById('player-next-up');
         if (nextStep) {
@@ -2302,7 +2659,7 @@
         playerMuted = appState.soundProfile === 'off';
 
         document.getElementById('player-level-title').textContent = appState.discreet
-          ? (appState.selectedMode === 'custom' ? 'Eigener Rhythmus' : 'Fokus-Stufe ' + w.id)
+          ? (appState.selectedMode === 'custom' ? 'Eigener Rhythmus' : 'Fokus-Programm ' + w.id)
           : w.title;
         document.getElementById('btn-player-pause').textContent = 'Pause';
         document.getElementById('player-active-view').classList.remove('hidden');
@@ -2344,20 +2701,25 @@
           if (!playerMuted) {
             triggerPhaseFeedback(playerSteps[currentStepIdx].type);
           } else {
-            triggerVibrate([60]);
+            triggerVibrate([50]);
             triggerFlash(getPhaseColor(playerSteps[currentStepIdx].type));
           }
         }
 
         const cur = playerSteps[currentStepIdx];
-        const remainingMs = Math.max(0, cur.durationMs - stepElapsedMs);
+        const remainingStepMs = Math.max(0, cur.durationMs - stepElapsedMs);
         const progress = Math.min(1, stepElapsedMs / cur.durationMs);
         const offset = RING_CIRCUMFERENCE * progress;
         document.getElementById('ring-fg').style.strokeDashoffset = offset.toFixed(2);
-        document.getElementById('phase-timer').textContent = Math.ceil(remainingMs / 1000);
+        document.getElementById('phase-timer').textContent = Math.ceil(remainingStepMs / 1000);
 
-        const overallPct = Math.min(100, ((completedWorkoutMs + stepElapsedMs) / Math.max(1, totalWorkoutMs)) * 100);
+        const elapsedTotalMs = completedWorkoutMs + stepElapsedMs;
+        const remainingTotalSec = Math.ceil(Math.max(0, totalWorkoutMs - elapsedTotalMs) / 1000);
+        const overallPct = Math.min(100, (elapsedTotalMs / Math.max(1, totalWorkoutMs)) * 100);
+
         document.getElementById('overall-fill').style.width = overallPct.toFixed(1) + '%';
+        document.getElementById('overall-pct-lbl').textContent = 'Fortschritt: ' + Math.round(overallPct) + ' %';
+        document.getElementById('player-remaining-total').textContent = 'Restzeit: ' + formatMinutes(remainingTotalSec);
 
         rafId = requestAnimationFrame(tickPlayer);
       }
@@ -2375,6 +2737,8 @@
 
         if (!playerMuted) triggerPhaseFeedback('complete');
         document.getElementById('overall-fill').style.width = '100%';
+        document.getElementById('overall-pct-lbl').textContent = 'Fortschritt: 100 %';
+        document.getElementById('player-remaining-total').textContent = 'Restzeit: 0:00';
         document.getElementById('player-active-view').classList.add('hidden');
         document.getElementById('player-bottom-controls').classList.add('hidden');
         document.getElementById('player-complete-view').classList.remove('hidden');
@@ -2394,7 +2758,7 @@
          8. PWA SERVICE WORKER & OFFLINE STATUS
          ========================================================= */
       let swRegistration = null;
-      let swState = 'preview'; // 'active' | 'installing' | 'preview'
+      let swState = 'preview';
 
       function renderPwaStatus() {
         const online = navigator.onLine;
@@ -2511,7 +2875,6 @@
           openSheet('sheet-settings');
         });
 
-        // Close buttons & backdrop tap
         document.querySelectorAll('[data-close]').forEach((btn) => {
           btn.addEventListener('click', () => closeSheet(btn.dataset.close));
         });
@@ -2522,7 +2885,6 @@
           });
         });
 
-        // Level/Custom tabs
         document.getElementById('tab-levels').addEventListener('click', () => {
           document.getElementById('tab-levels').classList.add('active');
           document.getElementById('tab-custom').classList.remove('active');
@@ -2538,7 +2900,6 @@
           renderCustomBuilder();
         });
 
-        // Presets
         document.querySelectorAll('.preset-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             const p = PRESETS[btn.dataset.preset];
@@ -2548,14 +2909,19 @@
           });
         });
 
-        // Custom steppers
+        document.querySelectorAll('#custom-pattern-group .mode-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.customWorkout.pattern = btn.dataset.pattern;
+            renderCustomBuilder();
+          });
+        });
+
         const limits = {
-          contractSec: [2, 30],
-          restSec: [2, 30],
-          reps: [3, 30],
-          sets: [1, 5],
-          setRestSec: [5, 60],
-          pulses: [0, 30]
+          contractSec: [3, 15],
+          restSec: [4, 15],
+          reps: [4, 15],
+          sets: [1, 3],
+          pulses: [0, 20]
         };
 
         document.querySelectorAll('.step-btn').forEach((btn) => {
@@ -2576,7 +2942,6 @@
           closeSheet('sheet-levels');
         });
 
-        // Goal options
         document.querySelectorAll('.goal-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
             appState.dailyGoal = Number(btn.dataset.goal);
@@ -2588,7 +2953,6 @@
           });
         });
 
-        // Settings
         document.querySelectorAll('.theme-btn').forEach((btn) => {
           btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
         });
@@ -2618,7 +2982,8 @@
 
         document.getElementById('btn-test-signals').addEventListener('click', () => {
           unlockAudio();
-          playTone('contract');
+          playTone('soft');
+          setTimeout(() => playTone('contract'), 260);
           triggerVibrate([90, 50, 90]);
           triggerFlash('var(--primary)');
         });
@@ -2643,7 +3008,6 @@
           }
         });
 
-        // Player controls
         document.getElementById('btn-player-close').addEventListener('click', stopWorkout);
         document.getElementById('btn-complete-done').addEventListener('click', stopWorkout);
 
@@ -2679,4 +3043,3 @@
   </script>
 </body>
 </html>
-```[cite: 5]
