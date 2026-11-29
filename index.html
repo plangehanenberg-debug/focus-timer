@@ -923,6 +923,252 @@
     .complete-icon { width: 76px; height: 76px; border-radius: 50%; background-color: var(--primary-tint); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; }
     .complete-title { font-size: 26px; font-weight: 850; margin: 0 0 8px; }
     .complete-sub { font-size: 15px; color: var(--text-muted); margin: 0 0 24px; line-height: 1.45; }
+  
+    /* v9: Onboarding, Maintenance Mode, Feedback Loop & Session Preview */
+    .mode-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background-color: var(--primary-tint);
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .mode-chip.maintenance {
+      background-color: var(--accent-streak-tint);
+      color: var(--accent-streak);
+    }
+
+    .feedback-card {
+      width: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 18px;
+      text-align: left;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feedback-title {
+      font-size: 13px;
+      font-weight: 750;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .fb-btn {
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 10px 6px;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+
+    .fb-btn:active { transform: scale(0.95); }
+    .fb-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-tint);
+      color: var(--primary);
+    }
+
+    .fb-advice {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background-color: var(--primary-tint);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 650;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fb-action-btn {
+      border: none;
+      background-color: var(--primary);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Onboarding Fullscreen Overlay */
+    #onboarding-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: calc(20px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+
+    .onb-box {
+      max-width: 440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .onb-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .onb-title {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 850;
+      line-height: 1.18;
+    }
+
+    .onb-sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .onb-opt {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .onb-opt.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-tint);
+    }
+
+    .onb-opt-title { font-size: 15px; font-weight: 750; margin-bottom: 2px; }
+    .onb-opt-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.35; }
+
+    .onb-rhythm-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0 18px;
+    }
+
+    .onb-rhythm-btn {
+      height: 48px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .onb-rhythm-btn.selected {
+      border-color: var(--primary);
+      background-color: var(--primary-tint);
+      color: var(--primary);
+    }
+
+    /* Session Preview Sheet */
+    .preview-curve-box {
+      background-color: var(--surface-soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .preview-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preview-step-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .preview-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--primary-tint);
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tech-tip-box {
+      background-color: var(--primary-tint);
+      color: var(--primary);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .maintenance-card-banner {
+      background-color: var(--accent-streak-tint);
+      color: var(--accent-streak);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
   </style>
 </head>
 <body data-theme="sage">
@@ -992,6 +1238,7 @@
         <button class="link-btn" id="btn-open-levels">Level wählen ›</button>
       </div>
 
+      <div class="mode-chip" id="dash-mode-chip">Aufbauphase</div>
       <div class="workout-title-row">
         <h2 class="workout-title" id="dash-workout-title">Aufbau 4 – 4-Stufen-Fahrstuhl</h2>
         <div class="sparkline-box" id="dash-sparkline" title="Spannungsprofil"></div>
@@ -1113,12 +1360,34 @@
         <h3 class="sheet-title" id="sheet-levels-title">Workout wählen</h3>
         <button class="sheet-close" data-close="sheet-levels" aria-label="Schließen">×</button>
       </div>
-      <div class="tabs">
-        <button class="tab-btn active" id="tab-levels">10 Programme</button>
+      <div class="tabs" style="grid-template-columns: 1fr 1fr 1fr;">
+        <button class="tab-btn active" id="tab-levels">Aufbau (1–10)</button>
+        <button class="tab-btn" id="tab-maintenance">Erhaltung</button>
         <button class="tab-btn" id="tab-custom">Eigene Übung</button>
       </div>
       <div class="sheet-body">
         <div id="panel-levels"></div>
+        <div id="panel-maintenance" class="hidden">
+          <div class="maintenance-card-banner">
+            <strong>Dauerhafter Erhaltungsplan</strong><br>
+            Hält dein erreichtes Niveau ohne Steigerungsdruck. Jede Einheit rotiert automatisch zwischen 4-Stufen-Fahrstuhl, 5-Stufen-Präzision, Welle, Zufalls-Stufen und Kraftausdauer.
+          </div>
+          <div class="control-row">
+            <div>
+              <div class="control-label">Erhaltungs-Rotation aktiv</div>
+              <div class="control-sub">Wechselt nach jeder Session automatisch das Profil</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chk-maintenance-mode" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="info-note" id="maint-next-preview" style="margin-bottom:14px;">
+            Nächste Rotation: 4-Stufen-Fahrstuhl (25–100 %)
+          </div>
+          <button class="btn-primary-full" id="btn-activate-maintenance">Erhaltungsplan starten / übernehmen</button>
+          <button class="btn-secondary-full" id="btn-skip-rotation">Nächstes Rotations-Profil wählen</button>
+        </div>
         <div id="panel-custom" class="hidden">
           <div class="preset-row">
             <button class="preset-btn" data-preset="elev4">4-Stufen (25%)</button>
@@ -1141,9 +1410,9 @@
           <div class="control-row">
             <div><div class="control-label">Ankommen & Lösen</div><div class="control-sub">Entspannungs-Vorlauf</div></div>
             <div class="stepper">
-              <button class="step-btn" data-field="downSec" data-delta="-2">−</button>
-              <span class="step-val tabular" id="val-downSec">8s</span>
-              <button class="step-btn" data-field="downSec" data-delta="2">+</button>
+              <button class="step-btn" data-field="downSec" data-delta="-1">−</button>
+              <span class="step-val tabular" id="val-downSec">3s</span>
+              <button class="step-btn" data-field="downSec" data-delta="1">+</button>
             </div>
           </div>
           <div class="control-row">
@@ -1216,6 +1485,67 @@
         </div>
         <button class="btn-primary-full" data-close="sheet-goal">Fertig</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Sheet: Session Preview (Details) -->
+  <div class="sheet-backdrop" id="sheet-preview">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle-area"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="preview-title">Ablauf & Technik</h3>
+        <button class="sheet-close" data-close="sheet-preview" aria-label="Schließen">×</button>
+      </div>
+      <div class="sheet-body">
+        <div class="preview-curve-box">
+          <div class="control-sub" style="margin-bottom:6px;font-weight:700;">Spannungsverlauf einer Wiederholung</div>
+          <svg width="100%" height="58" viewBox="0 0 300 58" preserveAspectRatio="none" id="preview-curve-svg">
+            <line x1="0" y1="8" x2="300" y2="8" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="0" y1="30" x2="300" y2="30" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="0" y1="52" x2="300" y2="52" stroke="var(--border)" stroke-width="1"/>
+            <path id="preview-curve-path" d="" fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="preview-steps-list" id="preview-steps-list"></div>
+        <div class="tech-tip-box" id="preview-tech-tip"></div>
+        <button class="btn-primary-full" id="btn-preview-start">Jetzt starten</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Onboarding Overlay (First Start / Recalibration) -->
+  <div id="onboarding-overlay" class="hidden">
+    <div class="onb-box">
+      <div class="onb-kicker">Kurze Einstufung</div>
+      <h2 class="onb-title">Wo stehst du aktuell?</h2>
+      <p class="onb-sub">Wähle deinen Einstiegspunkt – die App passt sich nach jeder Einheit automatisch an dein Feedback an.</p>
+
+      <button class="onb-opt" data-onb-level="1">
+        <div class="onb-opt-title">Neu / Einstieg</div>
+        <div class="onb-opt-desc">Startet mit Basis 1 – Wahrnehmung, Lockerung & 50-%-Kontrolle.</div>
+      </button>
+      <button class="onb-opt selected" data-onb-level="3">
+        <div class="onb-opt-title">Gelegentlich trainiert</div>
+        <div class="onb-opt-desc">Startet mit Aufbau 3 – Stufen-Kontrolle (Fahrstuhl) & erste Pulse.</div>
+      </button>
+      <button class="onb-opt" data-onb-level="6">
+        <div class="onb-opt-title">Bereits trainiert</div>
+        <div class="onb-opt-desc">Startet mit Fortgeschritten 6 – 5-Stufen-Präzision & Kraftausdauer.</div>
+      </button>
+      <button class="onb-opt" data-onb-level="maintenance">
+        <div class="onb-opt-title">Dauerhafter Erhaltungsplan</div>
+        <div class="onb-opt-desc">Niveau halten mit automatischer Profil-Rotation ohne Steigerungsdruck.</div>
+      </button>
+
+      <div class="control-sub" style="margin-top:12px;font-weight:700;">Tagesrhythmus (Einheiten pro Tag)</div>
+      <div class="onb-rhythm-row">
+        <button class="onb-rhythm-btn" data-onb-goal="1">1× täglich</button>
+        <button class="onb-rhythm-btn" data-onb-goal="2">2× täglich</button>
+        <button class="onb-rhythm-btn selected" data-onb-goal="3">3× täglich</button>
+      </div>
+
+      <button class="btn-primary-full" id="btn-onb-finish">Trainingsplan übernehmen</button>
+      <button class="btn-secondary-full" id="btn-onb-skip">Überspringen</button>
     </div>
   </div>
 
@@ -1366,6 +1696,7 @@
 
         <div class="setting-section">
           <div class="setting-heading">Daten</div>
+          <button class="btn-secondary-full" id="btn-reopen-onboarding">Einstufung / Trainingsplan neu wählen</button>
           <button class="btn-danger-full" id="btn-reset">Trainingsdaten zurücksetzen</button>
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
@@ -1410,7 +1741,7 @@
         </svg>
         <div class="organic-core" id="organic-core">
           <div class="phase-label" id="phase-label">Ankommen</div>
-          <div class="phase-timer tabular" id="phase-timer">8</div>
+          <div class="phase-timer tabular" id="phase-timer">3</div>
           <div class="core-intensity" id="core-intensity">0 % · Lösen</div>
         </div>
       </div>
@@ -1453,14 +1784,37 @@
     </div>
 
     <div class="player-center hidden" id="player-complete-view">
-      <div class="complete-box">
+      <div class="complete-box" style="width:100%;max-width:400px;">
         <div class="complete-icon">
           <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"/>
           </svg>
         </div>
         <h2 class="complete-title">Geschafft!</h2>
-        <p class="complete-sub" id="complete-sub">Einheit abgeschlossen und im Tagesfortschritt gespeichert.</p>
+        <p class="complete-sub" id="complete-sub" style="margin-bottom:16px;">Einheit abgeschlossen und gespeichert.</p>
+
+        <div class="feedback-card" id="complete-feedback-card">
+          <div class="feedback-title">Wie hat sich diese Einheit angefühlt?</div>
+          <div class="feedback-grid">
+            <button class="fb-btn" data-effort="easy">
+              <span style="font-size:18px;">↑</span>
+              <span>Zu leicht</span>
+            </button>
+            <button class="fb-btn" data-effort="good">
+              <span style="font-size:18px;">✓</span>
+              <span>Genau richtig</span>
+            </button>
+            <button class="fb-btn" data-effort="hard">
+              <span style="font-size:18px;">↓</span>
+              <span>Anstrengend</span>
+            </button>
+          </div>
+          <div class="fb-advice hidden" id="fb-advice-box">
+            <span id="fb-advice-text"></span>
+            <button class="fb-action-btn hidden" id="btn-fb-action"></button>
+          </div>
+        </div>
+
         <button class="btn-primary-full" id="btn-complete-done">Zurück zur Übersicht</button>
       </div>
     </div>
@@ -1493,7 +1847,7 @@
           tagline: 'Aktives Lösen + 8× 50%-Spannung (ohne Pressen)',
           pattern: 'soft',
           targetSessions: 8,
-          downSec: 8, contractSec: 5, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 0, pulseSec: 1.0
+          downSec: 3, contractSec: 5, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 0, pulseSec: 1.0
         },
         {
           id: 2,
@@ -1502,7 +1856,7 @@
           tagline: 'Lösen + 8× 6s (50 %) + 5 sanfte Impulse',
           pattern: 'soft',
           targetSessions: 8,
-          downSec: 8, contractSec: 6, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 5, pulseSec: 1.0
+          downSec: 3, contractSec: 6, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 5, pulseSec: 1.0
         },
         {
           id: 3,
@@ -1511,7 +1865,7 @@
           tagline: 'Stufenweise: 50 % → 100 % → 50 % → 0 %',
           pattern: 'elevator',
           targetSessions: 10,
-          downSec: 8, contractSec: 6, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 1.0
+          downSec: 3, contractSec: 6, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 1.0
         },
         {
           id: 4,
@@ -1520,7 +1874,7 @@
           tagline: 'Feindosierung: 25 → 50 → 75 → 100 % & abwärts',
           pattern: 'elevator4',
           targetSessions: 10,
-          downSec: 8, contractSec: 8, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 0.9
+          downSec: 3, contractSec: 8, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 0.9
         },
         {
           id: 5,
@@ -1529,7 +1883,7 @@
           tagline: 'Fließender Aufbau (40→100 %) & langsames Absenken',
           pattern: 'wave',
           targetSessions: 10,
-          downSec: 10, contractSec: 8, restSec: 7, reps: 8, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.9
+          downSec: 3, contractSec: 8, restSec: 7, reps: 8, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.9
         },
         {
           id: 6,
@@ -1538,7 +1892,7 @@
           tagline: 'Präzise 5 Etagen: 20 → 40 → 60 → 80 → 100 %',
           pattern: 'elevator5',
           targetSessions: 12,
-          downSec: 10, contractSec: 10, restSec: 6, reps: 5, sets: 1, setRestSec: 15, pulses: 8, pulseSec: 0.9
+          downSec: 3, contractSec: 10, restSec: 6, reps: 5, sets: 1, setRestSec: 15, pulses: 8, pulseSec: 0.9
         },
         {
           id: 7,
@@ -1547,7 +1901,7 @@
           tagline: 'Wechselnde Zielstufen (25/50/75/100 %) per Zufall',
           pattern: 'random4',
           targetSessions: 12,
-          downSec: 8, contractSec: 8, restSec: 6, reps: 6, sets: 1, setRestSec: 15, pulses: 10, pulseSec: 0.85
+          downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 1, setRestSec: 15, pulses: 10, pulseSec: 0.85
         },
         {
           id: 8,
@@ -1556,7 +1910,7 @@
           tagline: '10× 10s Halten (100 %) + 10 schnelle Pulse',
           pattern: 'standard',
           targetSessions: 12,
-          downSec: 10, contractSec: 10, restSec: 8, reps: 10, sets: 1, setRestSec: 15, pulses: 10, pulseSec: 0.85
+          downSec: 3, contractSec: 10, restSec: 8, reps: 10, sets: 1, setRestSec: 15, pulses: 10, pulseSec: 0.85
         },
         {
           id: 9,
@@ -1565,7 +1919,7 @@
           tagline: 'Zufällige 5-Stufen-Abfolgen (20/40/60/80/100 %) + Pulse',
           pattern: 'random5',
           targetSessions: 15,
-          downSec: 10, contractSec: 10, restSec: 6, reps: 6, sets: 1, setRestSec: 15, pulses: 12, pulseSec: 0.8
+          downSec: 3, contractSec: 10, restSec: 6, reps: 6, sets: 1, setRestSec: 15, pulses: 12, pulseSec: 0.8
         },
         {
           id: 10,
@@ -1574,14 +1928,14 @@
           tagline: '2× 6 Wdh. 4-Stufen-Fahrstuhl + 16 Schnellkraft-Pulse',
           pattern: 'elevator4',
           targetSessions: 15,
-          downSec: 10, contractSec: 8, restSec: 6, reps: 6, sets: 2, setRestSec: 15, pulses: 16, pulseSec: 0.8
+          downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 2, setRestSec: 15, pulses: 16, pulseSec: 0.8
         }
       ];
 
       const PRESETS = {
-        elev4: { pattern: 'elevator4', downSec: 8, contractSec: 8, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 0.9 },
-        elev5: { pattern: 'elevator5', downSec: 8, contractSec: 10, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.9 },
-        random4: { pattern: 'random4', downSec: 8, contractSec: 8, restSec: 6, reps: 6, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.85 }
+        elev4: { pattern: 'elevator4', downSec: 3, contractSec: 8, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 0.9 },
+        elev5: { pattern: 'elevator5', downSec: 3, contractSec: 10, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.9 },
+        random4: { pattern: 'random4', downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.85 }
       };
 
       const THEME_META = {
@@ -1603,7 +1957,7 @@
         customWorkout: {
           title: 'Eigene Übung',
           pattern: 'elevator4',
-          downSec: 8,
+          downSec: 3,
           contractSec: 8,
           restSec: 6,
           reps: 5,
@@ -1612,6 +1966,9 @@
           pulses: 6,
           pulseSec: 0.9
         },
+        onboarded: false,
+        maintenanceIndex: 0,
+        effortStreak: { type: null, count: 0 },
         totalSessions: 0,
         levelCompletions: {},
         history: {},
@@ -1646,9 +2003,11 @@
           const merged = Object.assign({}, defaultState, parsed, {
             customWorkout: Object.assign({}, defaultState.customWorkout, parsed.customWorkout || {}),
             levelCompletions: parsed.levelCompletions || {},
-            history: parsed.history || {}
+            history: parsed.history || {},
+            effortStreak: parsed.effortStreak || { type: null, count: 0 }
           });
           merged.lightMode = normalizeLightMode(parsed.lightMode, parsed.flash);
+          if (merged.totalSessions > 0) merged.onboarded = true;
           return merged;
         } catch (e) {
           return JSON.parse(JSON.stringify(defaultState));
@@ -1688,7 +2047,22 @@
         return streak;
       }
 
+      const MAINTENANCE_ROTATION_IDS = [4, 6, 5, 7, 8, 9];
+
+      function getMaintenanceLevel() {
+        const idx = (appState.maintenanceIndex || 0) % MAINTENANCE_ROTATION_IDS.length;
+        const lvlId = MAINTENANCE_ROTATION_IDS[idx];
+        return LEVELS.find((l) => l.id === lvlId) || LEVELS[3];
+      }
+
       function getActiveWorkout() {
+        if (appState.selectedMode === 'maintenance') {
+          const base = getMaintenanceLevel();
+          return Object.assign({}, base, {
+            isMaintenance: true,
+            title: 'Erhaltung · ' + base.title.split('–')[1].trim()
+          });
+        }
         if (appState.selectedMode === 'custom') {
           const cw = appState.customWorkout;
           const mapNames = {
@@ -1739,7 +2113,7 @@
       }
 
       function buildWorkoutSteps(w, deterministic) {
-        const downSec = w.downSec !== undefined ? w.downSec : 8;
+        const downSec = w.downSec !== undefined ? w.downSec : 3;
         const steps = [];
 
         if (downSec > 0) {
@@ -1986,7 +2360,7 @@
             label: 'Gleich Pulse', stealthLabel: 'Rhythmus-Wechsel',
             cue: 'Bereit machen für schnelle, präzise Impulse',
             stealthCue: 'Kurze Intervalle folgen',
-            durationMs: 4000, meta: 'Übergang'
+            durationMs: 2000, meta: 'Übergang'
           });
           const pMs = Math.round((w.pulseSec || 0.9) * 1000);
           for (let p = 1; p <= w.pulses; p++) {
@@ -2009,6 +2383,15 @@
           }
         }
 
+        // Trim long trailing rest at the very end of the workout to max 2s
+        if (steps.length > 0) {
+          const lastStep = steps[steps.length - 1];
+          if (lastStep.type === 'rest' && lastStep.durationMs > 2000) {
+            lastStep.durationMs = 2000;
+            lastStep.cue = 'Kurz lösen – gleich geschafft!';
+          }
+        }
+
         return steps;
       }
 
@@ -2028,8 +2411,13 @@
         const todayKey = getTodayKey();
         appState.history[todayKey] = (appState.history[todayKey] || 0) + 1;
         appState.totalSessions += 1;
-        const activeKey = appState.selectedMode === 'custom' ? 'custom' : String(appState.selectedLevelId);
-        appState.levelCompletions[activeKey] = (appState.levelCompletions[activeKey] || 0) + 1;
+        if (appState.selectedMode === 'maintenance') {
+          appState.levelCompletions['maintenance'] = (appState.levelCompletions['maintenance'] || 0) + 1;
+          appState.maintenanceIndex = ((appState.maintenanceIndex || 0) + 1) % MAINTENANCE_ROTATION_IDS.length;
+        } else {
+          const activeKey = appState.selectedMode === 'custom' ? 'custom' : String(appState.selectedLevelId);
+          appState.levelCompletions[activeKey] = (appState.levelCompletions[activeKey] || 0) + 1;
+        }
         selectedChartDateKey = todayKey;
         saveState();
         updateDashboard();
@@ -2085,12 +2473,21 @@
         return typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
       }
 
-      function unlockAudio() {
+      function unlockAudio(forceRecreate) {
         try {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
           if (!AudioContextClass) return;
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (forceRecreate && audioCtx && audioCtx.state !== 'running') {
+            try { audioCtx.close(); } catch (e) {}
+            audioCtx = null;
+          }
+          if (!audioCtx || audioCtx.state === 'closed') {
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state !== 'running') {
+            const p = audioCtx.resume();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
           const buffer = audioCtx.createBuffer(1, 1, 22050);
           const source = audioCtx.createBufferSource();
           source.buffer = buffer;
@@ -2099,11 +2496,25 @@
         } catch (e) {}
       }
 
+      function handleAppResume() {
+        if (document.visibilityState === 'hidden') return;
+        unlockAudio(false);
+        const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden');
+        if (playerOpen && !isPaused) {
+          lastFrameTs = performance.now();
+          acquireWakeLock();
+        }
+      }
+
       function playTone(type, levelFrac) {
         if (appState.soundProfile === 'off') return;
         try {
-          unlockAudio();
+          if (!audioCtx || audioCtx.state === 'closed') unlockAudio(false);
           if (!audioCtx) return;
+          if (audioCtx.state !== 'running') {
+            const p = audioCtx.resume();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
           const now = audioCtx.currentTime;
           const vol = Math.max(0.05, Math.min(1, Number(appState.volume) || 0.6)) * 0.35;
           const isClear = appState.soundProfile === 'clear';
@@ -2225,12 +2636,23 @@
           ? 'Atem- & Entspannungsfokus'
           : active.tagline;
 
-        const lvlKey = appState.selectedMode === 'custom' ? 'custom' : String(active.id);
+        const modeChip = document.getElementById('dash-mode-chip');
+        const lvlKey = appState.selectedMode === 'custom' ? 'custom' : (appState.selectedMode === 'maintenance' ? 'maintenance' : String(active.id));
         const doneInLevel = appState.levelCompletions[lvlKey] || 0;
         const progWrap = document.getElementById('dash-level-progress-wrap');
         const lvlBanner = document.getElementById('level-up-banner');
+        const lvlUpBtn = document.getElementById('btn-level-up');
 
-        if (appState.selectedMode === 'level') {
+        if (appState.selectedMode === 'maintenance') {
+          modeChip.textContent = discreet ? 'Fokus-Rotation' : 'Erhaltungsplan · Rotation';
+          modeChip.className = 'mode-chip maintenance';
+          progWrap.classList.add('hidden');
+          lvlBanner.classList.add('hidden');
+          document.getElementById('dash-workout-sub').textContent =
+            'Rotation ' + ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1) + '/' + MAINTENANCE_ROTATION_IDS.length + ' · ca. ' + durText;
+        } else if (appState.selectedMode === 'level') {
+          modeChip.textContent = discreet ? 'Fokus-Pfad' : 'Aufbauphase · Stufe ' + active.id + '/10';
+          modeChip.className = 'mode-chip';
           const target = active.targetSessions || 10;
           const pctLvl = Math.min(100, Math.round((doneInLevel / target) * 100));
           progWrap.classList.remove('hidden');
@@ -2242,13 +2664,20 @@
           if (doneInLevel >= target && active.id < LEVELS.length) {
             const nextLvl = LEVELS.find((l) => l.id === active.id + 1);
             lvlBanner.classList.remove('hidden');
+            lvlUpBtn.textContent = 'Wechseln';
             document.getElementById('level-up-text').textContent = discreet
               ? 'Ziel erreicht – bereit für Fokus-Programm ' + nextLvl.id + '?'
               : 'Bereit für ' + nextLvl.title.split('–')[0].trim() + '?';
+          } else if (doneInLevel >= target && active.id === LEVELS.length) {
+            lvlBanner.classList.remove('hidden');
+            lvlUpBtn.textContent = 'Starten';
+            document.getElementById('level-up-text').textContent = 'Aufbau abgeschlossen – in den Erhaltungsplan wechseln?';
           } else {
             lvlBanner.classList.add('hidden');
           }
         } else {
+          modeChip.textContent = 'Individuell';
+          modeChip.className = 'mode-chip';
           progWrap.classList.add('hidden');
           lvlBanner.classList.add('hidden');
           document.getElementById('dash-workout-sub').textContent =
@@ -2435,7 +2864,7 @@
         document.querySelectorAll('#custom-pattern-group .mode-pill').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.pattern === (cw.pattern || 'standard'));
         });
-        document.getElementById('val-downSec').textContent = (cw.downSec !== undefined ? cw.downSec : 8) + 's';
+        document.getElementById('val-downSec').textContent = (cw.downSec !== undefined ? cw.downSec : 3) + 's';
         document.getElementById('val-contractSec').textContent = cw.contractSec + 's';
         document.getElementById('val-restSec').textContent = cw.restSec + 's';
         document.getElementById('val-reps').textContent = cw.reps;
@@ -2464,6 +2893,126 @@
         resetStep = false;
         document.getElementById('btn-reset').textContent = 'Trainingsdaten zurücksetzen';
         document.getElementById('reset-msg').classList.add('hidden');
+      }
+
+      function renderPreviewSheet() {
+        const w = getActiveWorkout();
+        const discreet = !!appState.discreet;
+        document.getElementById('preview-title').textContent = discreet ? 'Ablauf & Fokus' : 'Ablauf & Technik';
+
+        // Draw single-rep curve preview
+        const pathMap = {
+          soft: 'M4 52 L34 52 L34 30 L170 30 L170 52 L296 52',
+          standard: 'M4 52 L34 52 L34 8 L170 8 L170 52 L296 52',
+          elevator: 'M4 52 L26 52 L26 30 L96 30 L96 8 L176 8 L176 30 L220 30 L220 52 L296 52',
+          elevator4: 'M4 52 L20 52 L20 41 L64 41 L64 30 L108 30 L108 19 L152 19 L152 8 L200 8 L200 30 L236 30 L236 52 L296 52',
+          elevator5: 'M4 52 L16 52 L16 43 L52 43 L52 34 L88 34 L88 25 L124 25 L124 16 L160 16 L160 8 L202 8 L202 34 L236 34 L236 52 L296 52',
+          random4: 'M4 52 L20 52 L20 30 L76 30 L76 8 L136 8 L136 41 L192 41 L192 19 L246 19 L246 52 L296 52',
+          random5: 'M4 52 L20 52 L20 34 L76 34 L76 16 L136 16 L136 43 L192 43 L192 8 L246 8 L246 52 L296 52',
+          wave: 'M4 52 C45 52, 65 8, 120 8 L168 8 C205 8, 225 52, 260 52 L296 52'
+        };
+        document.getElementById('preview-curve-path').setAttribute('d', pathMap[w.pattern] || pathMap.standard);
+
+        const list = document.getElementById('preview-steps-list');
+        const mainDesc = w.reps + '× ' + w.sets + ' Satz/Sätze (' + w.contractSec + 's Spannung / ' + w.restSec + 's Pause)';
+        const pulseDesc = w.pulses > 0 ? w.pulses + ' schnelle Schnellkraft-Pulse zum Abschluss' : 'Ruhiger Ausklang ohne Pulse';
+        list.innerHTML =
+          '<div class="preview-step-row"><span class="preview-step-num">1</span><span>' + (w.downSec || 3) + 's Ankommen & bewusstes Lösen</span></div>' +
+          '<div class="preview-step-row"><span class="preview-step-num">2</span><span>' + mainDesc + '</span></div>' +
+          '<div class="preview-step-row"><span class="preview-step-num">3</span><span>' + pulseDesc + '</span></div>';
+
+        const tips = {
+          soft: 'Technik-Fokus: Nur 50 % anheben – Bauch, Gesäß und Oberschenkel bleiben komplett entspannt.',
+          standard: 'Technik-Fokus: Beim Ausatmen kräftig nach innen-oben ziehen und in der Pause vollständig weich werden.',
+          elevator: 'Technik-Fokus: Beim Abwärtsfahren bewusst auf 50 % abbremsen, statt die Spannung abrupt fallen zu lassen.',
+          elevator4: 'Technik-Fokus: Jede 25-%-Etage sauber ansteuern und beim Abstieg kontrolliert über 50 % abbremsen.',
+          elevator5: 'Technik-Fokus: Feindosierung in 20-%-Schritten – ruhig weiteratmen, nicht die Luft anhalten.',
+          random4: 'Technik-Fokus: Folge dem Licht-Fahrstuhl am Rand – besonders das gezielte Absenken (z. B. 100 → 50 %) trainiert Kontrolle.',
+          random5: 'Technik-Fokus: Reagiere präzise auf jede Zielstufe, ohne mit der Bauchpresse nachzuhelfen.',
+          wave: 'Technik-Fokus: Spannung fließend mit dem Ausatmen aufbauen und ebenso gleichmäßig wieder abbauen.'
+        };
+        document.getElementById('preview-tech-tip').textContent = discreet
+          ? 'Fokus: Ruhig und gleichmäßig durch die Nase ein- und entspannt ausatmen.'
+          : (tips[w.pattern] || tips.standard);
+      }
+
+      function renderMaintenancePanel() {
+        document.getElementById('chk-maintenance-mode').checked = appState.selectedMode === 'maintenance';
+        const nextM = getMaintenanceLevel();
+        document.getElementById('maint-next-preview').textContent =
+          'Nächste Rotation (' + ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1) + '/' + MAINTENANCE_ROTATION_IDS.length + '): ' + nextM.title;
+      }
+
+      let pendingFeedbackAction = null;
+      function handleEffortFeedback(effort) {
+        document.querySelectorAll('.fb-btn').forEach((b) => {
+          b.classList.toggle('selected', b.dataset.effort === effort);
+        });
+
+        const adviceBox = document.getElementById('fb-advice-box');
+        const adviceTxt = document.getElementById('fb-advice-text');
+        const actionBtn = document.getElementById('btn-fb-action');
+        adviceBox.classList.remove('hidden');
+        actionBtn.classList.add('hidden');
+        pendingFeedbackAction = null;
+
+        if (appState.effortStreak && appState.effortStreak.type === effort) {
+          appState.effortStreak.count += 1;
+        } else {
+          appState.effortStreak = { type: effort, count: 1 };
+        }
+
+        if (appState.selectedMode === 'maintenance') {
+          adviceTxt.textContent = effort === 'hard'
+            ? 'Gespeichert. Nimm dir morgen gerne nur 1–2 lockere Einheiten.'
+            : 'Gespeichert. Die nächste Erhaltungs-Rotation wartet schon auf dich.';
+          saveState();
+          return;
+        }
+
+        if (effort === 'easy') {
+          if (appState.selectedMode === 'level') {
+            const key = String(appState.selectedLevelId);
+            appState.levelCompletions[key] = (appState.levelCompletions[key] || 0) + 1; // +1 bonus credit
+          }
+          if (appState.effortStreak.count >= 2 && appState.selectedMode === 'level' && appState.selectedLevelId < LEVELS.length) {
+            const nextLvl = LEVELS.find((l) => l.id === appState.selectedLevelId + 1);
+            adviceTxt.textContent = '2× in Folge leicht – direkt weiter zu ' + nextLvl.title.split('–')[0].trim() + '?';
+            actionBtn.textContent = 'Aufsteigen';
+            actionBtn.classList.remove('hidden');
+            pendingFeedbackAction = 'levelUp';
+          } else {
+            adviceTxt.textContent = 'Stark! Zählt doppelt auf deinen Stufen-Fortschritt.';
+          }
+        } else if (effort === 'good') {
+          adviceTxt.textContent = 'Optimaler Trainingsreiz – genau so weitermachen.';
+        } else if (effort === 'hard') {
+          if (appState.effortStreak.count >= 2 && appState.selectedMode === 'level' && appState.selectedLevelId > 1) {
+            const prevLvl = LEVELS.find((l) => l.id === appState.selectedLevelId - 1);
+            adviceTxt.textContent = '2× sehr anstrengend – für saubere Technik kurz zurück zu ' + prevLvl.title.split('–')[0].trim() + '?';
+            actionBtn.textContent = 'Anpassen';
+            actionBtn.classList.remove('hidden');
+            pendingFeedbackAction = 'levelDown';
+          } else {
+            adviceTxt.textContent = 'Kein Druck – bleib entspannt auf dieser Stufe, bis sie sich leicht anfühlt.';
+          }
+        }
+        saveState();
+        updateDashboard();
+      }
+
+      let onbSelectedLevel = '3';
+      let onbSelectedGoal = 3;
+      function openOnboarding() {
+        document.getElementById('onboarding-overlay').classList.remove('hidden');
+        document.getElementById('start-dock').classList.add('hidden');
+      }
+      function closeOnboarding() {
+        document.getElementById('onboarding-overlay').classList.add('hidden');
+        appState.onboarded = true;
+        saveState();
+        updateDashboard();
+        updateDockVisibility();
       }
 
       function renderStatsSheet() {
@@ -2771,6 +3320,8 @@
         document.getElementById('player-remaining-total').textContent = 'Restzeit: 0:00';
         document.getElementById('player-active-view').classList.add('hidden');
         document.getElementById('player-bottom-controls').classList.add('hidden');
+        document.querySelectorAll('.fb-btn').forEach((b) => b.classList.remove('selected'));
+        document.getElementById('fb-advice-box').classList.add('hidden');
         document.getElementById('player-complete-view').classList.remove('hidden');
         document.getElementById('complete-sub').textContent =
           'Heute absolviert: ' + appState.history[todayKey] + ' von ' + appState.dailyGoal + ' Einheiten.';
@@ -2792,7 +3343,7 @@
         const msg = document.getElementById('backup-msg');
         msg.classList.remove('hidden');
         const payload = JSON.stringify({
-          version: 7,
+          version: 9,
           exportedAt: new Date().toISOString(),
           totalSessions: appState.totalSessions,
           levelCompletions: appState.levelCompletions,
@@ -3007,8 +3558,13 @@
         });
 
         document.getElementById('btn-level-up').addEventListener('click', () => {
-          if (appState.selectedMode === 'level' && appState.selectedLevelId < LEVELS.length) {
-            appState.selectedLevelId += 1;
+          if (appState.selectedMode === 'level') {
+            if (appState.selectedLevelId < LEVELS.length) {
+              appState.selectedLevelId += 1;
+            } else {
+              appState.selectedMode = 'maintenance';
+            }
+            appState.effortStreak = { type: null, count: 0 };
             saveState();
             updateDashboard();
           }
@@ -3021,8 +3577,13 @@
         });
 
         document.getElementById('btn-workout-info').addEventListener('click', () => {
-          renderStatsSheet();
-          openSheet('sheet-stats');
+          renderPreviewSheet();
+          openSheet('sheet-preview');
+        });
+
+        document.getElementById('btn-preview-start').addEventListener('click', () => {
+          closeSheet('sheet-preview');
+          startWorkout();
         });
 
         document.getElementById('btn-open-goal').addEventListener('click', () => {
@@ -3052,19 +3613,95 @@
           });
         });
 
-        document.getElementById('tab-levels').addEventListener('click', () => {
-          document.getElementById('tab-levels').classList.add('active');
-          document.getElementById('tab-custom').classList.remove('active');
-          document.getElementById('panel-levels').classList.remove('hidden');
-          document.getElementById('panel-custom').classList.add('hidden');
+        const switchLevelTab = (tabName) => {
+          ['levels', 'maintenance', 'custom'].forEach((t) => {
+            document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
+            document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
+          });
+          if (tabName === 'custom') renderCustomBuilder();
+          if (tabName === 'maintenance') renderMaintenancePanel();
+        };
+        document.getElementById('tab-levels').addEventListener('click', () => switchLevelTab('levels'));
+        document.getElementById('tab-maintenance').addEventListener('click', () => switchLevelTab('maintenance'));
+        document.getElementById('tab-custom').addEventListener('click', () => switchLevelTab('custom'));
+
+        document.getElementById('chk-maintenance-mode').addEventListener('change', (e) => {
+          appState.selectedMode = e.target.checked ? 'maintenance' : 'level';
+          saveState();
+          updateDashboard();
+          renderMaintenancePanel();
         });
 
-        document.getElementById('tab-custom').addEventListener('click', () => {
-          document.getElementById('tab-custom').classList.add('active');
-          document.getElementById('tab-levels').classList.remove('active');
-          document.getElementById('panel-custom').classList.remove('hidden');
-          document.getElementById('panel-levels').classList.add('hidden');
-          renderCustomBuilder();
+        document.getElementById('btn-activate-maintenance').addEventListener('click', () => {
+          appState.selectedMode = 'maintenance';
+          saveState();
+          updateDashboard();
+          closeSheet('sheet-levels');
+        });
+
+        document.getElementById('btn-skip-rotation').addEventListener('click', () => {
+          appState.maintenanceIndex = ((appState.maintenanceIndex || 0) + 1) % MAINTENANCE_ROTATION_IDS.length;
+          saveState();
+          renderMaintenancePanel();
+          updateDashboard();
+        });
+
+        document.querySelectorAll('.fb-btn').forEach((btn) => {
+          btn.addEventListener('click', () => handleEffortFeedback(btn.dataset.effort));
+        });
+
+        document.getElementById('btn-fb-action').addEventListener('click', () => {
+          if (pendingFeedbackAction === 'levelUp' && appState.selectedLevelId < LEVELS.length) {
+            appState.selectedLevelId += 1;
+            appState.effortStreak = { type: null, count: 0 };
+            saveState();
+            updateDashboard();
+            document.getElementById('fb-advice-text').textContent = 'Aufgestiegen! Nächstes Training startet auf der neuen Stufe.';
+            document.getElementById('btn-fb-action').classList.add('hidden');
+          } else if (pendingFeedbackAction === 'levelDown' && appState.selectedLevelId > 1) {
+            appState.selectedLevelId -= 1;
+            appState.effortStreak = { type: null, count: 0 };
+            saveState();
+            updateDashboard();
+            document.getElementById('fb-advice-text').textContent = 'Angepasst! Nächstes Training startet eine Stufe ruhiger.';
+            document.getElementById('btn-fb-action').classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.onb-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            onbSelectedLevel = btn.dataset.onbLevel;
+            document.querySelectorAll('.onb-opt').forEach((b) => b.classList.toggle('selected', b === btn));
+            if (onbSelectedLevel === 'maintenance' && onbSelectedGoal === 3) {
+              onbSelectedGoal = 2;
+              document.querySelectorAll('.onb-rhythm-btn').forEach((b) => b.classList.toggle('selected', Number(b.dataset.onbGoal) === 2));
+            }
+          });
+        });
+
+        document.querySelectorAll('.onb-rhythm-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            onbSelectedGoal = Number(btn.dataset.onbGoal);
+            document.querySelectorAll('.onb-rhythm-btn').forEach((b) => b.classList.toggle('selected', b === btn));
+          });
+        });
+
+        document.getElementById('btn-onb-finish').addEventListener('click', () => {
+          if (onbSelectedLevel === 'maintenance') {
+            appState.selectedMode = 'maintenance';
+          } else {
+            appState.selectedMode = 'level';
+            appState.selectedLevelId = Number(onbSelectedLevel) || 3;
+          }
+          appState.dailyGoal = onbSelectedGoal;
+          closeOnboarding();
+        });
+
+        document.getElementById('btn-onb-skip').addEventListener('click', closeOnboarding);
+
+        document.getElementById('btn-reopen-onboarding').addEventListener('click', () => {
+          closeSheet('sheet-settings');
+          openOnboarding();
         });
 
         document.querySelectorAll('.preset-btn').forEach((btn) => {
@@ -3084,7 +3721,7 @@
         });
 
         const limits = {
-          downSec: [0, 20],
+          downSec: [0, 15],
           contractSec: [4, 20],
           restSec: [4, 15],
           reps: [3, 15],
@@ -3219,6 +3856,16 @@
 
         window.addEventListener('online', renderPwaStatus);
         window.addEventListener('offline', renderPwaStatus);
+        document.addEventListener('visibilitychange', handleAppResume);
+        window.addEventListener('focus', handleAppResume);
+        window.addEventListener('pageshow', handleAppResume);
+        const recoverAudioOnGesture = () => {
+          if (audioCtx && audioCtx.state !== 'running') {
+            unlockAudio(audioCtx.state === 'interrupted');
+          }
+        };
+        document.addEventListener('touchstart', recoverAudioOnGesture, { passive: true });
+        document.addEventListener('pointerdown', recoverAudioOnGesture, { passive: true });
       }
 
       window.addEventListener('DOMContentLoaded', () => {
@@ -3228,6 +3875,9 @@
         updateDashboard();
         renderPwaStatus();
         registerServiceWorker();
+        if (!appState.onboarded) {
+          openOnboarding();
+        }
       });
     })();
   </script>
