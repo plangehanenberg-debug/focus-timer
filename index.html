@@ -1252,6 +1252,85 @@
       background-color: var(--primary);
     }
 
+  
+    /* v15: Continuity Tiles, Joker Badge & 12-Week Heatmap */
+    .joker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background-color: var(--primary-tint);
+      color: var(--primary);
+    }
+
+    .joker-badge.empty {
+      background-color: transparent;
+      color: var(--text-muted);
+      font-weight: 650;
+    }
+
+    .heatmap-wrap {
+      background-color: var(--surface-soft);
+      border-radius: 14px;
+      padding: 12px 10px 10px;
+      margin-bottom: 10px;
+    }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 4px;
+    }
+
+    .hm-col {
+      display: grid;
+      grid-template-rows: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .hm-cell {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 3.5px;
+      background-color: var(--border);
+    }
+
+    .hm-cell.lvl-1 { background-color: var(--primary); opacity: 0.35; }
+    .hm-cell.lvl-2 { background-color: var(--primary); opacity: 0.68; }
+    .hm-cell.lvl-3 { background-color: var(--primary); opacity: 1; }
+    .hm-cell.future { opacity: 0.08; }
+
+    .heatmap-legend {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 650;
+    }
+
+    .hm-legend-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .hm-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2.5px;
+      display: inline-block;
+      background-color: var(--border);
+    }
+    .hm-dot.lvl-1 { background-color: var(--primary); opacity: 0.35; }
+    .hm-dot.lvl-2 { background-color: var(--primary); opacity: 0.68; }
+    .hm-dot.lvl-3 { background-color: var(--primary); opacity: 1; }
+
   </style>
 </head>
 <body data-theme="sage">
@@ -1320,7 +1399,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title">Auf v14 aktualisiert</strong>
+        <strong id="update-restore-title">Auf v15 aktualisiert</strong>
         <span id="update-restore-text">Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?</span>
       </div>
       <div class="nudge-actions">
@@ -1404,7 +1483,7 @@
       </div>
     </section>
 
-    <!-- Card 3: Streaks -->
+    <!-- Card 3: Continuity & Milestones (v15) -->
     <section class="card">
       <div class="card-head">
         <div class="card-head-left">
@@ -1413,27 +1492,24 @@
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
             </svg>
           </div>
-          <span class="card-label">Aktuelle Serien</span>
+          <span class="card-label">Kontinuität &amp; Meilensteine</span>
         </div>
       </div>
       <div class="streak-grid">
-        <div class="streak-box" id="streak-box-1">
-          <span class="streak-star hidden" id="streak-star-1">★</span>
-          <div class="streak-cap">1 Session<br>pro Tag</div>
-          <div class="streak-val tabular" id="streak-val-1">0</div>
-          <div class="streak-unit">Tage</div>
+        <div class="streak-box" id="cont-box-streak">
+          <div class="streak-cap">Ziel-Serie</div>
+          <div class="streak-val tabular" id="cont-val-streak">0</div>
+          <div class="joker-badge empty" id="cont-joker-badge">0 Joker</div>
         </div>
-        <div class="streak-box" id="streak-box-2">
-          <span class="streak-star hidden" id="streak-star-2">★</span>
-          <div class="streak-cap">2 Sessions<br>pro Tag</div>
-          <div class="streak-val tabular" id="streak-val-2">0</div>
-          <div class="streak-unit">Tage</div>
+        <div class="streak-box" id="cont-box-week">
+          <div class="streak-cap">Diese Woche</div>
+          <div class="streak-val tabular" id="cont-val-week">0/7</div>
+          <div class="streak-unit" id="cont-sub-week">Tage aktiv</div>
         </div>
-        <div class="streak-box" id="streak-box-3">
-          <span class="streak-star hidden" id="streak-star-3">★</span>
-          <div class="streak-cap">3 Sessions<br>pro Tag</div>
-          <div class="streak-val tabular" id="streak-val-3">0</div>
-          <div class="streak-unit">Tage</div>
+        <div class="streak-box" id="cont-box-total">
+          <div class="streak-cap">Aktive Tage</div>
+          <div class="streak-val tabular" id="cont-val-total">0</div>
+          <div class="streak-unit tabular" id="cont-sub-total">Ziel: 7</div>
         </div>
       </div>
     </section>
@@ -1711,8 +1787,20 @@
             <div class="stat-lbl">Beste Serie (Tage)</div>
           </div>
         </div>
-        <div class="setting-heading" style="margin-top:4px;">Verlauf der letzten 30 Tage</div>
-        <div class="month-chart" id="month-chart"></div>
+        <div class="setting-heading" style="margin-top:4px;">Aktivitäts-Heatmap (12 Wochen)</div>
+        <div class="heatmap-wrap">
+          <div class="heatmap-grid" id="heatmap-grid"></div>
+          <div class="heatmap-legend">
+            <span>Vor 12 Wochen</span>
+            <span class="hm-legend-dots">
+              <span class="hm-dot"></span>
+              <span class="hm-dot lvl-1"></span>
+              <span class="hm-dot lvl-2"></span>
+              <span class="hm-dot lvl-3"></span>
+            </span>
+            <span>Heute</span>
+          </div>
+        </div>
         <div class="info-note" id="stat-active-spec"></div>
       </div>
     </div>
@@ -1826,6 +1914,7 @@
             <button class="btn-secondary-full" style="margin-top:0;" id="btn-import-file">Datei laden…</button>
           </div>
           <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
+          <div class="info-note" id="vault-status-note">Lokaler Doppel-Speicher (IndexedDB) wird geprüft…</div>
           <div class="info-note hidden" id="backup-msg"></div>
         </div>
 
@@ -1960,6 +2049,7 @@
         </div>
 
         <button class="btn-primary-full" id="btn-complete-done">Zurück zur Übersicht</button>
+        <button class="btn-secondary-full hidden" id="btn-complete-backup">Backup jetzt in „Dateien“ sichern</button>
       </div>
     </div>
 
@@ -2089,12 +2179,13 @@
         night: { bg: '#11161B', c1: '#1E2D36', c2: '#38B2AC' }
       };
 
-      const APP_VERSION = 14;
+      const APP_VERSION = 15;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
       const defaultState = {
         appVersion: APP_VERSION,
+        updatedAt: 0,
         theme: 'sage',
         discreet: false,
         stealthMinimal: false,
@@ -2169,8 +2260,110 @@
         }
       }
 
+      /* =========================================================
+         1b. AUTOMATIC DUAL-STORAGE VAULT (localStorage + IndexedDB)
+         Mirrors state + last 5 rolling snapshots to IndexedDB and
+         requests persistent storage so iOS doesn't wipe progress.
+         ========================================================= */
+      const IDB_NAME = 'focus_timer_vault_v1';
+      const IDB_STORE = 'state_store';
+      let vaultActive = false;
+
+      function openVaultDB() {
+        return new Promise((resolve, reject) => {
+          if (typeof indexedDB === 'undefined') return reject(new Error('No IDB'));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function mirrorStateToVault(stateCopy) {
+        try {
+          const db = await openVaultDB();
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          const store = tx.objectStore(IDB_STORE);
+          store.put(stateCopy, 'current');
+
+          // Rolling auto-snapshots (last 5 states)
+          const snapReq = store.get('snapshots');
+          snapReq.onsuccess = () => {
+            const snaps = Array.isArray(snapReq.result) ? snapReq.result : [];
+            const lastSnap = snaps[snaps.length - 1];
+            if (!lastSnap || lastSnap.totalSessions !== stateCopy.totalSessions) {
+              snaps.push({ savedAt: stateCopy.updatedAt, totalSessions: stateCopy.totalSessions, data: stateCopy });
+              while (snaps.length > 5) snaps.shift();
+              store.put(snaps, 'snapshots');
+            }
+          };
+          vaultActive = true;
+          updateVaultStatusUI();
+        } catch (e) {}
+      }
+
+      async function reconcileVaultOnStartup() {
+        try {
+          if (navigator.storage && navigator.storage.persist) {
+            navigator.storage.persist().catch(() => {});
+          }
+          const db = await openVaultDB();
+          vaultActive = true;
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.get('current');
+          req.onsuccess = () => {
+            const vState = req.result;
+            if (vState && typeof vState === 'object') {
+              const vaultBetter =
+                (Number(vState.totalSessions) || 0) > (Number(appState.totalSessions) || 0) ||
+                ((Number(vState.totalSessions) || 0) === (Number(appState.totalSessions) || 0) &&
+                  (Number(vState.updatedAt) || 0) > (Number(appState.updatedAt) || 0));
+              if (vaultBetter) {
+                appState = Object.assign({}, defaultState, vState, {
+                  customWorkout: Object.assign({}, defaultState.customWorkout, vState.customWorkout || {}),
+                  levelCompletions: vState.levelCompletions || {},
+                  history: vState.history || {},
+                  effortStreak: vState.effortStreak || { type: null, count: 0 },
+                  appVersion: APP_VERSION
+                });
+                if (appState.totalSessions > 0) appState.onboarded = true;
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+                applyTheme(appState.theme);
+                updateDashboard();
+                if (appState.onboarded && !document.getElementById('onboarding-overlay').classList.contains('hidden')) {
+                  closeOnboarding();
+                }
+              } else {
+                mirrorStateToVault(JSON.parse(JSON.stringify(appState)));
+              }
+            } else {
+              mirrorStateToVault(JSON.parse(JSON.stringify(appState)));
+            }
+            updateVaultStatusUI();
+          };
+        } catch (e) {
+          updateVaultStatusUI();
+        }
+      }
+
+      function updateVaultStatusUI() {
+        const el = document.getElementById('vault-status-note');
+        if (!el) return;
+        el.textContent = vaultActive
+          ? 'Automatischer Doppel-Speicher (localStorage + IndexedDB mit 5 Snapshots) ist aktiv.'
+          : 'Lokaler Speicher aktiv (IndexedDB in dieser Umgebung nicht verfügbar).';
+      }
+
       function saveState() {
+        appState.updatedAt = Date.now();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+        mirrorStateToVault(JSON.parse(JSON.stringify(appState)));
       }
 
       /* =========================================================
@@ -2185,21 +2378,67 @@
 
       function getTodayKey() { return formatDateKey(new Date()); }
 
-      function getStreak(minPerDay) {
+      function getGoalStreakWithJokers() {
+        const goal = Math.max(1, appState.dailyGoal || 1);
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const keys = Object.keys(appState.history || {}).filter((k) => (appState.history[k] || 0) > 0).sort();
+        if (!keys.length) return { streak: 0, jokers: 0, goalMetToday: false };
+
+        const firstParts = keys[0].split('-').map(Number);
+        const start = new Date(firstParts[0], firstParts[1] - 1, firstParts[2]);
+        const todayKey = formatDateKey(today);
+        const goalMetToday = (appState.history[todayKey] || 0) >= goal;
+
         let streak = 0;
-        const d = new Date();
-        const todayCount = appState.history[formatDateKey(d)] || 0;
-        if (todayCount < minPerDay) d.setDate(d.getDate() - 1);
-        while (true) {
+        let jokers = 0;
+        let daysTowardJoker = 0;
+
+        for (let d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
           const key = formatDateKey(d);
-          if ((appState.history[key] || 0) >= minPerDay) {
-            streak++;
-            d.setDate(d.getDate() - 1);
-          } else {
-            break;
+          const isToday = key === todayKey;
+          const count = appState.history[key] || 0;
+
+          if (count >= goal) {
+            streak += 1;
+            daysTowardJoker += 1;
+            if (daysTowardJoker >= 7) {
+              jokers = Math.min(2, jokers + 1);
+              daysTowardJoker = 0;
+            }
+          } else if (!isToday) {
+            if (jokers > 0 && streak > 0) {
+              jokers -= 1; // Automatic Ruhetag-Joker absorbs 1 missed day
+            } else {
+              streak = 0;
+              jokers = 0;
+              daysTowardJoker = 0;
+            }
           }
         }
-        return streak;
+        return { streak, jokers, goalMetToday };
+      }
+
+      function getThisWeekActiveDays() {
+        const today = new Date();
+        const dayOfWeek = today.getDay(); // 0=Sun, 1=Mon...
+        const diffToMon = (dayOfWeek + 6) % 7;
+        const monday = new Date(today);
+        monday.setDate(today.getDate() - diffToMon);
+        let active = 0;
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(monday);
+          d.setDate(monday.getDate() + i);
+          if ((appState.history[formatDateKey(d)] || 0) > 0) active++;
+        }
+        return active;
+      }
+
+      function getTotalActiveDaysAndMilestone() {
+        const activeDays = Object.keys(appState.history || {}).filter((k) => (appState.history[k] || 0) > 0).length;
+        const milestones = [7, 14, 30, 50, 75, 100, 150, 200, 365, 500, 1000];
+        const nextMilestone = milestones.find((m) => m > activeDays) || (activeDays + 100);
+        return { activeDays, nextMilestone };
       }
 
       const MAINTENANCE_ROTATION_IDS = [4, 6, 5, 7, 8, 9];
@@ -3062,16 +3301,20 @@
         bar.style.width = pct + '%';
         bar.classList.toggle('done', remaining === 0);
 
-        [1, 2, 3].forEach((minCount) => {
-          const val = getStreak(minCount);
-          const box = document.getElementById('streak-box-' + minCount);
-          const star = document.getElementById('streak-star-' + minCount);
-          document.getElementById('streak-val-' + minCount).textContent = val;
-          box.classList.toggle('achieved', todayCount >= minCount);
-          const isTarget = goal === minCount || (goal > 3 && minCount === 3);
-          box.classList.toggle('goal-target', isTarget);
-          star.classList.toggle('hidden', !isTarget);
-        });
+        const streakInfo = getGoalStreakWithJokers();
+        document.getElementById('cont-val-streak').textContent = streakInfo.streak;
+        const jokerBadge = document.getElementById('cont-joker-badge');
+        jokerBadge.textContent = streakInfo.jokers > 0 ? ('🛡 ' + streakInfo.jokers + ' Joker') : '7T = 1 Joker';
+        jokerBadge.classList.toggle('empty', streakInfo.jokers === 0);
+        document.getElementById('cont-box-streak').classList.toggle('achieved', streakInfo.goalMetToday);
+
+        const weekActive = getThisWeekActiveDays();
+        document.getElementById('cont-val-week').textContent = weekActive + '/7';
+        document.getElementById('cont-box-week').classList.toggle('achieved', weekActive >= 5);
+
+        const totalInfo = getTotalActiveDaysAndMilestone();
+        document.getElementById('cont-val-total').textContent = totalInfo.activeDays;
+        document.getElementById('cont-sub-total').textContent = 'Ziel: ' + totalInfo.nextMilestone;
 
         renderWeekChart();
         renderNudgeBanners();
@@ -3455,24 +3698,42 @@
         document.getElementById('stat-total-sessions').textContent = appState.totalSessions;
         document.getElementById('stat-today-sessions').textContent = todayCount;
 
-        // 28-day average & 30-day bar chart
-        const monthEl = document.getElementById('month-chart');
-        monthEl.innerHTML = '';
+        // 28-day average & 12-week heatmap (Mon-Sun columns)
+        const hmGrid = document.getElementById('heatmap-grid');
+        hmGrid.innerHTML = '';
         const today = new Date();
+        today.setHours(0, 0, 0, 0);
         let sum28 = 0;
-        const maxVal = Math.max(appState.dailyGoal, 3);
-
-        for (let i = 29; i >= 0; i--) {
+        for (let i = 0; i < 28; i++) {
           const d = new Date(today);
           d.setDate(today.getDate() - i);
-          const key = formatDateKey(d);
-          const c = appState.history[key] || 0;
-          if (i < 28) sum28 += c;
-          const hPct = c > 0 ? Math.max(14, Math.min(100, Math.round((c / maxVal) * 100))) : 5;
-          const bar = document.createElement('div');
-          bar.className = 'month-bar' + (c > 0 ? ' has-val' : '') + (c >= appState.dailyGoal ? ' goal-met' : '');
-          bar.style.height = hPct + '%';
-          monthEl.appendChild(bar);
+          sum28 += (appState.history[formatDateKey(d)] || 0);
+        }
+
+        const dayOfWeek = today.getDay();
+        const diffToMon = (dayOfWeek + 6) % 7;
+        const thisMonday = new Date(today);
+        thisMonday.setDate(today.getDate() - diffToMon);
+        const startMonday = new Date(thisMonday);
+        startMonday.setDate(thisMonday.getDate() - 11 * 7);
+
+        for (let wIdx = 0; wIdx < 12; wIdx++) {
+          const col = document.createElement('div');
+          col.className = 'hm-col';
+          for (let rIdx = 0; rIdx < 7; rIdx++) {
+            const cellDate = new Date(startMonday);
+            cellDate.setDate(startMonday.getDate() + wIdx * 7 + rIdx);
+            const cell = document.createElement('div');
+            if (cellDate > today) {
+              cell.className = 'hm-cell future';
+            } else {
+              const c = appState.history[formatDateKey(cellDate)] || 0;
+              const lvl = c === 0 ? '' : (c === 1 ? ' lvl-1' : (c === 2 ? ' lvl-2' : ' lvl-3'));
+              cell.className = 'hm-cell' + lvl;
+            }
+            col.appendChild(cell);
+          }
+          hmGrid.appendChild(col);
         }
 
         document.getElementById('stat-avg-week').textContent = (sum28 / 28).toFixed(1).replace('.', ',');
@@ -3907,6 +4168,9 @@
         document.getElementById('player-complete-view').classList.remove('hidden');
         document.getElementById('complete-sub').textContent =
           'Heute absolviert: ' + appState.history[todayKey] + ' von ' + appState.dailyGoal + ' Einheiten.';
+        const isSunday = new Date().getDay() === 0;
+        const showQuickBackup = isSunday || (appState.totalSessions > 0 && appState.totalSessions % 10 === 0);
+        document.getElementById('btn-complete-backup').classList.toggle('hidden', !showQuickBackup);
       }
 
       function stopWorkout() {
@@ -4454,6 +4718,7 @@
 
         document.getElementById('btn-player-close').addEventListener('click', stopWorkout);
         document.getElementById('btn-complete-done').addEventListener('click', stopWorkout);
+        document.getElementById('btn-complete-backup').addEventListener('click', exportBackupFile);
 
         document.getElementById('btn-player-pause').addEventListener('click', () => togglePlayerPause(false));
         document.getElementById('btn-player-skip').addEventListener('click', skipCurrentStep);
@@ -4508,6 +4773,7 @@
         updateDashboard();
         renderPwaStatus();
         registerServiceWorker();
+        reconcileVaultOnStartup();
         if (!appState.onboarded) {
           openOnboarding();
         }
