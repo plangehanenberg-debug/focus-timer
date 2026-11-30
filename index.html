@@ -572,15 +572,15 @@
     .goal-count { font-size: 13px; font-weight: 700; color: var(--text-muted); }
 
     .quick-log-btn {
-      border: 1px solid var(--border);
-      background-color: var(--accent-goal-tint);
-      color: var(--accent-goal);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 10px;
+      border: 1px solid transparent;
+      background-color: var(--primary-tint);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 750;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease, background-color 0.2s ease;
     }
     .quick-log-btn:active { transform: scale(0.92); }
 
@@ -783,7 +783,7 @@
     /* Goal picker grid */
     .goal-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 18px; }
     .goal-opt { height: 56px; border-radius: 15px; border: 1.5px solid var(--border); background-color: var(--surface-soft); color: var(--text-main); font-size: 18px; font-weight: 800; cursor: pointer; }
-    .goal-opt.active { border-color: var(--accent-goal); background-color: var(--accent-goal-tint); color: var(--accent-goal); }
+    .goal-opt.active { border-color: var(--primary); background-color: var(--primary-tint); color: var(--primary); }
 
     /* Stats Sheet */
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
@@ -1367,8 +1367,8 @@
     .hero-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(160deg, var(--surface) 0%, var(--surface-soft) 100%);
-      border: 1px solid var(--glass-border);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
     }
 
     .hero-top {
@@ -1530,6 +1530,68 @@
       opacity: 0.55;
     }
 
+  
+    /* v19: Streamlined Active Program Card & Cohesive Color Hierarchy */
+    .program-head-clean {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .program-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .program-kicker.maintenance {
+      color: var(--accent-streak);
+    }
+
+    .sparkline-clean {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--primary);
+      opacity: 0.85;
+      padding: 2px 0;
+    }
+
+    .workout-title-clean {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      margin: 0;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .program-meta-clean {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .details-link-clean {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body data-theme="obsidian">
@@ -1565,7 +1627,7 @@
         <p class="header-sub" id="hdr-sub">Beginnen Sie Ihr Training</p>
         <div class="offline-chip hidden" id="offline-chip">
           <span class="status-dot warn"></span>
-          Offline-Modus aktiv
+          <span data-i18n="offlineActive">Offline mode active</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1587,35 +1649,35 @@
     <!-- v12: Non-Standalone iOS Home-Screen Hint -->
     <div class="nudge-banner hidden" id="install-banner">
       <div>
-        <strong>Als App installieren</strong>
-        <span>In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.</span>
+        <strong data-i18n="installTitle">Install as App</strong>
+        <span data-i18n-html="installBody">In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.</span>
       </div>
       <div class="nudge-actions">
-        <button class="nudge-close" id="btn-dismiss-install" aria-label="Schließen">×</button>
+        <button class="nudge-close" id="btn-dismiss-install" aria-label="Close">×</button>
       </div>
     </div>
 
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title">Updated to v17</strong>
-        <span id="update-restore-text">Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?</span>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v19</strong>
+        <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
-        <button class="nudge-btn" id="btn-update-import">Backup laden…</button>
-        <button class="nudge-close" id="btn-dismiss-update" aria-label="Schließen">×</button>
+        <button class="nudge-btn" id="btn-update-import" data-i18n="updateImportBtn">Load Backup…</button>
+        <button class="nudge-close" id="btn-dismiss-update" aria-label="Close">×</button>
       </div>
     </div>
 
     <!-- v12: Periodic Backup Reminder Banner -->
     <div class="nudge-banner hidden" id="backup-reminder-banner">
       <div>
-        <strong>Fortschritt sichern</strong>
-        <span id="backup-reminder-text">Du hast bereits 25 Sessions absolviert – kurz als Datei sichern?</span>
+        <strong data-i18n="backupRemTitle">Save Progress</strong>
+        <span id="backup-reminder-text">25 sessions reached — save a backup file?</span>
       </div>
       <div class="nudge-actions">
-        <button class="nudge-btn" id="btn-quick-backup">Sichern</button>
-        <button class="nudge-close" id="btn-dismiss-backup" aria-label="Später">×</button>
+        <button class="nudge-btn" id="btn-quick-backup" data-i18n="backupRemBtn">Save</button>
+        <button class="nudge-close" id="btn-dismiss-backup" aria-label="Later">×</button>
       </div>
     </div>
 
@@ -1639,36 +1701,25 @@
         </div>
       </div>
       <div class="hero-goal-row">
-        <button class="link-btn goal-color" id="btn-open-goal" style="min-height:30px;padding:2px 0;">Edit Goal ›</button>
+        <button class="link-btn" id="btn-open-goal" style="min-height:30px;padding:2px 0;">Edit Goal ›</button>
         <button class="quick-log-btn" id="btn-quick-log" title="Quick log session">+1 Session</button>
       </div>
     </section>
 
-    <!-- Card 2: Active Workout -->
+    <!-- Card 2: Active Workout (v19 Streamlined) -->
     <section class="card">
-      <div class="card-head">
-        <div class="card-head-left">
-          <div class="card-badge badge-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/>
-              <path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/>
-            </svg>
-          </div>
-          <span class="card-label" id="lbl-next-workout">Next Session</span>
-        </div>
-        <button class="link-btn" id="btn-open-levels">Programs ›</button>
+      <div class="program-head-clean">
+        <span class="program-kicker" id="dash-mode-chip">Level 4/10</span>
+        <button class="link-btn" id="btn-open-levels" style="min-height:28px;padding:2px 0;">Programs ›</button>
       </div>
 
-      <div class="mode-chip" id="dash-mode-chip">Build Phase</div>
-      <div class="workout-title-row">
-        <h2 class="workout-title" id="dash-workout-title">Build 4 – 4-Stage Elevator</h2>
-        <div class="sparkline-box" id="dash-sparkline" title="Tension Profile"></div>
+      <div class="workout-title-row" style="align-items:center;margin-bottom:10px;">
+        <h2 class="workout-title-clean" id="dash-workout-title">4-Stage Elevator</h2>
+        <div class="sparkline-clean" id="dash-sparkline" title="Tension Profile"></div>
       </div>
-      <div class="workout-tagline" id="dash-workout-tagline">Fine control: 25 → 50 → 75 → 100 %</div>
 
-      <div class="workout-progress-line" id="dash-level-progress-wrap">
+      <div class="workout-progress-line" id="dash-level-progress-wrap" style="margin:0 0 2px;">
         <div class="mini-track"><div class="mini-fill" id="dash-level-fill" style="width:0%"></div></div>
-        <span class="mini-label tabular" id="dash-level-progress-txt">0 / 10</span>
       </div>
 
       <div class="level-up-banner hidden" id="level-up-banner">
@@ -1676,9 +1727,9 @@
         <button class="level-up-btn" id="btn-level-up">Upgrade</button>
       </div>
 
-      <div class="workout-meta-row">
-        <div class="workout-sub tabular" id="dash-workout-sub">Session 1 · ~2:00 min</div>
-        <button class="pill-info" id="btn-workout-info">Details</button>
+      <div class="program-meta-clean">
+        <div class="workout-sub tabular" id="dash-workout-sub">0/10 · ~2:00 min</div>
+        <button class="details-link-clean" id="btn-workout-info">Details ›</button>
       </div>
     </section>
 
@@ -1750,25 +1801,25 @@
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle-area"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
-        <h3 class="sheet-title" id="sheet-levels-title">Workout wählen</h3>
-        <button class="sheet-close" data-close="sheet-levels" aria-label="Schließen">×</button>
+        <h3 class="sheet-title" id="sheet-levels-title">Training Programs</h3>
+        <button class="sheet-close" data-close="sheet-levels" aria-label="Close">×</button>
       </div>
       <div class="tabs" style="grid-template-columns: 1fr 1fr 1fr;">
-        <button class="tab-btn active" id="tab-levels">Aufbau (1–10)</button>
-        <button class="tab-btn" id="tab-maintenance">Erhaltung</button>
-        <button class="tab-btn" id="tab-custom">Eigene Übung</button>
+        <button class="tab-btn active" id="tab-levels" data-i18n="tabBuild">Build (1–10)</button>
+        <button class="tab-btn" id="tab-maintenance" data-i18n="tabMaint">Maintenance</button>
+        <button class="tab-btn" id="tab-custom" data-i18n="tabCustom">Custom</button>
       </div>
       <div class="sheet-body">
         <div id="panel-levels"></div>
         <div id="panel-maintenance" class="hidden">
-          <div class="maintenance-card-banner">
-            <strong>Dauerhafter Erhaltungsplan</strong><br>
-            Hält dein erreichtes Niveau ohne Steigerungsdruck. Jede Einheit rotiert automatisch zwischen 4-Stufen-Fahrstuhl, 5-Stufen-Präzision, Welle, Zufalls-Stufen und Kraftausdauer.
+          <div class="maintenance-card-banner" data-i18n-html="maintBannerHtml">
+            <strong>Ongoing Maintenance Plan</strong><br>
+            Maintains your peak level without progression pressure. Automatically rotates between 4-Stage Elevator, 5-Stage Precision, Wave, Random Targets, and Endurance.
           </div>
           <div class="control-row">
             <div>
-              <div class="control-label">Erhaltungs-Rotation aktiv</div>
-              <div class="control-sub">Wechselt nach jeder Session automatisch das Profil</div>
+              <div class="control-label" data-i18n="maintToggleTitle">Maintenance Rotation Active</div>
+              <div class="control-sub" data-i18n="maintToggleSub">Automatically switches profile after each session</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="chk-maintenance-mode" />
@@ -1776,32 +1827,32 @@
             </label>
           </div>
           <div class="info-note" id="maint-next-preview" style="margin-bottom:14px;">
-            Nächste Rotation: 4-Stufen-Fahrstuhl (25–100 %)
+            Next Rotation: 4-Stage Elevator (25–100%)
           </div>
-          <button class="btn-primary-full" id="btn-activate-maintenance">Erhaltungsplan starten / übernehmen</button>
-          <button class="btn-secondary-full" id="btn-skip-rotation">Nächstes Rotations-Profil wählen</button>
+          <button class="btn-primary-full" id="btn-activate-maintenance" data-i18n="maintActivateBtn">Start / Apply Maintenance Plan</button>
+          <button class="btn-secondary-full" id="btn-skip-rotation" data-i18n="maintSkipBtn">Switch to Next Rotation Profile</button>
         </div>
         <div id="panel-custom" class="hidden">
           <div class="preset-row">
-            <button class="preset-btn" data-preset="elev4">4-Stufen (25%)</button>
-            <button class="preset-btn" data-preset="elev5">5-Stufen (20%)</button>
-            <button class="preset-btn" data-preset="random4">Zufalls-Stufen</button>
+            <button class="preset-btn" data-preset="elev4" data-i18n="presetElev4">4-Stage (25%)</button>
+            <button class="preset-btn" data-preset="elev5" data-i18n="presetElev5">5-Stage (20%)</button>
+            <button class="preset-btn" data-preset="random4" data-i18n="presetRand4">Random Stages</button>
           </div>
 
-          <div class="control-sub" style="margin-bottom:6px;font-weight:700;">Kontraktions- & Stufen-Profil</div>
+          <div class="control-sub" style="margin-bottom:6px;font-weight:700;" data-i18n="customProfileLbl">Contraction &amp; Stage Profile</div>
           <div class="mode-pills-grid" id="custom-pattern-group">
-            <button class="mode-pill" data-pattern="standard">Klassisch (100%)</button>
-            <button class="mode-pill" data-pattern="soft">Sanft (50%)</button>
-            <button class="mode-pill" data-pattern="elevator">Fahrstuhl 50/100</button>
-            <button class="mode-pill" data-pattern="elevator4">4-Stufen 25–100</button>
-            <button class="mode-pill" data-pattern="elevator5">5-Stufen 20–100</button>
-            <button class="mode-pill" data-pattern="random4">Zufall (25–100)</button>
-            <button class="mode-pill" data-pattern="random5">Zufall (20–100)</button>
-            <button class="mode-pill" data-pattern="wave">Welle (fließend)</button>
+            <button class="mode-pill" data-pattern="standard" data-i18n="patStandard">Classic (100%)</button>
+            <button class="mode-pill" data-pattern="soft" data-i18n="patSoft">Gentle (50%)</button>
+            <button class="mode-pill" data-pattern="elevator" data-i18n="patElevator">Elevator 50/100</button>
+            <button class="mode-pill" data-pattern="elevator4" data-i18n="patElev4">4-Stage 25–100</button>
+            <button class="mode-pill" data-pattern="elevator5" data-i18n="patElev5">5-Stage 20–100</button>
+            <button class="mode-pill" data-pattern="random4" data-i18n="patRand4">Random (25–100)</button>
+            <button class="mode-pill" data-pattern="random5" data-i18n="patRand5">Random (20–100)</button>
+            <button class="mode-pill" data-pattern="wave" data-i18n="patWave">Wave (Smooth)</button>
           </div>
 
           <div class="control-row">
-            <div><div class="control-label">Ankommen & Lösen</div><div class="control-sub">Entspannungs-Vorlauf</div></div>
+            <div><div class="control-label" data-i18n="custDownLbl">Settle &amp; Release</div><div class="control-sub" data-i18n="custDownSub">Initial relaxation lead-in</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="downSec" data-delta="-1">−</button>
               <span class="step-val tabular" id="val-downSec">3s</span>
@@ -1809,7 +1860,7 @@
             </div>
           </div>
           <div class="control-row">
-            <div><div class="control-label">Haltedauer / Stufenzeit</div><div class="control-sub">Gesamtdauer der Anspannungsphase</div></div>
+            <div><div class="control-label" data-i18n="custContractLbl">Hold / Stage Time</div><div class="control-sub" data-i18n="custContractSub">Total contraction duration</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="contractSec" data-delta="-1">−</button>
               <span class="step-val tabular" id="val-contractSec">8s</span>
@@ -1817,15 +1868,15 @@
             </div>
           </div>
           <div class="control-row" id="row-stage-focus">
-            <div><div class="control-label">Stufen-Gewichtung</div><div class="control-sub" id="sub-stage-focus">Gleichmäßig über alle Stufen</div></div>
+            <div><div class="control-label" data-i18n="custFocusLbl">Stage Weighting</div><div class="control-sub" id="sub-stage-focus">Balanced across all stages</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="stageFocus" data-delta="-1">−</button>
-              <span class="step-val tabular" id="val-stageFocus" style="min-width:68px;font-size:12.5px;">Ausgeglichen</span>
+              <span class="step-val tabular" id="val-stageFocus" style="min-width:68px;font-size:12.5px;">Balanced</span>
               <button class="step-btn" data-field="stageFocus" data-delta="1">+</button>
             </div>
           </div>
           <div class="control-row" id="row-brake-sec">
-            <div><div class="control-label">Abbrems-Stufe (50 %)</div><div class="control-sub">Kontrolliertes Absenken vor dem Lösen</div></div>
+            <div><div class="control-label" data-i18n="custBrakeLbl">Brake Stage (50%)</div><div class="control-sub" data-i18n="custBrakeSub">Controlled step-down before release</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="brakeSec" data-delta="-1">−</button>
               <span class="step-val tabular" id="val-brakeSec">2s</span>
@@ -1833,7 +1884,7 @@
             </div>
           </div>
           <div class="control-row">
-            <div><div class="control-label">Entspannen</div><div class="control-sub">Vollständiges Lösen</div></div>
+            <div><div class="control-label" data-i18n="custRestLbl">Relax / Rest</div><div class="control-sub" data-i18n="custRestSub">Full pelvic floor release</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="restSec" data-delta="-1">−</button>
               <span class="step-val tabular" id="val-restSec">6s</span>
@@ -1841,7 +1892,7 @@
             </div>
           </div>
           <div class="control-row">
-            <div><div class="control-label">Wiederholungen</div><div class="control-sub">Durchläufe pro Satz</div></div>
+            <div><div class="control-label" data-i18n="custRepsLbl">Repetitions</div><div class="control-sub" data-i18n="custRepsSub">Cycles per set</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="reps" data-delta="-1">−</button>
               <span class="step-val tabular" id="val-reps">5</span>
@@ -1849,7 +1900,7 @@
             </div>
           </div>
           <div class="control-row">
-            <div><div class="control-label">Sätze (Sets)</div><div class="control-sub">Kompakte Durchgänge</div></div>
+            <div><div class="control-label" data-i18n="custSetsLbl">Sets</div><div class="control-sub" data-i18n="custSetsSub">Compact rounds</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="sets" data-delta="-1">−</button>
               <span class="step-val tabular" id="val-sets">1</span>
@@ -1857,7 +1908,7 @@
             </div>
           </div>
           <div class="control-row">
-            <div><div class="control-label">Schnelle Pulse</div><div class="control-sub">Reaktivität am Ende</div></div>
+            <div><div class="control-label" data-i18n="custPulsesLbl">Fast Pulses</div><div class="control-sub" data-i18n="custPulsesSub">Explosive finish</div></div>
             <div class="stepper">
               <button class="step-btn" data-field="pulses" data-delta="-2">−</button>
               <span class="step-val tabular" id="val-pulses">6</span>
@@ -1865,10 +1916,10 @@
             </div>
           </div>
           <div class="custom-summary">
-            <span>Geschätzte Gesamtdauer</span>
-            <span class="tabular" id="custom-duration">ca. 2:10 Min.</span>
+            <span data-i18n="custEstDur">Estimated Duration</span>
+            <span class="tabular" id="custom-duration">~2:10 min</span>
           </div>
-          <button class="btn-primary-full" id="btn-save-custom">Eigene Übung übernehmen</button>
+          <button class="btn-primary-full" id="btn-save-custom" data-i18n="custSaveBtn">Apply Custom Protocol</button>
         </div>
       </div>
     </div>
@@ -1879,11 +1930,11 @@
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle-area"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Tagesziel festlegen</h3>
-        <button class="sheet-close" data-close="sheet-goal" aria-label="Schließen">×</button>
+        <h3 class="sheet-title" data-i18n="goalSheetTitle">Set Daily Goal</h3>
+        <button class="sheet-close" data-close="sheet-goal" aria-label="Close">×</button>
       </div>
       <div class="sheet-body">
-        <p class="header-sub" style="margin-top:0;">Empfohlen sind 2–3 kompakte Einheiten (je 2–4 Min.) über den Tag verteilt.</p>
+        <p class="header-sub" style="margin-top:0;" data-i18n="goalSheetSub">Recommended: 2–3 compact sessions (2–4 min each) spread across your day.</p>
         <div class="goal-picker" id="goal-picker">
           <button class="goal-opt" data-goal="1">1</button>
           <button class="goal-opt" data-goal="2">2</button>
@@ -1892,7 +1943,7 @@
           <button class="goal-opt" data-goal="5">5</button>
           <button class="goal-opt" data-goal="6">6</button>
         </div>
-        <button class="btn-primary-full" data-close="sheet-goal">Fertig</button>
+        <button class="btn-primary-full" data-close="sheet-goal" data-i18n="doneBtn">Done</button>
       </div>
     </div>
   </div>
@@ -1902,12 +1953,12 @@
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle-area"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
-        <h3 class="sheet-title" id="preview-title">Ablauf & Technik</h3>
-        <button class="sheet-close" data-close="sheet-preview" aria-label="Schließen">×</button>
+        <h3 class="sheet-title" id="preview-title">Protocol &amp; Technique</h3>
+        <button class="sheet-close" data-close="sheet-preview" aria-label="Close">×</button>
       </div>
       <div class="sheet-body">
         <div class="preview-curve-box">
-          <div class="control-sub" style="margin-bottom:6px;font-weight:700;">Spannungsverlauf einer Wiederholung</div>
+          <div class="control-sub" style="margin-bottom:6px;font-weight:700;" data-i18n="previewCurveLbl">Single-Rep Tension Profile</div>
           <svg width="100%" height="58" viewBox="0 0 300 58" preserveAspectRatio="none" id="preview-curve-svg">
             <line x1="0" y1="8" x2="300" y2="8" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
             <line x1="0" y1="30" x2="300" y2="30" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
@@ -1917,7 +1968,7 @@
         </div>
         <div class="preview-steps-list" id="preview-steps-list"></div>
         <div class="tech-tip-box" id="preview-tech-tip"></div>
-        <button class="btn-primary-full" id="btn-preview-start">Jetzt starten</button>
+        <button class="btn-primary-full" id="btn-preview-start" data-i18n="startNowBtn">Start Now</button>
       </div>
     </div>
   </div>
@@ -1925,37 +1976,37 @@
   <!-- Onboarding Overlay (First Start / Recalibration) -->
   <div id="onboarding-overlay" class="hidden">
     <div class="onb-box">
-      <div class="onb-kicker">Kurze Einstufung</div>
-      <h2 class="onb-title">Wo stehst du aktuell?</h2>
-      <p class="onb-sub">Wähle deinen Einstiegspunkt – die App passt sich nach jeder Einheit automatisch an dein Feedback an.</p>
+      <div class="onb-kicker">Quick Calibration</div>
+      <h2 class="onb-title">Where are you starting?</h2>
+      <p class="onb-sub">Pick your baseline — your starting level unlocks immediately, and higher levels unlock as you progress.</p>
 
       <button class="onb-opt" data-onb-level="1">
-        <div class="onb-opt-title">Neu / Einstieg</div>
-        <div class="onb-opt-desc">Startet mit Basis 1 – Wahrnehmung, Lockerung & 50-%-Kontrolle.</div>
+        <div class="onb-opt-title" data-i18n="onbOpt1Title">New / Beginner</div>
+        <div class="onb-opt-desc" data-i18n="onbOpt1Desc">Starts at Foundation 1 — awareness, release &amp; 50% control.</div>
       </button>
       <button class="onb-opt selected" data-onb-level="3">
-        <div class="onb-opt-title">Gelegentlich trainiert</div>
-        <div class="onb-opt-desc">Startet mit Aufbau 3 – Stufen-Kontrolle (Fahrstuhl) & erste Pulse.</div>
+        <div class="onb-opt-title" data-i18n="onbOpt2Title">Occasional Training</div>
+        <div class="onb-opt-desc" data-i18n="onbOpt2Desc">Starts at Control 3 — staged elevator control &amp; first pulses.</div>
       </button>
       <button class="onb-opt" data-onb-level="6">
-        <div class="onb-opt-title">Bereits trainiert</div>
-        <div class="onb-opt-desc">Startet mit Fortgeschritten 6 – 5-Stufen-Präzision & Kraftausdauer.</div>
+        <div class="onb-opt-title" data-i18n="onbOpt3Title">Experienced</div>
+        <div class="onb-opt-desc" data-i18n="onbOpt3Desc">Starts at Stamina 6 — 5-stage precision &amp; endurance.</div>
       </button>
       <button class="onb-opt" data-onb-level="maintenance">
-        <div class="onb-opt-title">Dauerhafter Erhaltungsplan</div>
-        <div class="onb-opt-desc">Niveau halten mit automatischer Profil-Rotation ohne Steigerungsdruck.</div>
+        <div class="onb-opt-title" data-i18n="onbOpt4Title">Ongoing Maintenance Plan</div>
+        <div class="onb-opt-desc" data-i18n="onbOpt4Desc">Maintain your level with automatic profile rotation and zero pressure.</div>
       </button>
 
-      <div class="control-sub" style="margin-top:12px;font-weight:700;">Tagesrhythmus (Einheiten pro Tag)</div>
+      <div class="control-sub" style="margin-top:12px;font-weight:700;" data-i18n="onbRhythmLbl">Daily Rhythm (Sessions per Day)</div>
       <div class="onb-rhythm-row">
-        <button class="onb-rhythm-btn" data-onb-goal="1">1× täglich</button>
-        <button class="onb-rhythm-btn" data-onb-goal="2">2× täglich</button>
-        <button class="onb-rhythm-btn selected" data-onb-goal="3">3× täglich</button>
+        <button class="onb-rhythm-btn" data-onb-goal="1" data-i18n="onbRhythm1">1× daily</button>
+        <button class="onb-rhythm-btn" data-onb-goal="2" data-i18n="onbRhythm2">2× daily</button>
+        <button class="onb-rhythm-btn selected" data-onb-goal="3" data-i18n="onbRhythm3">3× daily</button>
       </div>
 
-      <button class="btn-primary-full" id="btn-onb-finish">Trainingsplan übernehmen</button>
-      <button class="btn-secondary-full" id="btn-onb-import">Backup aus Dateien laden…</button>
-      <button class="btn-secondary-full" id="btn-onb-skip">Überspringen</button>
+      <button class="btn-primary-full" id="btn-onb-finish">Start Training Plan</button>
+      <button class="btn-secondary-full" id="btn-onb-import">Load Backup from Files…</button>
+      <button class="btn-secondary-full" id="btn-onb-skip">Skip</button>
     </div>
   </div>
 
@@ -1964,26 +2015,26 @@
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle-area"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Session-Aufbau & Statistik</h3>
-        <button class="sheet-close" data-close="sheet-stats" aria-label="Schließen">×</button>
+        <h3 class="sheet-title" data-i18n="statsSheetTitle">Stats &amp; Mastery</h3>
+        <button class="sheet-close" data-close="sheet-stats" aria-label="Close">×</button>
       </div>
       <div class="sheet-body">
         <div class="stat-grid">
           <div class="stat-card">
             <div class="stat-num tabular" id="stat-total-sessions">0</div>
-            <div class="stat-lbl">Sessions gesamt</div>
+            <div class="stat-lbl" data-i18n="statTotalLbl">Total sessions</div>
           </div>
           <div class="stat-card">
             <div class="stat-num tabular" id="stat-today-sessions">0</div>
-            <div class="stat-lbl">Sessions heute</div>
+            <div class="stat-lbl" data-i18n="statTodayLbl">Sessions today</div>
           </div>
           <div class="stat-card">
-            <div class="stat-num tabular" id="stat-avg-week">0,0</div>
-            <div class="stat-lbl">Ø / Tag (28 Tage)</div>
+            <div class="stat-num tabular" id="stat-avg-week">0.0</div>
+            <div class="stat-lbl" data-i18n="statAvgLbl">Avg / day (28d)</div>
           </div>
           <div class="stat-card">
             <div class="stat-num tabular" id="stat-best-streak">0</div>
-            <div class="stat-lbl">Beste Serie (Tage)</div>
+            <div class="stat-lbl" data-i18n="statBestLbl">Best streak (days)</div>
           </div>
         </div>
         <div class="setting-heading" id="lbl-badges-heading" style="margin-top:4px;">Mastery Badges</div>
@@ -1992,14 +2043,14 @@
         <div class="heatmap-wrap">
           <div class="heatmap-grid" id="heatmap-grid"></div>
           <div class="heatmap-legend">
-            <span>Vor 12 Wochen</span>
+            <span data-i18n="hmPast">12 weeks ago</span>
             <span class="hm-legend-dots">
               <span class="hm-dot"></span>
               <span class="hm-dot lvl-1"></span>
               <span class="hm-dot lvl-2"></span>
               <span class="hm-dot lvl-3"></span>
             </span>
-            <span>Heute</span>
+            <span data-i18n="todayLbl">Today</span>
           </div>
         </div>
         <div class="info-note" id="stat-active-spec"></div>
@@ -2012,12 +2063,12 @@
     <div class="sheet" role="dialog" aria-modal="true">
       <div class="sheet-handle-area"><div class="sheet-handle"></div></div>
       <div class="sheet-header">
-        <h3 class="sheet-title">Einstellungen</h3>
-        <button class="sheet-close" data-close="sheet-settings" aria-label="Schließen">×</button>
+        <h3 class="sheet-title" data-i18n="settingsTitle">Settings</h3>
+        <button class="sheet-close" data-close="sheet-settings" aria-label="Close">×</button>
       </div>
       <div class="sheet-body">
         <div class="setting-section">
-          <div class="setting-heading" id="lbl-setting-lang">Language / Sprache</div>
+          <div class="setting-heading" id="lbl-setting-lang" data-i18n="setLangHead">Language / Sprache</div>
           <div class="pill-group" id="lang-profile-group" style="grid-template-columns: 1fr 1fr;">
             <button class="pill-opt" data-lang="en">English (US)</button>
             <button class="pill-opt" data-lang="de">Deutsch</button>
@@ -2025,7 +2076,7 @@
         </div>
 
         <div class="setting-section">
-          <div class="setting-heading">Farbthema</div>
+          <div class="setting-heading" data-i18n="setThemeHead">Color Theme</div>
           <div class="theme-grid">
             <button class="theme-btn" data-theme-choice="obsidian">
               <span class="theme-dot" style="background: linear-gradient(135deg, #0D1115, #E07A3A);"></span>
@@ -2047,11 +2098,11 @@
         </div>
 
         <div class="setting-section">
-          <div class="setting-heading">Inkognito-Modus (Auge-Symbol)</div>
+          <div class="setting-heading" data-i18n="setStealthHead">Incognito Mode (Eye Icon)</div>
           <div class="control-row">
             <div>
-              <div class="control-label">Minimal-Tarnung im Player</div>
-              <div class="control-sub">Blendet Graph & Hinweise im Inkognito-Modus aus (reiner Pomodoro-/Atem-Ring)</div>
+              <div class="control-label" data-i18n="setStealthMinLbl">Minimal Player Disguise</div>
+              <div class="control-sub" data-i18n="setStealthMinSub">Hides graph &amp; cues in incognito mode (pure breathing ring)</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="chk-stealth-minimal" />
@@ -2061,89 +2112,89 @@
         </div>
 
         <div class="setting-section">
-          <div class="setting-heading">Signale & Licht-Fahrstuhl</div>
+          <div class="setting-heading" data-i18n="setSignalsHead">Audio &amp; Light Elevator</div>
           <div class="pill-group" id="sound-profile-group">
-            <button class="pill-opt" data-sound="soft">Sanft</button>
-            <button class="pill-opt" data-sound="clear">Klar</button>
-            <button class="pill-opt" data-sound="off">Stumm</button>
+            <button class="pill-opt" data-sound="soft" data-i18n="soundSoft">Soft</button>
+            <button class="pill-opt" data-sound="clear" data-i18n="soundClear">Clear</button>
+            <button class="pill-opt" data-sound="off" data-i18n="soundOff">Mute</button>
           </div>
           <div class="range-wrap">
-            <span class="control-sub">Lautstärke</span>
+            <span class="control-sub" data-i18n="setVolumeLbl">Volume</span>
             <input type="range" id="rng-volume" min="0.1" max="1" step="0.05" value="0.6" />
           </div>
 
           <div class="control-row">
             <div>
-              <div class="control-label">3-2-1 Vor-Ticks</div>
-              <div class="control-sub">Leise Ankündigung vor Phasenwechsel</div>
+              <div class="control-label" data-i18n="setTicksLbl">3-2-1 Countdown Ticks</div>
+              <div class="control-sub" data-i18n="setTicksSub">Subtle audio cue before phase transitions</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="chk-ticks" />
               <span class="slider"></span>
             </label>
           </div>
-          <div class="info-note" style="margin-top:6px;margin-bottom:10px;">
-            <strong>AirPods &amp; Sperrbildschirm:</strong> Die gesamte Session wird als echter HTML5-Audio-Stream erzeugt – funktioniert zuverlässig auf AirPods, bei gesperrtem Display und mit Play/Pause direkt am Kopfhörer.
+          <div class="info-note" style="margin-top:6px;margin-bottom:10px;" data-i18n-html="setAirpodsNoteHtml">
+            <strong>AirPods &amp; Lock Screen:</strong> The full session renders as a native HTML5 audio stream — works reliably on AirPods, with the screen locked, and supports Play/Pause directly from your earbuds.
           </div>
 
           <div class="control-row" style="border-bottom:none;padding-bottom:4px;">
             <div>
-              <div class="control-label">Seitenrand-Licht („Licht-Fahrstuhl“)</div>
-              <div class="control-sub">Lichtsäulen links & rechts zeigen die exakte Höhe (0–100 %)</div>
+              <div class="control-label" data-i18n="setLightLbl">Side-Rail Light ("Light Elevator")</div>
+              <div class="control-sub" data-i18n="setLightSub">Left &amp; right edge bars show exact tension height (0–100%)</div>
             </div>
           </div>
           <div class="pill-group" id="light-mode-group">
-            <button class="pill-opt" data-light="off">Aus</button>
-            <button class="pill-opt" data-light="soft">Dezent</button>
-            <button class="pill-opt" data-light="strong">Kräftig</button>
+            <button class="pill-opt" data-light="off" data-i18n="lightOff">Off</button>
+            <button class="pill-opt" data-light="soft" data-i18n="lightSoft">Subtle</button>
+            <button class="pill-opt" data-light="strong" data-i18n="lightStrong">Strong</button>
           </div>
 
           <div class="control-row">
             <div>
-              <div class="control-label">Vibration</div>
-              <div class="control-sub">Haptisches Feedback (Android)</div>
+              <div class="control-label" data-i18n="setVibLbl">Vibration</div>
+              <div class="control-sub" data-i18n="setVibSub">Haptic feedback (Android)</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="chk-vibrate" />
               <span class="slider"></span>
             </label>
           </div>
-          <div class="info-note hidden" id="ios-vib-note">
-            Hinweis zu iOS/Safari: Apple blockiert die Vibrations-API für Web-Apps. Der Licht-Fahrstuhl an den Seitenrändern zeigt dir am iPhone jede Stufe und Bewegungsrichtung direkt im Augenwinkel an.
+          <div class="info-note hidden" id="ios-vib-note" data-i18n="iosVibNote">
+            iOS/Safari note: Apple blocks web vibration APIs. Use the Side-Rail Light Elevator on iPhone to see every stage in your peripheral vision.
           </div>
 
-          <button class="btn-secondary-full" id="btn-test-signals">Ton & Licht-Fahrstuhl testen</button>
+          <button class="btn-secondary-full" id="btn-test-signals" data-i18n="setTestBtn">Test Audio &amp; Light Elevator</button>
         </div>
 
         <div class="setting-section">
-          <div class="setting-heading">Backup (iPhone Dateien-App)</div>
-          <div class="control-sub" style="margin-bottom:8px;">Speichere deinen Fortschritt als echte `.json`-Datei direkt in „Dateien“ oder iCloud Drive.</div>
+          <div class="setting-heading" data-i18n="setBackupHead">Backup (iPhone Files App)</div>
+          <div class="control-sub" style="margin-bottom:8px;" data-i18n="setBackupSub">Save your progress as a .json file directly to Files or iCloud Drive.</div>
           <div class="backup-row">
-            <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-file">Datei speichern…</button>
-            <button class="btn-secondary-full" style="margin-top:0;" id="btn-import-file">Datei laden…</button>
+            <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-file" data-i18n="setExportBtn">Save File…</button>
+            <button class="btn-secondary-full" style="margin-top:0;" id="btn-import-file" data-i18n="setImportBtn">Load File…</button>
           </div>
           <input type="file" id="input-import-file" accept=".json,application/json" class="hidden" />
-          <div class="info-note" id="vault-status-note">Lokaler Doppel-Speicher (IndexedDB) wird geprüft…</div>
+          <div class="info-note" id="vault-status-note">Checking dual local storage (IndexedDB)…</div>
           <div class="info-note hidden" id="backup-msg"></div>
         </div>
 
         <div class="setting-section">
-          <div class="setting-heading">Offline-Betrieb (PWA)</div>
+          <div class="setting-heading" data-i18n="setPwaHead">Offline Mode (PWA)</div>
           <div class="pwa-row">
             <div class="pwa-badge">
               <span class="status-dot" id="pwa-dot"></span>
-              <span id="pwa-status">Wird geprüft...</span>
+              <span id="pwa-status">Checking…</span>
             </div>
             <span class="net-pill" id="net-status">Online</span>
           </div>
-          <button class="btn-secondary-full" id="btn-update-cache">Cache aktualisieren</button>
+          <button class="btn-secondary-full" id="btn-update-cache" data-i18n="setUpdateCacheBtn">Refresh Cache</button>
           <div class="info-note hidden" id="sw-update-msg"></div>
         </div>
 
         <div class="setting-section">
-          <div class="setting-heading">Daten</div>
-          <button class="btn-secondary-full" id="btn-reopen-onboarding">Einstufung / Trainingsplan neu wählen</button>
-          <button class="btn-danger-full" id="btn-reset">Trainingsdaten zurücksetzen</button>
+          <div class="setting-heading" data-i18n="setDataHead">Data</div>
+          <button class="btn-secondary-full" id="btn-reopen-onboarding" data-i18n="setRecalBtn">Recalibrate / Change Plan</button>
+          <button class="btn-danger-full" id="btn-reset" data-i18n="setResetBtn">Reset Training Data</button>
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
       </div>
@@ -2251,15 +2302,15 @@
           <div class="feedback-grid">
             <button class="fb-btn" data-effort="easy">
               <span style="font-size:18px;">↑</span>
-              <span>Zu leicht</span>
+              <span data-i18n="effortEasy">Too Easy</span>
             </button>
             <button class="fb-btn" data-effort="good">
               <span style="font-size:18px;">✓</span>
-              <span>Genau richtig</span>
+              <span data-i18n="effortGood">Just Right</span>
             </button>
             <button class="fb-btn" data-effort="hard">
               <span style="font-size:18px;">↓</span>
-              <span>Anstrengend</span>
+              <span data-i18n="effortHard">Intense</span>
             </button>
           </div>
           <div class="fb-advice hidden" id="fb-advice-box">
@@ -2281,7 +2332,7 @@
       <div class="overall-bar"><div class="overall-fill" id="overall-fill"></div></div>
       <div class="player-controls">
         <button class="ctrl-btn ctrl-primary" id="btn-player-pause">Pause</button>
-        <button class="ctrl-btn ctrl-soft" id="btn-player-skip">Weiter</button>
+        <button class="ctrl-btn ctrl-soft" id="btn-player-skip" data-i18n="nextBtn">Skip</button>
       </div>
     </div>
   </div>
@@ -2416,6 +2467,15 @@
           welcome: 'Ready to Train',
           sub: 'Build control, stamina & peak power',
           subStealth: 'Ready for your breathing session',
+          offlineActive: 'Offline mode active',
+          installTitle: 'Install as App',
+          installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
+          updateTitle: 'Updated to v19',
+          updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
+          updateImportBtn: 'Load Backup…',
+          backupRemTitle: 'Save Progress',
+          backupRemText: '{n} sessions reached — save a backup file?',
+          backupRemBtn: 'Save',
           nextSession: 'Active Program',
           nextSessionStealth: 'Next Session',
           programsBtn: 'Programs ›',
@@ -2445,6 +2505,8 @@
           todayLbl: 'Today',
           unitOne: '1 session',
           unitMany: '{n} sessions',
+          dayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+          monthNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
           pause: 'Pause',
           resume: 'Resume',
           nextBtn: 'Skip',
@@ -2463,16 +2525,226 @@
           ranks: ['Foundation', 'Control', 'Stamina', 'Peak Power', 'Master'],
           badgesHeading: 'Mastery Badges',
           heatmapHeading: 'Activity Heatmap (12 Weeks)',
+          hmPast: '12 weeks ago',
           trialTag: 'Trial Run',
           lockedHint: 'Locked · Tap for Trial Run',
           carbonLocked: '24K Carbon 🔒',
           carbonUnlocked: '24K Carbon',
+          // Tabs & Maintenance
+          tabBuild: 'Build (1–10)',
+          tabMaint: 'Maintenance',
+          tabCustom: 'Custom',
+          maintBannerHtml: '<strong>Ongoing Maintenance Plan</strong><br>Maintains your peak level without progression pressure. Automatically rotates between 4-Stage Elevator, 5-Stage Precision, Wave, Random Targets, and Endurance.',
+          maintToggleTitle: 'Maintenance Rotation Active',
+          maintToggleSub: 'Automatically switches profile after each session',
+          maintNextPreview: 'Next Rotation ({cur}/{tot}): {title}',
+          maintActivateBtn: 'Start / Apply Maintenance Plan',
+          maintSkipBtn: 'Switch to Next Rotation Profile',
+          // Custom Builder
+          presetElev4: '4-Stage (25%)',
+          presetElev5: '5-Stage (20%)',
+          presetRand4: 'Random Stages',
+          customProfileLbl: 'Contraction & Stage Profile',
+          patStandard: 'Classic (100%)',
+          patSoft: 'Gentle (50%)',
+          patElevator: 'Elevator 50/100',
+          patElev4: '4-Stage 25–100',
+          patElev5: '5-Stage 20–100',
+          patRand4: 'Random (25–100)',
+          patRand5: 'Random (20–100)',
+          patWave: 'Wave (Smooth)',
+          custDownLbl: 'Settle & Release',
+          custDownSub: 'Initial relaxation lead-in',
+          custContractLbl: 'Hold / Stage Time',
+          custContractSub: 'Total contraction duration',
+          custFocusLbl: 'Stage Weighting',
+          custFocusNeg: 'Longer Climb',
+          custFocusZero: 'Balanced',
+          custFocusPos: 'Longer Peak',
+          custFocusSubNeg: 'More time on lower stages',
+          custFocusSubZero: 'Balanced across all stages',
+          custFocusSubPos: 'Focus on maximum 100% hold',
+          custBrakeLbl: 'Brake Stage (50%)',
+          custBrakeSub: 'Controlled step-down before release',
+          custRestLbl: 'Relax / Rest',
+          custRestSub: 'Full pelvic floor release',
+          custRepsLbl: 'Repetitions',
+          custRepsSub: 'Cycles per set',
+          custSetsLbl: 'Sets',
+          custSetsSub: 'Compact rounds',
+          custPulsesLbl: 'Fast Pulses',
+          custPulsesSub: 'Explosive finish',
+          custEstDur: 'Estimated Duration',
+          custSaveBtn: 'Apply Custom Protocol',
+          // Goal & Preview
+          goalSheetTitle: 'Set Daily Goal',
+          goalSheetSub: 'Recommended: 2–3 compact sessions (2–4 min each) spread across your day.',
+          doneBtn: 'Done',
+          previewTitle: 'Protocol & Technique',
+          previewTitleStealth: 'Sequence & Focus',
+          previewCurveLbl: 'Single-Rep Tension Profile',
+          previewStep1: '{s}s settle & full release',
+          previewStep2: '{reps}× {sets} set(s) ({c}s tension / {r}s rest)',
+          previewStep3Pulses: '{p} explosive fast pulses to finish',
+          previewStep3None: 'Calm finish without pulses',
+          startNowBtn: 'Start Now',
+          tips: {
+            soft: 'Technique: Lift only to 50% — keep abs, glutes, and thighs completely relaxed.',
+            standard: 'Technique: Exhale while lifting firmly inward and upward, then release completely on rest.',
+            elevator: 'Technique: Brake deliberately at 50% on the way down instead of dropping tension abruptly.',
+            elevator4: 'Technique: Hit each 25% tier cleanly and brake smoothly at 50% on descent.',
+            elevator5: 'Technique: Fine 20% steps — keep breathing steadily, never hold your breath.',
+            random4: 'Technique: Follow the Side-Rail Light Elevator — controlled step-downs (e.g. 100→50%) build peak control.',
+            random5: 'Technique: Hit every random target smoothly without pushing from your abs.',
+            wave: 'Technique: Ramp tension fluidly with your exhale and release just as smoothly.'
+          },
+          tipStealth: 'Focus: Breathe calmly and steadily in through your nose and exhale softly.',
+          // Onboarding
           onbKicker: 'Quick Calibration',
           onbTitle: 'Where are you starting?',
           onbSub: 'Pick your baseline — your starting level unlocks immediately, and higher levels unlock as you progress.',
+          onbOpt1Title: 'New / Beginner',
+          onbOpt1Desc: 'Starts at Foundation 1 — awareness, release & 50% control.',
+          onbOpt2Title: 'Occasional Training',
+          onbOpt2Desc: 'Starts at Control 3 — staged elevator control & first pulses.',
+          onbOpt3Title: 'Experienced',
+          onbOpt3Desc: 'Starts at Stamina 6 — 5-stage precision & endurance.',
+          onbOpt4Title: 'Ongoing Maintenance Plan',
+          onbOpt4Desc: 'Maintain your level with automatic profile rotation and zero pressure.',
+          onbRhythmLbl: 'Daily Rhythm (Sessions per Day)',
+          onbRhythm1: '1× daily',
+          onbRhythm2: '2× daily',
+          onbRhythm3: '3× daily',
           onbFinish: 'Start Training Plan',
           onbImport: 'Load Backup from Files…',
           onbSkip: 'Skip',
+          // Stats
+          statsSheetTitle: 'Stats & Mastery',
+          statTotalLbl: 'Total sessions',
+          statTodayLbl: 'Sessions today',
+          statAvgLbl: 'Avg / day (28d)',
+          statBestLbl: 'Best streak (days)',
+          statSpecStealth: '<strong>Active Profile:</strong> Focus Program {id}<br><strong>Duration:</strong> ~{dur}',
+          statSpecFull: '<strong>Active Program:</strong> {title}<br><strong>Sequence:</strong> {d}s release → {tag}{pulses}',
+          statSpecPulses: ' → {p} fast pulses.',
+          // Settings
+          settingsTitle: 'Settings',
+          setLangHead: 'Language / Sprache',
+          setThemeHead: 'Color Theme',
+          setStealthHead: 'Incognito Mode (Eye Icon)',
+          setStealthMinLbl: 'Minimal Player Disguise',
+          setStealthMinSub: 'Hides graph & cues in incognito mode (pure breathing ring)',
+          setSignalsHead: 'Audio & Light Elevator',
+          soundSoft: 'Soft',
+          soundClear: 'Clear',
+          soundOff: 'Mute',
+          setVolumeLbl: 'Volume',
+          setTicksLbl: '3-2-1 Countdown Ticks',
+          setTicksSub: 'Subtle audio cue before phase transitions',
+          setAirpodsNoteHtml: '<strong>AirPods &amp; Lock Screen:</strong> The full session renders as a native HTML5 audio stream — works reliably on AirPods, with the screen locked, and supports Play/Pause directly from your earbuds.',
+          setLightLbl: 'Side-Rail Light ("Light Elevator")',
+          setLightSub: 'Left & right edge bars show exact tension height (0–100%)',
+          lightOff: 'Off',
+          lightSoft: 'Subtle',
+          lightStrong: 'Strong',
+          setVibLbl: 'Vibration',
+          setVibSub: 'Haptic feedback (Android)',
+          iosVibNote: 'iOS/Safari note: Apple blocks web vibration APIs. Use the Side-Rail Light Elevator on iPhone to see every stage in your peripheral vision.',
+          setTestBtn: 'Test Audio & Light Elevator',
+          setBackupHead: 'Backup (iPhone Files App)',
+          setBackupSub: 'Save your progress as a .json file directly to Files or iCloud Drive.',
+          setExportBtn: 'Save File…',
+          setImportBtn: 'Load File…',
+          vaultActive: 'Automatic dual storage (localStorage + IndexedDB with 5 snapshots) is active.',
+          vaultFallback: 'Local storage active (IndexedDB unavailable in this environment).',
+          setPwaHead: 'Offline Mode (PWA)',
+          pwaActive: 'Active & Offline-ready',
+          pwaInstalling: 'Activating…',
+          pwaPreview: 'Active only over HTTPS hosting',
+          setUpdateCacheBtn: 'Refresh Cache',
+          swNoWorker: 'No active Service Worker in this environment.',
+          swChecking: 'Checking for updates…',
+          swUpToDate: 'Cache is up to date.',
+          swOfflineErr: 'Cannot update while offline.',
+          setDataHead: 'Data',
+          setRecalBtn: 'Recalibrate / Change Plan',
+          setResetBtn: 'Reset Training Data',
+          setResetConfirm: 'Really delete everything? (Tap again)',
+          setResetWarn: 'All saved sessions and streaks will be permanently erased.',
+          setResetDone: 'Training data has been reset.',
+          // Backup messages
+          bkShareOpen: 'Share dialog opened — choose "Save to Files".',
+          bkAborted: 'Save canceled.',
+          bkDownloaded: 'Backup file "{f}" downloaded.',
+          bkFailed: 'File export failed.',
+          bkRestored: 'Backup & settings from "{f}" successfully restored!',
+          bkInvalid: 'Invalid backup file. Please select a valid .json file.',
+          // Feedback Advice
+          fbMaintHard: 'Saved. Feel free to take just 1–2 lighter sessions tomorrow.',
+          fbMaintOk: 'Saved. Your next maintenance rotation is queued up.',
+          fbEasy2x: '2× easy in a row — jump straight to {lvl}?',
+          fbEasyBtn: 'Level Up',
+          fbEasy1x: 'Strong! Counts double toward your level progress.',
+          fbGood: 'Optimal stimulus — keep up the solid work.',
+          fbHard2x: '2× intense — step back to {lvl} for crisp form?',
+          fbHardBtn: 'Adjust',
+          fbHard1x: 'No rush — stay comfortably on this level until it feels solid.',
+          fbLeveledUp: 'Leveled up! Your next session starts at the new level.',
+          fbLeveledDown: 'Adjusted! Your next session starts one level calmer.',
+          // Player Steps
+          pPrepMeta: 'Preparation',
+          pSetRepMeta: 'Set {s}/{sets} · Rep {r}/{reps}',
+          pRepMeta: 'Rep {r}/{reps}',
+          pSetRestMeta: 'Rest after Set {s}',
+          pTransMeta: 'Transition',
+          pPulseMeta: 'Pulse {p}/{pulses}',
+          pStealthMeta: 'Breathing & Focus Rhythm',
+          pArriveLbl: 'Settle In',
+          pArriveBadge: 'Release',
+          pArriveCue: 'Relax abs, glutes & pelvic floor',
+          pArriveStealth: 'Breath Focus',
+          pArriveStealthCue: 'Drop shoulders and breathe calmly',
+          pSoftBadge: 'Gentle',
+          pSoftCue: 'Lift gently — keep abs relaxed',
+          pSoftStealthCue: 'Exhale calmly, medium focus',
+          pRestLbl: 'Release',
+          pRestBadge: 'Rest',
+          pRestCue: 'Release completely & soften',
+          pRestStealth: 'Rest',
+          pRestStealthCue: 'Inhale gently and release',
+          pStage: 'Stage {i}/{n}',
+          pTier: 'Tier {i}/{n}',
+          pTarget: 'Target {i}/{n}',
+          pBrakeBadge: 'Brake',
+          pBrakeCue: 'Brake smoothly — do not drop',
+          pBrakeStealth: 'Ease Down',
+          pBrakeStealthCue: 'Reduce gradually',
+          pClimb1Cue: 'Lift smoothly halfway',
+          pClimbTopCue: 'Hold top tier steady',
+          pClimbNextCue: 'One tier higher',
+          pRandUpCue: 'Target precisely & hold',
+          pRandDownCue: 'Lower smoothly & hold',
+          pWaveUpLbl: 'Wave ↑',
+          pWaveUpBadge: 'Build',
+          pWaveUpCue: 'Ramp up smoothly',
+          pWavePeakBadge: 'Peak',
+          pWavePeakCue: 'Hold steady at peak',
+          pWaveDownLbl: 'Wave ↓',
+          pWaveDownBadge: 'Ease',
+          pWaveDownCue: 'Release smoothly',
+          pHoldBadge: 'Hold',
+          pHoldCue: 'Exhale & lift firmly',
+          pSetRestLbl: 'Set Rest',
+          pSetRestBadge: 'Set Rest',
+          pSetRestCue: 'Breathe deep into belly & relax',
+          pPulsePrepLbl: 'Pulses Next',
+          pPulsePrepBadge: 'Power',
+          pPulsePrepCue: 'Get ready for fast, crisp pulses',
+          pPulseLbl: 'Squeeze',
+          pPulseBadge: 'Pulse',
+          pPulseCue: 'Fast & explosive',
+          pPulseRestCue: 'Release immediately',
+          pFinalCue: 'Quick release — almost done!',
           levelTitles: {
             1: 'Foundation 1 – Release & 50% Control',
             2: 'Foundation 2 – Endurance & First Pulses',
@@ -2504,6 +2776,15 @@
           welcome: 'Bereit fürs Training',
           sub: 'Kontrolle, Ausdauer & Spitzenkraft aufbauen',
           subStealth: 'Bereit für Ihre Atem-Session',
+          offlineActive: 'Offline-Modus aktiv',
+          installTitle: 'Als App installieren',
+          installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
+          updateTitle: 'Auf v19 aktualisiert',
+          updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
+          updateImportBtn: 'Backup laden…',
+          backupRemTitle: 'Fortschritt sichern',
+          backupRemText: '{n} Sessions erreicht – kurz als Datei sichern?',
+          backupRemBtn: 'Sichern',
           nextSession: 'Aktives Programm',
           nextSessionStealth: 'Nächste Session',
           programsBtn: 'Programme ›',
@@ -2533,6 +2814,8 @@
           todayLbl: 'Heute',
           unitOne: '1 Einheit',
           unitMany: '{n} Einheiten',
+          dayNames: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'],
+          monthNames: ['Jan.', 'Feb.', 'Mär.', 'Apr.', 'Mai', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'],
           pause: 'Pause',
           resume: 'Fortsetzen',
           nextBtn: 'Weiter',
@@ -2551,20 +2834,239 @@
           ranks: ['Basis', 'Kontrolle', 'Ausdauer', 'Spitzenkraft', 'Master'],
           badgesHeading: 'Meisterschafts-Abzeichen',
           heatmapHeading: 'Aktivitäts-Heatmap (12 Wochen)',
+          hmPast: 'Vor 12 Wochen',
           trialTag: 'Probelauf',
           lockedHint: 'Gesperrt · Tippen für Probelauf',
           carbonLocked: '24K Carbon 🔒',
           carbonUnlocked: '24K Carbon',
+          // Tabs & Maintenance
+          tabBuild: 'Aufbau (1–10)',
+          tabMaint: 'Erhaltung',
+          tabCustom: 'Eigene Übung',
+          maintBannerHtml: '<strong>Dauerhafter Erhaltungsplan</strong><br>Hält dein erreichtes Niveau ohne Steigerungsdruck. Jede Einheit rotiert automatisch zwischen 4-Stufen-Fahrstuhl, 5-Stufen-Präzision, Welle, Zufalls-Stufen und Kraftausdauer.',
+          maintToggleTitle: 'Erhaltungs-Rotation aktiv',
+          maintToggleSub: 'Wechselt nach jeder Session automatisch das Profil',
+          maintNextPreview: 'Nächste Rotation ({cur}/{tot}): {title}',
+          maintActivateBtn: 'Erhaltungsplan starten / übernehmen',
+          maintSkipBtn: 'Nächstes Rotations-Profil wählen',
+          // Custom Builder
+          presetElev4: '4-Stufen (25%)',
+          presetElev5: '5-Stufen (20%)',
+          presetRand4: 'Zufalls-Stufen',
+          customProfileLbl: 'Kontraktions- & Stufen-Profil',
+          patStandard: 'Klassisch (100%)',
+          patSoft: 'Sanft (50%)',
+          patElevator: 'Fahrstuhl 50/100',
+          patElev4: '4-Stufen 25–100',
+          patElev5: '5-Stufen 20–100',
+          patRand4: 'Zufall (25–100)',
+          patRand5: 'Zufall (20–100)',
+          patWave: 'Welle (fließend)',
+          custDownLbl: 'Ankommen & Lösen',
+          custDownSub: 'Entspannungs-Vorlauf',
+          custContractLbl: 'Haltedauer / Stufenzeit',
+          custContractSub: 'Gesamtdauer der Anspannungsphase',
+          custFocusLbl: 'Stufen-Gewichtung',
+          custFocusNeg: 'Langer Aufbau',
+          custFocusZero: 'Ausgeglichen',
+          custFocusPos: 'Langer Gipfel',
+          custFocusSubNeg: 'Mehr Zeit auf den unteren Stufen',
+          custFocusSubZero: 'Gleichmäßig über alle Stufen',
+          custFocusSubPos: 'Fokus auf maximale 100-%-Haltephase',
+          custBrakeLbl: 'Abbrems-Stufe (50 %)',
+          custBrakeSub: 'Kontrolliertes Absenken vor dem Lösen',
+          custRestLbl: 'Entspannen',
+          custRestSub: 'Vollständiges Lösen',
+          custRepsLbl: 'Wiederholungen',
+          custRepsSub: 'Durchläufe pro Satz',
+          custSetsLbl: 'Sätze (Sets)',
+          custSetsSub: 'Kompakte Durchgänge',
+          custPulsesLbl: 'Schnelle Pulse',
+          custPulsesSub: 'Reaktivität am Ende',
+          custEstDur: 'Geschätzte Gesamtdauer',
+          custSaveBtn: 'Eigene Übung übernehmen',
+          // Goal & Preview
+          goalSheetTitle: 'Tagesziel festlegen',
+          goalSheetSub: 'Empfohlen sind 2–3 kompakte Einheiten (je 2–4 Min.) über den Tag verteilt.',
+          doneBtn: 'Fertig',
+          previewTitle: 'Ablauf & Technik',
+          previewTitleStealth: 'Ablauf & Fokus',
+          previewCurveLbl: 'Spannungsverlauf einer Wiederholung',
+          previewStep1: '{s}s Ankommen & bewusstes Lösen',
+          previewStep2: '{reps}× {sets} Satz/Sätze ({c}s Spannung / {r}s Pause)',
+          previewStep3Pulses: '{p} schnelle Schnellkraft-Pulse zum Abschluss',
+          previewStep3None: 'Ruhiger Ausklang ohne Pulse',
+          startNowBtn: 'Jetzt starten',
+          tips: {
+            soft: 'Technik-Fokus: Nur 50 % anheben – Bauch, Gesäß und Oberschenkel bleiben komplett entspannt.',
+            standard: 'Technik-Fokus: Beim Ausatmen kräftig nach innen-oben ziehen und in der Pause vollständig weich werden.',
+            elevator: 'Technik-Fokus: Beim Abwärtsfahren bewusst auf 50 % abbremsen, statt die Spannung abrupt fallen zu lassen.',
+            elevator4: 'Technik-Fokus: Jede 25-%-Etage sauber ansteuern und beim Abstieg kontrolliert über 50 % abbremsen.',
+            elevator5: 'Technik-Fokus: Feindosierung in 20-%-Schritten – ruhig weiteratmen, nicht die Luft anhalten.',
+            random4: 'Technik-Fokus: Folge dem Licht-Fahrstuhl am Rand – besonders das gezielte Absenken (z. B. 100 → 50 %) trainiert Kontrolle.',
+            random5: 'Technik-Fokus: Reagiere präzise auf jede Zielstufe, ohne mit der Bauchpresse nachzuhelfen.',
+            wave: 'Technik-Fokus: Spannung fließend mit dem Ausatmen aufbauen und ebenso gleichmäßig wieder abbauen.'
+          },
+          tipStealth: 'Fokus: Ruhig und gleichmäßig durch die Nase ein- und entspannt ausatmen.',
+          // Onboarding
           onbKicker: 'Kurze Einstufung',
           onbTitle: 'Wo stehst du aktuell?',
           onbSub: 'Wähle deinen Einstiegspunkt – dein Start-Level wird sofort freigeschaltet, höhere Stufen spielst du dir frei.',
+          onbOpt1Title: 'Neu / Einstieg',
+          onbOpt1Desc: 'Startet mit Basis 1 – Wahrnehmung, Lockerung & 50-%-Kontrolle.',
+          onbOpt2Title: 'Gelegentlich trainiert',
+          onbOpt2Desc: 'Startet mit Aufbau 3 – Stufen-Kontrolle (Fahrstuhl) & erste Pulse.',
+          onbOpt3Title: 'Bereits trainiert',
+          onbOpt3Desc: 'Startet mit Fortgeschritten 6 – 5-Stufen-Präzision & Kraftausdauer.',
+          onbOpt4Title: 'Dauerhafter Erhaltungsplan',
+          onbOpt4Desc: 'Niveau halten mit automatischer Profil-Rotation ohne Steigerungsdruck.',
+          onbRhythmLbl: 'Tagesrhythmus (Einheiten pro Tag)',
+          onbRhythm1: '1× täglich',
+          onbRhythm2: '2× täglich',
+          onbRhythm3: '3× täglich',
           onbFinish: 'Trainingsplan übernehmen',
           onbImport: 'Backup aus Dateien laden…',
           onbSkip: 'Überspringen',
+          // Stats
+          statsSheetTitle: 'Session-Aufbau & Statistik',
+          statTotalLbl: 'Sessions gesamt',
+          statTodayLbl: 'Sessions heute',
+          statAvgLbl: 'Ø / Tag (28 Tage)',
+          statBestLbl: 'Beste Serie (Tage)',
+          statSpecStealth: '<strong>Aktives Profil:</strong> Fokus-Programm {id}<br><strong>Dauer:</strong> ca. {dur}',
+          statSpecFull: '<strong>Aktives Programm:</strong> {title}<br><strong>Ablauf:</strong> {d}s Ankommen & Lösen → {tag}{pulses}',
+          statSpecPulses: ' → {p} Schnellkraft-Pulse.',
+          // Settings
+          settingsTitle: 'Einstellungen',
+          setLangHead: 'Language / Sprache',
+          setThemeHead: 'Farbthema',
+          setStealthHead: 'Inkognito-Modus (Auge-Symbol)',
+          setStealthMinLbl: 'Minimal-Tarnung im Player',
+          setStealthMinSub: 'Blendet Graph & Hinweise im Inkognito-Modus aus (reiner Atem-Ring)',
+          setSignalsHead: 'Signale & Licht-Fahrstuhl',
+          soundSoft: 'Sanft',
+          soundClear: 'Klar',
+          soundOff: 'Stumm',
+          setVolumeLbl: 'Lautstärke',
+          setTicksLbl: '3-2-1 Vor-Ticks',
+          setTicksSub: 'Leise Ankündigung vor Phasenwechsel',
+          setAirpodsNoteHtml: '<strong>AirPods &amp; Sperrbildschirm:</strong> Die gesamte Session wird als echter HTML5-Audio-Stream erzeugt – funktioniert zuverlässig auf AirPods, bei gesperrtem Display und mit Play/Pause direkt am Kopfhörer.',
+          setLightLbl: 'Seitenrand-Licht („Licht-Fahrstuhl“)',
+          setLightSub: 'Lichtsäulen links & rechts zeigen die exakte Höhe (0–100 %)',
+          lightOff: 'Aus',
+          lightSoft: 'Dezent',
+          lightStrong: 'Kräftig',
+          setVibLbl: 'Vibration',
+          setVibSub: 'Haptisches Feedback (Android)',
+          iosVibNote: 'Hinweis zu iOS/Safari: Apple blockiert die Vibrations-API für Web-Apps. Der Licht-Fahrstuhl an den Seitenrändern zeigt dir am iPhone jede Stufe und Bewegungsrichtung direkt im Augenwinkel an.',
+          setTestBtn: 'Ton & Licht-Fahrstuhl testen',
+          setBackupHead: 'Backup (iPhone Dateien-App)',
+          setBackupSub: 'Speichere deinen Fortschritt als echte .json-Datei direkt in „Dateien“ oder iCloud Drive.',
+          setExportBtn: 'Datei speichern…',
+          setImportBtn: 'Datei laden…',
+          vaultActive: 'Automatischer Doppel-Speicher (localStorage + IndexedDB mit 5 Snapshots) ist aktiv.',
+          vaultFallback: 'Lokaler Speicher aktiv (IndexedDB in dieser Umgebung nicht verfügbar).',
+          setPwaHead: 'Offline-Betrieb (PWA)',
+          pwaActive: 'Aktiv & Offline-bereit',
+          pwaInstalling: 'Wird aktiviert…',
+          pwaPreview: 'Nur über HTTPS-Hosting aktiv',
+          setUpdateCacheBtn: 'Cache aktualisieren',
+          swNoWorker: 'Kein aktiver Service Worker in dieser Umgebung.',
+          swChecking: 'Suche nach Updates…',
+          swUpToDate: 'Cache ist auf dem neuesten Stand.',
+          swOfflineErr: 'Update im Offline-Modus nicht möglich.',
+          setDataHead: 'Daten',
+          setRecalBtn: 'Einstufung / Trainingsplan neu wählen',
+          setResetBtn: 'Trainingsdaten zurücksetzen',
+          setResetConfirm: 'Wirklich alles löschen? (Erneut tippen)',
+          setResetWarn: 'Alle gespeicherten Sessions und Serien werden unwiderruflich entfernt.',
+          setResetDone: 'Trainingsdaten wurden zurückgesetzt.',
+          // Backup messages
+          bkShareOpen: 'Backup-Dialog geöffnet – wähle „In Dateien sichern“.',
+          bkAborted: 'Speichern abgebrochen.',
+          bkDownloaded: 'Backup-Datei „{f}“ wurde heruntergeladen.',
+          bkFailed: 'Datei-Export fehlgeschlagen.',
+          bkRestored: 'Backup & Einstellungen aus „{f}“ erfolgreich wiederhergestellt!',
+          bkInvalid: 'Ungültige Backup-Datei. Bitte eine gültige .json-Datei wählen.',
+          // Feedback Advice
+          fbMaintHard: 'Gespeichert. Nimm dir morgen gerne nur 1–2 lockere Einheiten.',
+          fbMaintOk: 'Gespeichert. Die nächste Erhaltungs-Rotation wartet schon auf dich.',
+          fbEasy2x: '2× in Folge leicht – direkt weiter zu {lvl}?',
+          fbEasyBtn: 'Aufsteigen',
+          fbEasy1x: 'Stark! Zählt doppelt auf deinen Stufen-Fortschritt.',
+          fbGood: 'Optimaler Trainingsreiz – genau so weitermachen.',
+          fbHard2x: '2× sehr anstrengend – für saubere Technik kurz zurück zu {lvl}?',
+          fbHardBtn: 'Anpassen',
+          fbHard1x: 'Kein Druck – bleib entspannt auf dieser Stufe, bis sie sich leicht anfühlt.',
+          fbLeveledUp: 'Aufgestiegen! Nächstes Training startet auf der neuen Stufe.',
+          fbLeveledDown: 'Angepasst! Nächstes Training startet eine Stufe ruhiger.',
+          // Player Steps
+          pPrepMeta: 'Vorbereitung',
+          pSetRepMeta: 'Satz {s}/{sets} · Wdh. {r}/{reps}',
+          pRepMeta: 'Wdh. {r}/{reps}',
+          pSetRestMeta: 'Pause nach Satz {s}',
+          pTransMeta: 'Übergang',
+          pPulseMeta: 'Puls {p}/{pulses}',
+          pStealthMeta: 'Atem- & Fokus-Rhythmus',
+          pArriveLbl: 'Ankommen',
+          pArriveBadge: 'Lösen',
+          pArriveCue: 'Bauch & Gesäß locker lassen',
+          pArriveStealth: 'Atem-Fokus',
+          pArriveStealthCue: 'Schultern senken und ruhig atmen',
+          pSoftBadge: 'Sanft',
+          pSoftCue: 'Sanft anheben – Bauch bleibt locker',
+          pSoftStealthCue: 'Ruhig ausatmen, mittlere Konzentration',
+          pRestLbl: 'Lösen',
+          pRestBadge: 'Pause',
+          pRestCue: 'Ganz weich werden',
+          pRestStealth: 'Pause',
+          pRestStealthCue: 'Sanft einatmen und lösen',
+          pStage: 'Stufe {i}/{n}',
+          pTier: 'Etage {i}/{n}',
+          pTarget: 'Ziel {i}/{n}',
+          pBrakeBadge: 'Abbremsen',
+          pBrakeCue: 'Kontrolliert abbremsen',
+          pBrakeStealth: 'Absenken',
+          pBrakeStealthCue: 'Langsam reduzieren',
+          pClimb1Cue: 'Bis zur Hälfte hochfahren',
+          pClimbTopCue: 'Oberste Etage stabil halten',
+          pClimbNextCue: 'Eine Etage höher',
+          pRandUpCue: 'Hochsteuern & halten',
+          pRandDownCue: 'Kontrolliert absenken',
+          pWaveUpLbl: 'Welle ↑',
+          pWaveUpBadge: 'Aufbau',
+          pWaveUpCue: 'Gleichmäßig steigern',
+          pWavePeakBadge: 'Scheitel',
+          pWavePeakCue: 'Oben stabil halten',
+          pWaveDownLbl: 'Welle ↓',
+          pWaveDownBadge: 'Abbau',
+          pWaveDownCue: 'Sanft abbauen',
+          pHoldBadge: 'Halten',
+          pHoldCue: 'Ausatmen & kräftig anspannen',
+          pSetRestLbl: 'Satzpause',
+          pSetRestBadge: 'Satzpause',
+          pSetRestCue: 'Tief in den Bauch atmen und lockern',
+          pPulsePrepLbl: 'Gleich Pulse',
+          pPulsePrepBadge: 'Schnellkraft',
+          pPulsePrepCue: 'Bereit für schnelle, präzise Impulse',
+          pPulseLbl: 'Spannen',
+          pPulseBadge: 'Impuls',
+          pPulseCue: 'Kurz & explosiv',
+          pPulseRestCue: 'Sofort locker lassen',
+          pFinalCue: 'Kurz lösen – gleich geschafft!',
           levelTitles: null,
           levelTags: null
         }
       };
+
+      function applyStaticTranslations() {
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          el.textContent = t(el.dataset.i18n);
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          el.innerHTML = t(el.dataset.i18nHtml);
+        });
+      }
 
       function getLang() {
         return appState.lang === 'de' ? 'de' : 'en';
@@ -2593,7 +3095,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 17;
+      const APP_VERSION = 19;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -2774,9 +3276,7 @@
       function updateVaultStatusUI() {
         const el = document.getElementById('vault-status-note');
         if (!el) return;
-        el.textContent = vaultActive
-          ? 'Automatischer Doppel-Speicher (localStorage + IndexedDB mit 5 Snapshots) ist aktiv.'
-          : 'Lokaler Speicher aktiv (IndexedDB in dieser Umgebung nicht verfügbar).';
+        el.textContent = vaultActive ? t('vaultActive') : t('vaultFallback');
       }
 
       function saveState() {
@@ -2934,27 +3434,30 @@
       function getActiveWorkout() {
         if (appState.selectedMode === 'maintenance') {
           const base = getMaintenanceLevel();
+          const locTitle = getLevelTitle(base);
+          const part = locTitle.includes('–') ? locTitle.split('–')[1].trim() : locTitle;
           return Object.assign({}, base, {
             isMaintenance: true,
-            title: 'Erhaltung · ' + base.title.split('–')[1].trim()
+            title: t('tabMaint') + ' · ' + part,
+            tagline: getLevelTagline(base)
           });
         }
         if (appState.selectedMode === 'custom') {
           const cw = appState.customWorkout;
           const mapNames = {
-            standard: 'Klassisch (100 %)',
-            soft: 'Sanft (50 %)',
-            elevator: 'Fahrstuhl (50/100 %)',
-            elevator4: '4-Stufen (25–100 %)',
-            elevator5: '5-Stufen (20–100 %)',
-            random4: 'Zufall (25–100 %)',
-            random5: 'Zufall (20–100 %)',
-            wave: 'Welle (fließend)'
+            standard: t('patStandard'),
+            soft: t('patSoft'),
+            elevator: t('patElevator'),
+            elevator4: t('patElev4'),
+            elevator5: t('patElev5'),
+            random4: t('patRand4'),
+            random5: t('patRand5'),
+            wave: t('patWave')
           };
           return Object.assign({
             id: 'custom',
-            title: 'Eigene Übung',
-            tagline: (mapNames[cw.pattern] || 'Individuell') + ' · ' + cw.reps + '×' + cw.sets + (cw.pulses > 0 ? ' + ' + cw.pulses + ' Pulse' : '')
+            title: t('customPhase'),
+            tagline: (mapNames[cw.pattern] || t('customPhase')) + ' · ' + cw.reps + '×' + cw.sets + (cw.pulses > 0 ? ' + ' + cw.pulses + ' ' + (getLang() === 'de' ? 'Pulse' : 'Pulses') : '')
           }, cw);
         }
         const targetId = activeTrialLevelId || appState.selectedLevelId;
@@ -3003,14 +3506,13 @@
             type: 'prep',
             level: 0,
             ramp: false,
-            dirText: '→ Locker (0 %)',
-            coreBadge: 'Lösen',
-            label: 'Ankommen',
-            stealthLabel: 'Atem-Fokus',
-            cue: 'Bauch & Gesäß locker lassen',
-            stealthCue: 'Schultern senken und ruhig atmen',
+            coreBadge: t('pArriveBadge'),
+            label: t('pArriveLbl'),
+            stealthLabel: t('pArriveStealth'),
+            cue: t('pArriveCue'),
+            stealthCue: t('pArriveStealthCue'),
             durationMs: downSec * 1000,
-            meta: 'Vorbereitung'
+            meta: t('pPrepMeta')
           });
         }
 
@@ -3018,24 +3520,26 @@
 
         for (let s = 1; s <= w.sets; s++) {
           for (let r = 1; r <= w.reps; r++) {
-            const meta = w.sets > 1 ? ('Satz ' + s + '/' + w.sets + ' · Wdh. ' + r + '/' + w.reps) : ('Wdh. ' + r + '/' + w.reps);
+            const meta = w.sets > 1
+              ? t('pSetRepMeta', { s: s, sets: w.sets, r: r, reps: w.reps })
+              : t('pRepMeta', { r: r, reps: w.reps });
             const totalHoldMs = w.contractSec * 1000;
 
             if (pattern === 'soft') {
               steps.push({
                 type: 'soft', level: 0.5, ramp: false,
-                dirText: '↑ Hoch auf 50 %', coreBadge: 'Sanft',
-                label: '50 %', stealthLabel: 'Fokus 50 %',
-                cue: 'Sanft anheben – Bauch bleibt locker',
-                stealthCue: 'Ruhig ausatmen, mittlere Konzentration',
+                coreBadge: t('pSoftBadge'),
+                label: '50 %', stealthLabel: 'Focus 50%',
+                cue: t('pSoftCue'),
+                stealthCue: t('pSoftStealthCue'),
                 durationMs: totalHoldMs, meta: meta
               });
               steps.push({
                 type: 'rest', level: 0, ramp: false,
-                dirText: '↓ Runter auf 0 %', coreBadge: 'Pause',
-                label: 'Lösen', stealthLabel: 'Pause',
-                cue: 'Ganz weich werden',
-                stealthCue: 'Sanft einatmen und lösen',
+                coreBadge: t('pRestBadge'),
+                label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
+                cue: t('pRestCue'),
+                stealthCue: t('pRestStealthCue'),
                 durationMs: w.restSec * 1000, meta: meta
               });
             } else if (pattern === 'elevator') {
@@ -3047,44 +3551,44 @@
               const fullRestMs = Math.max(2000, (w.restSec * 1000) - Math.min(brakeMs, (w.restSec * 1000) - 2000));
               steps.push({
                 type: 'soft', level: 0.5, ramp: false,
-                dirText: '↑ Hoch (50 %)', coreBadge: 'Stufe 1/2',
-                label: '50 %', stealthLabel: 'Stufe 1',
-                cue: 'Bis zur Hälfte hochfahren',
-                stealthCue: 'Ruhig ausatmen (Stufe 1)',
+                coreBadge: t('pStage', { i: 1, n: 2 }),
+                label: '50 %', stealthLabel: t('pStage', { i: 1, n: 2 }),
+                cue: t('pClimb1Cue'),
+                stealthCue: t('pSoftStealthCue'),
                 durationMs: firstMs, meta: meta
               });
               steps.push({
                 type: 'contract', level: 1.0, ramp: false,
-                dirText: '↑↑ Weiter hoch (100 %)', coreBadge: 'Stufe 2/2',
-                label: '100 %', stealthLabel: 'Stufe 2',
-                cue: 'Ganz nach oben & halten',
-                stealthCue: 'Fokus halten (Stufe 2)',
+                coreBadge: t('pStage', { i: 2, n: 2 }),
+                label: '100 %', stealthLabel: t('pStage', { i: 2, n: 2 }),
+                cue: t('pClimbTopCue'),
+                stealthCue: t('pSoftStealthCue'),
                 durationMs: secondMs, meta: meta
               });
               if (brakeMs > 0) {
                 steps.push({
                   type: 'soft', level: 0.5, ramp: false,
-                  dirText: '↓ Halb runter (50 %)', coreBadge: 'Abbremsen',
-                  label: '50 %', stealthLabel: 'Absenken',
-                  cue: 'Kontrolliert abbremsen',
-                  stealthCue: 'Langsam reduzieren',
+                  coreBadge: t('pBrakeBadge'),
+                  label: '50 %', stealthLabel: t('pBrakeStealth'),
+                  cue: t('pBrakeCue'),
+                  stealthCue: t('pBrakeStealthCue'),
                   durationMs: brakeMs, meta: meta
                 });
               }
               steps.push({
                 type: 'rest', level: 0, ramp: false,
-                dirText: '↓↓ Ganz runter (0 %)', coreBadge: 'Pause',
-                label: 'Lösen', stealthLabel: 'Pause',
-                cue: 'Vollständig lösen & einatmen',
-                stealthCue: 'Ruhig einatmen',
+                coreBadge: t('pRestBadge'),
+                label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
+                cue: t('pRestCue'),
+                stealthCue: t('pRestStealthCue'),
                 durationMs: fullRestMs, meta: meta
               });
             } else if (pattern === 'elevator4' || pattern === 'elevator5') {
               const rungs = pattern === 'elevator4' ? [25, 50, 75, 100] : [20, 40, 60, 80, 100];
               const focus = w.stageFocus || 0;
               const weights = rungs.map((_, idx) => {
-                if (focus === 1 && idx === rungs.length - 1) return 2.4; // Longer top peak
-                if (focus === -1 && idx < rungs.length - 1) return 1.5;  // Longer lower climb
+                if (focus === 1 && idx === rungs.length - 1) return 2.4;
+                if (focus === -1 && idx < rungs.length - 1) return 1.5;
                 return 1.0;
               });
               const weightSum = weights.reduce((a, b) => a + b, 0);
@@ -3094,14 +3598,13 @@
                   type: pct >= 75 ? 'contract' : 'soft',
                   level: pct / 100,
                   ramp: false,
-                  dirText: (idx === 0 ? '↑ ' : '↑↑ ') + 'Stufe ' + pct + ' %',
-                  coreBadge: 'Etage ' + (idx + 1) + '/' + rungs.length,
+                  coreBadge: t('pTier', { i: idx + 1, n: rungs.length }),
                   label: pct + ' %',
-                  stealthLabel: 'Fokus ' + pct + ' %',
+                  stealthLabel: pct + ' %',
                   cue: idx === 0
-                    ? 'Sanft anheben'
-                    : (pct === 100 ? 'Oberste Etage stabil halten' : 'Eine Etage höher'),
-                  stealthCue: 'Ruhiger Atem · Level ' + pct + ' %',
+                    ? t('pSoftCue')
+                    : (pct === 100 ? t('pClimbTopCue') : t('pClimbNextCue')),
+                  stealthCue: t('pSoftStealthCue'),
                   durationMs: stepMs,
                   meta: meta
                 });
@@ -3114,12 +3617,11 @@
                   type: 'soft',
                   level: midDown / 100,
                   ramp: false,
-                  dirText: '↓ Abbremsen (' + midDown + ' %)',
-                  coreBadge: 'Abbremsen',
+                  coreBadge: t('pBrakeBadge'),
                   label: midDown + ' %',
-                  stealthLabel: 'Reduzieren',
-                  cue: 'Kontrolliert abbremsen',
-                  stealthCue: 'Langsam absenken',
+                  stealthLabel: t('pBrakeStealth'),
+                  cue: t('pBrakeCue'),
+                  stealthCue: t('pBrakeStealthCue'),
                   durationMs: downStepMs,
                   meta: meta
                 });
@@ -3128,12 +3630,11 @@
                 type: 'rest',
                 level: 0,
                 ramp: false,
-                dirText: '↓↓ Ganz lösen (0 %)',
-                coreBadge: 'Pause',
-                label: 'Lösen',
-                stealthLabel: 'Pause',
-                cue: 'Vollständig lösen',
-                stealthCue: 'Ruhig einatmen & lösen',
+                coreBadge: t('pRestBadge'),
+                label: t('pRestLbl'),
+                stealthLabel: t('pRestStealth'),
+                cue: t('pRestCue'),
+                stealthCue: t('pRestStealthCue'),
                 durationMs: restMs,
                 meta: meta
               });
@@ -3147,17 +3648,15 @@
               let prevPct = 0;
 
               seq.forEach((pct, idx) => {
-                const arrow = pct > prevPct ? '↑ Hoch auf ' : '↓ Runter auf ';
                 steps.push({
                   type: pct >= 75 ? 'contract' : 'soft',
                   level: pct / 100,
                   ramp: false,
-                  dirText: arrow + pct + ' %',
-                  coreBadge: 'Ziel ' + (idx + 1) + '/' + stopsCount,
+                  coreBadge: t('pTarget', { i: idx + 1, n: stopsCount }),
                   label: pct + ' %',
-                  stealthLabel: 'Fokus ' + pct + ' %',
-                  cue: pct > prevPct ? 'Hochsteuern & halten' : 'Kontrolliert absenken',
-                  stealthCue: 'Fokus auf ' + pct + ' % anpassen',
+                  stealthLabel: pct + ' %',
+                  cue: pct > prevPct ? t('pRandUpCue') : t('pRandDownCue'),
+                  stealthCue: t('pSoftStealthCue'),
                   durationMs: stopMs,
                   meta: meta
                 });
@@ -3168,12 +3667,11 @@
                 type: 'rest',
                 level: 0,
                 ramp: false,
-                dirText: '↓↓ Ganz lösen (0 %)',
-                coreBadge: 'Pause',
-                label: 'Lösen',
-                stealthLabel: 'Pause',
-                cue: 'Komplett loslassen',
-                stealthCue: 'Ruhig einatmen',
+                coreBadge: t('pRestBadge'),
+                label: t('pRestLbl'),
+                stealthLabel: t('pRestStealth'),
+                cue: t('pRestCue'),
+                stealthCue: t('pRestStealthCue'),
                 durationMs: w.restSec * 1000,
                 meta: meta
               });
@@ -3184,51 +3682,51 @@
               const fullRestMs = Math.max(3000, (w.restSec * 1000) - releaseMs);
               steps.push({
                 type: 'soft', level: 0.65, ramp: true,
-                dirText: '↗ Steigend (Welle hoch)', coreBadge: 'Aufbau',
-                label: 'Welle ↑', stealthLabel: 'Aufbauen',
-                cue: 'Gleichmäßig steigern',
-                stealthCue: 'Ruhig ausatmen',
+                coreBadge: t('pWaveUpBadge'),
+                label: t('pWaveUpLbl'), stealthLabel: t('pWaveUpBadge'),
+                cue: t('pWaveUpCue'),
+                stealthCue: t('pSoftStealthCue'),
                 durationMs: buildMs, meta: meta
               });
               steps.push({
                 type: 'contract', level: 1.0, ramp: false,
-                dirText: '→ Oben halten (100 %)', coreBadge: 'Scheitel',
-                label: '100 %', stealthLabel: 'Halten',
-                cue: 'Oben stabil halten',
-                stealthCue: 'Fokus halten',
+                coreBadge: t('pWavePeakBadge'),
+                label: '100 %', stealthLabel: t('pHoldBadge'),
+                cue: t('pWavePeakCue'),
+                stealthCue: t('pSoftStealthCue'),
                 durationMs: peakMs, meta: meta
               });
               steps.push({
                 type: 'soft', level: 0.45, ramp: true,
-                dirText: '↘ Sinkend (Welle ab)', coreBadge: 'Abbau',
-                label: 'Welle ↓', stealthLabel: 'Absenken',
-                cue: 'Sanft abbauen',
-                stealthCue: 'Langsam lösen',
+                coreBadge: t('pWaveDownBadge'),
+                label: t('pWaveDownLbl'), stealthLabel: t('pBrakeStealth'),
+                cue: t('pWaveDownCue'),
+                stealthCue: t('pBrakeStealthCue'),
                 durationMs: releaseMs, meta: meta
               });
               steps.push({
                 type: 'rest', level: 0, ramp: false,
-                dirText: '→ Unten lösen (0 %)', coreBadge: 'Pause',
-                label: 'Lösen', stealthLabel: 'Pause',
-                cue: 'Komplett weich lassen',
-                stealthCue: 'Ruhig einatmen',
+                coreBadge: t('pRestBadge'),
+                label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
+                cue: t('pRestCue'),
+                stealthCue: t('pRestStealthCue'),
                 durationMs: fullRestMs, meta: meta
               });
             } else {
               steps.push({
                 type: 'contract', level: 1.0, ramp: false,
-                dirText: '↑ Hoch auf 100 %', coreBadge: 'Halten',
-                label: '100 %', stealthLabel: 'Fokus',
-                cue: 'Ausatmen & kräftig anspannen',
-                stealthCue: 'Ruhig ausatmen und halten',
+                coreBadge: t('pHoldBadge'),
+                label: '100 %', stealthLabel: t('pHoldBadge'),
+                cue: t('pHoldCue'),
+                stealthCue: t('pSoftStealthCue'),
                 durationMs: totalHoldMs, meta: meta
               });
               steps.push({
                 type: 'rest', level: 0, ramp: false,
-                dirText: '↓ Runter auf 0 %', coreBadge: 'Pause',
-                label: 'Lösen', stealthLabel: 'Pause',
-                cue: 'Vollständig lösen',
-                stealthCue: 'Ruhig einatmen',
+                coreBadge: t('pRestBadge'),
+                label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
+                cue: t('pRestCue'),
+                stealthCue: t('pRestStealthCue'),
                 durationMs: w.restSec * 1000, meta: meta
               });
             }
@@ -3237,12 +3735,12 @@
           if (s < w.sets) {
             steps.push({
               type: 'setRest', level: 0, ramp: false,
-              dirText: '→ Satzpause (0 %)', coreBadge: '0 % · Satzpause',
-              label: 'Satzpause', stealthLabel: 'Kurze Pause',
-              cue: 'Tief in den Bauch atmen und komplett lockern',
-              stealthCue: 'Ruhig durchatmen',
+              coreBadge: t('pSetRestBadge'),
+              label: t('pSetRestLbl'), stealthLabel: t('pRestStealth'),
+              cue: t('pSetRestCue'),
+              stealthCue: t('pRestStealthCue'),
               durationMs: (w.setRestSec || 12) * 1000,
-              meta: 'Pause nach Satz ' + s
+              meta: t('pSetRestMeta', { s: s })
             });
           }
         }
@@ -3250,39 +3748,38 @@
         if (w.pulses > 0) {
           steps.push({
             type: 'setRest', level: 0, ramp: false,
-            dirText: '→ Gleich Impulse', coreBadge: 'Schnellkraft',
-            label: 'Gleich Pulse', stealthLabel: 'Rhythmus-Wechsel',
-            cue: 'Bereit machen für schnelle, präzise Impulse',
-            stealthCue: 'Kurze Intervalle folgen',
-            durationMs: 2000, meta: 'Übergang'
+            coreBadge: t('pPulsePrepBadge'),
+            label: t('pPulsePrepLbl'), stealthLabel: t('pRestStealth'),
+            cue: t('pPulsePrepCue'),
+            stealthCue: t('pRestStealthCue'),
+            durationMs: 2000, meta: t('pTransMeta')
           });
           const pMs = Math.round((w.pulseSec || 0.9) * 1000);
           for (let p = 1; p <= w.pulses; p++) {
             steps.push({
               type: 'pulse', level: 1.0, ramp: false,
-              dirText: '⚡ Impuls (100 %)', coreBadge: 'Impuls',
-              label: 'Spannen', stealthLabel: 'Impuls',
-              cue: 'Kurz & explosiv',
-              stealthCue: 'Kurz fokussieren',
-              durationMs: pMs, meta: 'Puls ' + p + '/' + w.pulses
+              coreBadge: t('pPulseBadge'),
+              label: t('pPulseLbl'), stealthLabel: t('pPulseBadge'),
+              cue: t('pPulseCue'),
+              stealthCue: t('pSoftStealthCue'),
+              durationMs: pMs, meta: t('pPulseMeta', { p: p, pulses: w.pulses })
             });
             steps.push({
               type: 'rest', level: 0, ramp: false,
-              dirText: '↓ Lösen (0 %)', coreBadge: 'Pause',
-              label: 'Lösen', stealthLabel: 'Lösen',
-              cue: 'Sofort locker lassen',
-              stealthCue: 'Locker lassen',
-              durationMs: pMs, meta: 'Puls ' + p + '/' + w.pulses
+              coreBadge: t('pRestBadge'),
+              label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
+              cue: t('pPulseRestCue'),
+              stealthCue: t('pRestStealthCue'),
+              durationMs: pMs, meta: t('pPulseMeta', { p: p, pulses: w.pulses })
             });
           }
         }
 
-        // Trim long trailing rest at the very end of the workout to max 2s
         if (steps.length > 0) {
           const lastStep = steps[steps.length - 1];
           if (lastStep.type === 'rest' && lastStep.durationMs > 2000) {
             lastStep.durationMs = 2000;
-            lastStep.cue = 'Kurz lösen – gleich geschafft!';
+            lastStep.cue = t('pFinalCue');
           }
         }
 
@@ -3719,17 +4216,19 @@
         const discreet = !!appState.discreet;
         const lang = getLang();
         document.documentElement.lang = lang;
+        applyStaticTranslations();
+        updateVaultStatusUI();
+        renderPwaStatus();
 
         document.title = discreet ? 'Focus Timer' : (lang === 'de' ? 'Manneskraft & Kontrolle' : 'Peak Vitality');
         document.getElementById('hdr-kicker').textContent = discreet ? t('kickerStealth') : t('kicker');
         document.getElementById('hdr-title').textContent = t('welcome');
         document.getElementById('hdr-sub').textContent = discreet ? t('subStealth') : t('sub');
-        document.getElementById('lbl-next-workout').textContent = discreet ? t('nextSessionStealth') : t('nextSession');
         document.getElementById('btn-open-levels').textContent = t('programsBtn');
         document.getElementById('btn-open-goal').textContent = t('editGoal');
         document.getElementById('btn-quick-log').textContent = t('quickLog');
         document.getElementById('lbl-today-short').textContent = t('todayShort');
-        document.getElementById('btn-workout-info').textContent = t('details');
+        document.getElementById('btn-workout-info').textContent = t('details') + ' ›';
         document.getElementById('lbl-daily-activity').textContent = discreet ? t('dailyActivityStealth') : t('dailyActivity');
         document.getElementById('btn-open-stats').textContent = t('statsBtn');
         document.getElementById('btn-discreet').classList.toggle('active', discreet);
@@ -3757,13 +4256,13 @@
 
         const active = getActiveWorkout();
         const durText = formatMinutes(estimateDurationSec(active)) + (lang === 'de' ? ' Min.' : ' min');
+        const cleanTitle = active.title.includes('–')
+          ? active.title.split('–')[1].replace(/\s*\([^)]*\)/g, '').trim()
+          : active.title.replace(/\s*\([^)]*\)/g, '').trim();
         document.getElementById('dash-workout-title').textContent = discreet
           ? (appState.selectedMode === 'custom' ? 'Custom Rhythm' : 'Focus Program ' + active.id)
-          : active.title;
+          : cleanTitle;
         document.getElementById('dash-sparkline').innerHTML = getSparklineSVG(active.pattern || 'standard');
-        document.getElementById('dash-workout-tagline').textContent = discreet
-          ? (lang === 'de' ? 'Atem- & Entspannungsfokus' : 'Breathing & Focus Rhythm')
-          : active.tagline;
 
         const modeChip = document.getElementById('dash-mode-chip');
         const lvlKey = appState.selectedMode === 'custom' ? 'custom' : (appState.selectedMode === 'maintenance' ? 'maintenance' : String(active.id));
@@ -3774,21 +4273,22 @@
 
         if (appState.selectedMode === 'maintenance') {
           modeChip.textContent = discreet ? t('stealthPhase') : t('maintPhase');
-          modeChip.className = 'mode-chip maintenance';
+          modeChip.className = 'program-kicker maintenance';
           progWrap.classList.add('hidden');
           lvlBanner.classList.add('hidden');
           document.getElementById('dash-workout-sub').textContent =
             'Rotation ' + ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1) + '/' + MAINTENANCE_ROTATION_IDS.length + ' · ~' + durText;
         } else if (appState.selectedMode === 'level') {
-          modeChip.textContent = discreet ? t('stealthPhase') : t('buildPhase', { id: active.id });
-          modeChip.className = 'mode-chip';
+          modeChip.textContent = discreet
+            ? t('stealthPhase')
+            : (lang === 'de' ? 'Stufe ' + active.id + '/10' : 'Level ' + active.id + '/10');
+          modeChip.className = 'program-kicker';
           const target = active.targetSessions || 10;
           const pctLvl = Math.min(100, Math.round((doneInLevel / target) * 100));
           progWrap.classList.remove('hidden');
           document.getElementById('dash-level-fill').style.width = pctLvl + '%';
-          document.getElementById('dash-level-progress-txt').textContent = doneInLevel + ' / ' + target;
           document.getElementById('dash-workout-sub').textContent =
-            (lang === 'de' ? 'Sitzung ' : 'Session ') + (doneInLevel + 1) + ' · ~' + durText;
+            doneInLevel + '/' + target + ' · ~' + durText;
 
           if (doneInLevel >= target && active.id < LEVELS.length) {
             lvlBanner.classList.remove('hidden');
@@ -3807,7 +4307,7 @@
           }
         } else {
           modeChip.textContent = t('customPhase');
-          modeChip.className = 'mode-chip';
+          modeChip.className = 'program-kicker';
           progWrap.classList.add('hidden');
           lvlBanner.classList.add('hidden');
           document.getElementById('dash-workout-sub').textContent = doneInLevel + '× · ~' + durText;
@@ -3871,7 +4371,7 @@
           backupBanner.classList.toggle('hidden', !showBackup);
           if (showBackup) {
             document.getElementById('backup-reminder-text').textContent =
-              appState.totalSessions + ' Sessions erreicht – kurz als Datei sichern?';
+              t('backupRemText', { n: appState.totalSessions });
           }
         }
 
@@ -3885,8 +4385,9 @@
       function renderWeekChart() {
         const container = document.getElementById('week-chart');
         container.innerHTML = '';
-        const dayNames = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
-        const monthNames = ['Jan.', 'Feb.', 'Mär.', 'Apr.', 'Mai', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'];
+        const dict = I18N[getLang()] || I18N.en;
+        const dayNames = dict.dayNames;
+        const monthNames = dict.monthNames;
         const today = new Date();
         const todayKey = formatDateKey(today);
         const maxVal = Math.max(appState.dailyGoal, 3);
@@ -3918,10 +4419,13 @@
         }
 
         const selCount = appState.history[selectedChartDateKey] || 0;
+        const dateFmt = getLang() === 'de'
+          ? selectedDateObj.getDate() + '. ' + monthNames[selectedDateObj.getMonth()]
+          : monthNames[selectedDateObj.getMonth()] + ' ' + selectedDateObj.getDate();
         const labelPrefix = selectedChartDateKey === todayKey
-          ? 'Heute (' + selectedDateObj.getDate() + '. ' + monthNames[selectedDateObj.getMonth()] + ')'
-          : dayNames[selectedDateObj.getDay()] + ', ' + selectedDateObj.getDate() + '. ' + monthNames[selectedDateObj.getMonth()];
-        const unitTxt = selCount === 1 ? '1 Einheit' : selCount + ' Einheiten';
+          ? t('todayLbl') + ' (' + dateFmt + ')'
+          : dayNames[selectedDateObj.getDay()] + ', ' + dateFmt;
+        const unitTxt = selCount === 1 ? t('unitOne') : t('unitMany', { n: selCount });
         document.getElementById('day-detail-caption').innerHTML =
           '<span>' + labelPrefix + '</span><span>' + unitTxt + '</span>';
       }
@@ -4063,14 +4567,14 @@
         document.getElementById('row-stage-focus').classList.toggle('hidden', !isStaged);
         document.getElementById('row-brake-sec').classList.toggle('hidden', !isStaged);
 
-        const focusMap = { '-1': 'Langer Aufbau', '0': 'Ausgeglichen', '1': 'Langer Gipfel' };
+        const focusMap = { '-1': t('custFocusNeg'), '0': t('custFocusZero'), '1': t('custFocusPos') };
         const focusSubMap = {
-          '-1': 'Mehr Zeit auf den unteren Stufen',
-          '0': 'Gleichmäßig über alle Stufen',
-          '1': 'Fokus auf maximale 100-%-Haltephase'
+          '-1': t('custFocusSubNeg'),
+          '0': t('custFocusSubZero'),
+          '1': t('custFocusSubPos')
         };
         const fKey = String(cw.stageFocus || 0);
-        document.getElementById('val-stageFocus').textContent = focusMap[fKey] || 'Ausgeglichen';
+        document.getElementById('val-stageFocus').textContent = focusMap[fKey] || t('custFocusZero');
         document.getElementById('sub-stage-focus').textContent = focusSubMap[fKey] || '';
         document.getElementById('val-brakeSec').textContent = (cw.brakeSec !== undefined ? cw.brakeSec : 2) + 's';
 
@@ -4078,7 +4582,7 @@
         document.getElementById('val-reps').textContent = cw.reps;
         document.getElementById('val-sets').textContent = cw.sets;
         document.getElementById('val-pulses').textContent = cw.pulses;
-        document.getElementById('custom-duration').textContent = 'ca. ' + formatMinutes(estimateDurationSec(cw)) + ' Min.';
+        document.getElementById('custom-duration').textContent = '~' + formatMinutes(estimateDurationSec(cw)) + (getLang() === 'de' ? ' Min.' : ' min');
       }
 
       function renderSettingsSheet() {
@@ -4103,7 +4607,7 @@
         document.getElementById('backup-msg').classList.add('hidden');
         renderPwaStatus();
         resetStep = false;
-        document.getElementById('btn-reset').textContent = 'Trainingsdaten zurücksetzen';
+        document.getElementById('btn-reset').textContent = t('setResetBtn');
         document.getElementById('reset-msg').classList.add('hidden');
         const carbonBtn = document.getElementById('btn-theme-carbon');
         const carbonLbl = document.getElementById('lbl-theme-carbon');
@@ -4115,9 +4619,8 @@
       function renderPreviewSheet() {
         const w = getActiveWorkout();
         const discreet = !!appState.discreet;
-        document.getElementById('preview-title').textContent = discreet ? 'Ablauf & Fokus' : 'Ablauf & Technik';
+        document.getElementById('preview-title').textContent = discreet ? t('previewTitleStealth') : t('previewTitle');
 
-        // Draw single-rep curve preview
         const pathMap = {
           soft: 'M4 52 L34 52 L34 30 L170 30 L170 52 L296 52',
           standard: 'M4 52 L34 52 L34 8 L170 8 L170 52 L296 52',
@@ -4131,33 +4634,28 @@
         document.getElementById('preview-curve-path').setAttribute('d', pathMap[w.pattern] || pathMap.standard);
 
         const list = document.getElementById('preview-steps-list');
-        const mainDesc = w.reps + '× ' + w.sets + ' Satz/Sätze (' + w.contractSec + 's Spannung / ' + w.restSec + 's Pause)';
-        const pulseDesc = w.pulses > 0 ? w.pulses + ' schnelle Schnellkraft-Pulse zum Abschluss' : 'Ruhiger Ausklang ohne Pulse';
+        const step1Desc = t('previewStep1', { s: w.downSec || 3 });
+        const mainDesc = t('previewStep2', { reps: w.reps, sets: w.sets, c: w.contractSec, r: w.restSec });
+        const pulseDesc = w.pulses > 0 ? t('previewStep3Pulses', { p: w.pulses }) : t('previewStep3None');
         list.innerHTML =
-          '<div class="preview-step-row"><span class="preview-step-num">1</span><span>' + (w.downSec || 3) + 's Ankommen & bewusstes Lösen</span></div>' +
+          '<div class="preview-step-row"><span class="preview-step-num">1</span><span>' + step1Desc + '</span></div>' +
           '<div class="preview-step-row"><span class="preview-step-num">2</span><span>' + mainDesc + '</span></div>' +
           '<div class="preview-step-row"><span class="preview-step-num">3</span><span>' + pulseDesc + '</span></div>';
 
-        const tips = {
-          soft: 'Technik-Fokus: Nur 50 % anheben – Bauch, Gesäß und Oberschenkel bleiben komplett entspannt.',
-          standard: 'Technik-Fokus: Beim Ausatmen kräftig nach innen-oben ziehen und in der Pause vollständig weich werden.',
-          elevator: 'Technik-Fokus: Beim Abwärtsfahren bewusst auf 50 % abbremsen, statt die Spannung abrupt fallen zu lassen.',
-          elevator4: 'Technik-Fokus: Jede 25-%-Etage sauber ansteuern und beim Abstieg kontrolliert über 50 % abbremsen.',
-          elevator5: 'Technik-Fokus: Feindosierung in 20-%-Schritten – ruhig weiteratmen, nicht die Luft anhalten.',
-          random4: 'Technik-Fokus: Folge dem Licht-Fahrstuhl am Rand – besonders das gezielte Absenken (z. B. 100 → 50 %) trainiert Kontrolle.',
-          random5: 'Technik-Fokus: Reagiere präzise auf jede Zielstufe, ohne mit der Bauchpresse nachzuhelfen.',
-          wave: 'Technik-Fokus: Spannung fließend mit dem Ausatmen aufbauen und ebenso gleichmäßig wieder abbauen.'
-        };
+        const dict = I18N[getLang()] || I18N.en;
         document.getElementById('preview-tech-tip').textContent = discreet
-          ? 'Fokus: Ruhig und gleichmäßig durch die Nase ein- und entspannt ausatmen.'
-          : (tips[w.pattern] || tips.standard);
+          ? t('tipStealth')
+          : (dict.tips[w.pattern] || dict.tips.standard);
       }
 
       function renderMaintenancePanel() {
         document.getElementById('chk-maintenance-mode').checked = appState.selectedMode === 'maintenance';
         const nextM = getMaintenanceLevel();
-        document.getElementById('maint-next-preview').textContent =
-          'Nächste Rotation (' + ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1) + '/' + MAINTENANCE_ROTATION_IDS.length + '): ' + nextM.title;
+        document.getElementById('maint-next-preview').textContent = t('maintNextPreview', {
+          cur: ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1),
+          tot: MAINTENANCE_ROTATION_IDS.length,
+          title: getLevelTitle(nextM)
+        });
       }
 
       let pendingFeedbackAction = null;
@@ -4198,9 +4696,7 @@
         }
 
         if (appState.selectedMode === 'maintenance') {
-          adviceTxt.textContent = effort === 'hard'
-            ? 'Gespeichert. Nimm dir morgen gerne nur 1–2 lockere Einheiten.'
-            : 'Gespeichert. Die nächste Erhaltungs-Rotation wartet schon auf dich.';
+          adviceTxt.textContent = effort === 'hard' ? t('fbMaintHard') : t('fbMaintOk');
           saveState();
           return;
         }
@@ -4208,28 +4704,28 @@
         if (effort === 'easy') {
           if (appState.selectedMode === 'level') {
             const key = String(appState.selectedLevelId);
-            appState.levelCompletions[key] = (appState.levelCompletions[key] || 0) + 1; // +1 bonus credit
+            appState.levelCompletions[key] = (appState.levelCompletions[key] || 0) + 1;
           }
           if (appState.effortStreak.count >= 2 && appState.selectedMode === 'level' && appState.selectedLevelId < LEVELS.length) {
             const nextLvl = LEVELS.find((l) => l.id === appState.selectedLevelId + 1);
-            adviceTxt.textContent = '2× in Folge leicht – direkt weiter zu ' + nextLvl.title.split('–')[0].trim() + '?';
-            actionBtn.textContent = 'Aufsteigen';
+            adviceTxt.textContent = t('fbEasy2x', { lvl: getLevelTitle(nextLvl).split('–')[0].trim() });
+            actionBtn.textContent = t('fbEasyBtn');
             actionBtn.classList.remove('hidden');
             pendingFeedbackAction = 'levelUp';
           } else {
-            adviceTxt.textContent = 'Stark! Zählt doppelt auf deinen Stufen-Fortschritt.';
+            adviceTxt.textContent = t('fbEasy1x');
           }
         } else if (effort === 'good') {
-          adviceTxt.textContent = 'Optimaler Trainingsreiz – genau so weitermachen.';
+          adviceTxt.textContent = t('fbGood');
         } else if (effort === 'hard') {
           if (appState.effortStreak.count >= 2 && appState.selectedMode === 'level' && appState.selectedLevelId > 1) {
             const prevLvl = LEVELS.find((l) => l.id === appState.selectedLevelId - 1);
-            adviceTxt.textContent = '2× sehr anstrengend – für saubere Technik kurz zurück zu ' + prevLvl.title.split('–')[0].trim() + '?';
-            actionBtn.textContent = 'Anpassen';
+            adviceTxt.textContent = t('fbHard2x', { lvl: getLevelTitle(prevLvl).split('–')[0].trim() });
+            actionBtn.textContent = t('fbHardBtn');
             actionBtn.classList.remove('hidden');
             pendingFeedbackAction = 'levelDown';
           } else {
-            adviceTxt.textContent = 'Kein Druck – bleib entspannt auf dieser Stufe, bis sie sich leicht anfühlt.';
+            adviceTxt.textContent = t('fbHard1x');
           }
         }
         saveState();
@@ -4316,23 +4812,27 @@
           hmGrid.appendChild(col);
         }
 
-        document.getElementById('stat-avg-week').textContent = (sum28 / 28).toFixed(1).replace('.', ',');
+        document.getElementById('stat-avg-week').textContent = getLang() === 'de' ? (sum28 / 28).toFixed(1).replace('.', ',') : (sum28 / 28).toFixed(1);
         document.getElementById('stat-best-streak').textContent = getBestStreak(1);
         document.getElementById('lbl-badges-heading').textContent = t('badgesHeading');
         document.getElementById('lbl-heatmap-heading').textContent = t('heatmapHeading');
         renderBadgesGrid();
 
         const w = getActiveWorkout();
+        const durUnit = getLang() === 'de' ? ' Min.' : ' min';
         if (appState.discreet) {
-          document.getElementById('stat-active-spec').innerHTML =
-            '<strong>Aktives Profil:</strong> Fokus-Programm ' + (w.id === 'custom' ? '(Individuell)' : w.id) +
-            '<br><strong>Dauer:</strong> ca. ' + formatMinutes(estimateDurationSec(w)) + ' Min.';
+          document.getElementById('stat-active-spec').innerHTML = t('statSpecStealth', {
+            id: w.id === 'custom' ? t('tabCustom') : w.id,
+            dur: formatMinutes(estimateDurationSec(w)) + durUnit
+          });
           return;
         }
-        document.getElementById('stat-active-spec').innerHTML =
-          '<strong>Aktives Programm:</strong> ' + w.title + '<br>' +
-          '<strong>Ablauf:</strong> ' + (w.downSec || 0) + 's Ankommen & Lösen → ' + w.tagline +
-          (w.pulses > 0 ? ' → ' + w.pulses + ' Schnellkraft-Pulse.' : '.');
+        document.getElementById('stat-active-spec').innerHTML = t('statSpecFull', {
+          title: w.title,
+          d: w.downSec || 0,
+          tag: w.tagline,
+          pulses: w.pulses > 0 ? t('statSpecPulses', { p: w.pulses }) : '.'
+        });
       }
 
       /* =========================================================
@@ -4483,11 +4983,9 @@
         const compactTitle = w.title.includes('–')
           ? w.title.split('–')[1].replace(/\s*\([^)]*\)/g, '').trim()
           : w.title.replace(/\s*\([^)]*\)/g, '').trim();
-        document.getElementById('player-level-title').textContent = discreet
-          ? 'Fokus-Timer'
-          : compactTitle;
+        document.getElementById('player-level-title').textContent = discreet ? t('kickerStealth') : compactTitle;
 
-        document.getElementById('player-step-info').textContent = discreet ? 'Atem- & Fokus-Rhythmus' : step.meta;
+        document.getElementById('player-step-info').textContent = discreet ? t('pStealthMeta') : step.meta;
         document.getElementById('phase-label').textContent = discreet ? (step.stealthLabel || step.label) : step.label;
         document.getElementById('phase-label').style.color = color;
         document.getElementById('core-intensity').textContent = minimalStealth ? '' : (step.coreBadge || '');
@@ -4516,9 +5014,9 @@
         if (nextStep) {
           const sec = (nextStep.durationMs / 1000).toFixed(nextStep.durationMs % 1000 === 0 ? 0 : 1);
           const nextLbl = discreet ? (nextStep.stealthLabel || nextStep.label) : nextStep.label;
-          nextEl.textContent = 'Nächste: ' + nextLbl + ' · ' + sec + 's';
+          nextEl.textContent = t('nextUp', { lbl: nextLbl, s: sec });
         } else {
-          nextEl.textContent = 'Letzte Phase dieser Einheit';
+          nextEl.textContent = t('lastPhase');
         }
       }
 
@@ -4583,7 +5081,7 @@
 
         document.getElementById('overall-fill').style.width = overallPct.toFixed(1) + '%';
         document.getElementById('overall-pct-lbl').textContent = Math.round(overallPct) + ' %';
-        document.getElementById('player-remaining-total').textContent = 'Restzeit: ' + formatMinutes(remainingTotalSec);
+        document.getElementById('player-remaining-total').textContent = t('remaining') + ': ' + formatMinutes(remainingTotalSec);
 
         updateGraphScroll(elapsedTotalMs, cur, stepElapsedMs, getPhaseColor(cur.type));
       }
@@ -4645,7 +5143,7 @@
 
         buildStaticGraphPath();
 
-        document.getElementById('btn-player-pause').textContent = 'Pause';
+        document.getElementById('btn-player-pause').textContent = t('pause');
         document.getElementById('player-active-view').classList.remove('hidden');
         document.getElementById('player-bottom-controls').classList.remove('hidden');
         document.getElementById('player-complete-view').classList.add('hidden');
@@ -4674,7 +5172,7 @@
 
       function togglePlayerPause(fromExternalAudioEvent) {
         isPaused = !isPaused;
-        document.getElementById('btn-player-pause').textContent = isPaused ? 'Fortsetzen' : 'Pause';
+        document.getElementById('btn-player-pause').textContent = isPaused ? t('resume') : t('pause');
         if (isPaused) {
           pauseStartedWallMs = Date.now();
           if (!fromExternalAudioEvent && workoutAudio && currentWorkoutWavUrl) {
@@ -4756,14 +5254,14 @@
         triggerVibrate([80, 60, 120]);
         document.getElementById('overall-fill').style.width = '100%';
         document.getElementById('overall-pct-lbl').textContent = '100 %';
-        document.getElementById('player-remaining-total').textContent = 'Restzeit: 0:00';
+        document.getElementById('player-remaining-total').textContent = t('remaining') + ': 0:00';
         document.getElementById('player-active-view').classList.add('hidden');
         document.getElementById('player-bottom-controls').classList.add('hidden');
         document.querySelectorAll('.fb-btn').forEach((b) => b.classList.remove('selected'));
         document.getElementById('fb-advice-box').classList.add('hidden');
         document.getElementById('player-complete-view').classList.remove('hidden');
         document.getElementById('complete-sub').textContent =
-          'Heute absolviert: ' + appState.history[todayKey] + ' von ' + appState.dailyGoal + ' Einheiten.';
+          t('doneSub', { done: appState.history[todayKey], goal: appState.dailyGoal });
         const isSunday = new Date().getDay() === 0;
         const showQuickBackup = isSunday || (appState.totalSessions > 0 && appState.totalSessions % 10 === 0);
         document.getElementById('btn-complete-backup').classList.toggle('hidden', !showQuickBackup);
@@ -4827,12 +5325,12 @@
               files: [file],
               title: 'Fokus Timer Backup'
             });
-            msg.textContent = 'Backup-Dialog geöffnet – wähle „In Dateien sichern“.';
+            msg.textContent = t('bkShareOpen');
             return;
           }
         } catch (e) {
           if (e && e.name === 'AbortError') {
-            msg.textContent = 'Speichern abgebrochen.';
+            msg.textContent = t('bkAborted');
             return;
           }
         }
@@ -4847,9 +5345,9 @@
           a.click();
           document.body.removeChild(a);
           setTimeout(() => URL.revokeObjectURL(url), 1500);
-          msg.textContent = 'Backup-Datei „' + fileName + '“ wurde heruntergeladen.';
+          msg.textContent = t('bkDownloaded', { f: fileName });
         } catch (e) {
-          msg.textContent = 'Datei-Export fehlgeschlagen.';
+          msg.textContent = t('bkFailed');
         }
       }
 
@@ -4898,9 +5396,9 @@
             } else {
               updateDashboard();
             }
-            msg.textContent = 'Backup & Einstellungen aus „' + file.name + '“ erfolgreich wiederhergestellt!';
+            msg.textContent = t('bkRestored', { f: file.name });
           } catch (e) {
-            msg.textContent = 'Ungültige Backup-Datei. Bitte eine gültige .json-Datei wählen.';
+            msg.textContent = t('bkInvalid');
           }
           event.target.value = '';
         };
@@ -4932,12 +5430,12 @@
         dot.classList.remove('active', 'warn');
         if (swState === 'active') {
           dot.classList.add('active');
-          st.textContent = 'Aktiv & Offline-bereit';
+          st.textContent = t('pwaActive');
         } else if (swState === 'installing') {
           dot.classList.add('warn');
-          st.textContent = 'Wird aktiviert...';
+          st.textContent = t('pwaInstalling');
         } else {
-          st.textContent = 'Nur über HTTPS-Hosting aktiv';
+          st.textContent = t('pwaPreview');
         }
       }
 
@@ -4976,15 +5474,15 @@
         const msg = document.getElementById('sw-update-msg');
         msg.classList.remove('hidden');
         if (!swRegistration) {
-          msg.textContent = 'Kein aktiver Service Worker in dieser Umgebung.';
+          msg.textContent = t('swNoWorker');
           return;
         }
         try {
-          msg.textContent = 'Suche nach Updates...';
+          msg.textContent = t('swChecking');
           await swRegistration.update();
-          msg.textContent = 'Cache ist auf dem neuesten Stand.';
+          msg.textContent = t('swUpToDate');
         } catch (e) {
-          msg.textContent = 'Update im Offline-Modus nicht möglich.';
+          msg.textContent = t('swOfflineErr');
         }
       }
 
@@ -5149,17 +5647,18 @@
         document.getElementById('btn-fb-action').addEventListener('click', () => {
           if (pendingFeedbackAction === 'levelUp' && appState.selectedLevelId < LEVELS.length) {
             appState.selectedLevelId += 1;
+            appState.unlockedLevelId = Math.max(appState.unlockedLevelId || 1, appState.selectedLevelId);
             appState.effortStreak = { type: null, count: 0 };
             saveState();
             updateDashboard();
-            document.getElementById('fb-advice-text').textContent = 'Aufgestiegen! Nächstes Training startet auf der neuen Stufe.';
+            document.getElementById('fb-advice-text').textContent = t('fbLeveledUp');
             document.getElementById('btn-fb-action').classList.add('hidden');
           } else if (pendingFeedbackAction === 'levelDown' && appState.selectedLevelId > 1) {
             appState.selectedLevelId -= 1;
             appState.effortStreak = { type: null, count: 0 };
             saveState();
             updateDashboard();
-            document.getElementById('fb-advice-text').textContent = 'Angepasst! Nächstes Training startet eine Stufe ruhiger.';
+            document.getElementById('fb-advice-text').textContent = t('fbLeveledDown');
             document.getElementById('btn-fb-action').classList.add('hidden');
           }
         });
@@ -5312,8 +5811,8 @@
           const msg = document.getElementById('reset-msg');
           if (!resetStep) {
             resetStep = true;
-            document.getElementById('btn-reset').textContent = 'Wirklich alles löschen? (Erneut tippen)';
-            msg.textContent = 'Alle gespeicherten Sessions und Serien werden unwiderruflich entfernt.';
+            document.getElementById('btn-reset').textContent = t('setResetConfirm');
+            msg.textContent = t('setResetWarn');
             msg.classList.remove('hidden');
           } else {
             appState.totalSessions = 0;
@@ -5322,8 +5821,8 @@
             saveState();
             updateDashboard();
             resetStep = false;
-            document.getElementById('btn-reset').textContent = 'Trainingsdaten zurücksetzen';
-            msg.textContent = 'Trainingsdaten wurden zurückgesetzt.';
+            document.getElementById('btn-reset').textContent = t('setResetBtn');
+            msg.textContent = t('setResetDone');
           }
         });
 
