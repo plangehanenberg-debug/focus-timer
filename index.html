@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Fokus Timer" />
+  <meta name="apple-mobile-web-app-title" content="Vorn" />
   <meta name="theme-color" content="#0D1115" id="meta-theme-color" />
-  <title>Kegel Trainer</title>
+  <title>Vorn</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" id="apple-touch-icon" href="" />
   <style>
@@ -1571,6 +1571,8 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1;
     }
 
     .program-meta-clean {
@@ -1659,6 +1661,392 @@
       letter-spacing: 0.03em;
     }
 
+  
+    /* v21: True Camouflage Stealth Overlay (Chart / Social Feed / Article Reader) */
+    #stealth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background-color: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      padding: calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .stealth-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto 12px;
+      padding: 4px 2px;
+      user-select: none;
+    }
+
+    .stealth-brand {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    .stealth-exit-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      opacity: 0.42;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .stealth-progress-hairline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: transparent;
+      z-index: 125;
+      pointer-events: none;
+    }
+
+    .stealth-progress-hairline-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      opacity: 0.7;
+      transition: width 0.25s linear;
+    }
+
+    .stealth-skin {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Skin 1: Market Chart */
+    .mkt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .mkt-ticker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .mkt-price {
+      font-size: 30px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      margin-top: 2px;
+    }
+
+    .mkt-delta {
+      font-size: 13px;
+      font-weight: 750;
+      color: #2FA67E;
+      margin-top: 2px;
+    }
+
+    .mkt-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mkt-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+    }
+
+    .mkt-live-pill.running .mkt-live-dot {
+      background-color: #2FA67E;
+      box-shadow: 0 0 8px rgba(47, 166, 126, 0.7);
+    }
+
+    .mkt-chart-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 10px 10px;
+      margin-bottom: 12px;
+    }
+
+    .mkt-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mkt-tab {
+      border: none;
+      background-color: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 750;
+      padding: 8px 0;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .mkt-tab.active {
+      background-color: var(--primary-tint);
+      color: var(--primary);
+    }
+
+    .mkt-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .mkt-stat-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+
+    .mkt-stat-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 650;
+    }
+
+    .mkt-stat-val {
+      font-size: 14px;
+      font-weight: 750;
+      margin-top: 3px;
+    }
+
+    /* Skin 2: Social Feed */
+    .feed-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .feed-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 13px;
+    }
+
+    .feed-author {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .feed-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--surface-soft), var(--primary-tint));
+      border: 1px solid var(--border);
+    }
+
+    .feed-name {
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .feed-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 650;
+    }
+
+    .feed-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(155deg, var(--surface-soft) 0%, var(--bg) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feed-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 0 4px;
+    }
+
+    .feed-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+      opacity: 0.28;
+      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .feed-dot.lit {
+      background-color: var(--primary);
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    .feed-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 13px 10px;
+    }
+
+    .feed-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .feed-icon-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, color 0.18s ease;
+    }
+
+    .feed-icon-btn.pulse-hit {
+      color: var(--phase-pulse);
+      transform: scale(1.25);
+    }
+
+    .feed-icon-btn.bookmarked {
+      color: var(--primary);
+    }
+
+    .feed-caption {
+      padding: 0 13px 13px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .feed-caption strong {
+      color: var(--text-main);
+    }
+
+    /* Skin 3: Article Reader */
+    .reader-rail {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 3.5px;
+      pointer-events: none;
+      z-index: 124;
+      overflow: hidden;
+    }
+    .reader-rail-left { left: 0; }
+    .reader-rail-right { right: 0; }
+
+    .reader-rail-fill {
+      position: absolute;
+      inset: 0;
+      background-color: var(--primary);
+      transform: translate3d(0, 100%, 0);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .reader-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .reader-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .reader-trigger {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 750;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reader-trigger.running {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--primary-tint);
+    }
+
+    .reader-article h2 {
+      font-size: 21px;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      font-weight: 800;
+    }
+
+    .reader-article p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin: 0 0 12px;
+    }
+
+    .reader-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 650;
+    }
+
   </style>
 </head>
 <body data-theme="obsidian">
@@ -1727,7 +2115,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v20</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v21</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -2170,14 +2558,19 @@
         </div>
 
         <div class="setting-section">
-          <div class="setting-heading" data-i18n="setStealthHead">Incognito Mode (Eye Icon)</div>
+          <div class="setting-heading" data-i18n="setStealthHead">Stealth Camouflage (Eye Icon)</div>
+          <div class="pill-group" id="stealth-skin-group">
+            <button class="pill-opt" data-skin="chart" data-i18n="skinChart">Market Chart</button>
+            <button class="pill-opt" data-skin="feed" data-i18n="skinFeed">Social Feed</button>
+            <button class="pill-opt" data-skin="reader" data-i18n="skinReader">Reader</button>
+          </div>
           <div class="control-row">
             <div>
-              <div class="control-label" data-i18n="setStealthMinLbl">Minimal Player Disguise</div>
-              <div class="control-sub" data-i18n="setStealthMinSub">Hides graph &amp; cues in incognito mode (pure breathing ring)</div>
+              <div class="control-label" data-i18n="setStealthLaunchLbl">Start Directly in Stealth</div>
+              <div class="control-sub" data-i18n="setStealthLaunchSub">Opens the camouflage view immediately on app launch</div>
             </div>
             <label class="switch">
-              <input type="checkbox" id="chk-stealth-minimal" />
+              <input type="checkbox" id="chk-stealth-launch" />
               <span class="slider"></span>
             </label>
           </div>
@@ -2270,7 +2663,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Version v20 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v21 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -2284,6 +2677,148 @@
         <button class="sheet-close" data-close="sheet-help" aria-label="Close">×</button>
       </div>
       <div class="sheet-body" id="help-sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Camouflage Stealth Overlay (v21: Market Chart / Social Feed / Article Reader) -->
+  <div id="stealth-overlay" class="hidden">
+    <div class="stealth-progress-hairline">
+      <div class="stealth-progress-hairline-fill" id="stealth-progress-fill"></div>
+    </div>
+
+    <div class="stealth-topbar" id="stealth-topbar" title="Double-tap to exit Stealth">
+      <span class="stealth-brand" id="stealth-topbar-title">Markets</span>
+      <button class="stealth-exit-btn" id="btn-stealth-exit" aria-label="Exit Stealth">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Skin 1: Market Chart -->
+    <div class="stealth-skin hidden" id="stealth-skin-chart">
+      <div class="mkt-head">
+        <div>
+          <div class="mkt-ticker">VRN · GLOBAL CORE ETF</div>
+          <div class="mkt-price tabular" id="mkt-price-val">142.80 €</div>
+          <div class="mkt-delta tabular" id="mkt-status-line">+1.24% · Ready</div>
+        </div>
+        <button class="mkt-live-pill" id="btn-mkt-toggle">
+          <span class="mkt-live-dot"></span>
+          <span id="mkt-live-lbl">LIVE</span>
+        </button>
+      </div>
+
+      <div class="mkt-chart-card">
+        <svg width="100%" height="150" viewBox="0 0 320 150" preserveAspectRatio="none">
+          <line x1="0" y1="20" x2="320" y2="20" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="0" y1="75" x2="320" y2="75" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="0" y1="130" x2="320" y2="130" stroke="var(--border)" stroke-width="1"/>
+          <path id="mkt-chart-line" d="M0 130 L320 130" fill="none" stroke="#2FA67E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle id="mkt-chart-dot" cx="312" cy="130" r="4.5" fill="#2FA67E" stroke="#FFFFFF" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <div class="mkt-tabs">
+        <button class="mkt-tab active" id="btn-mkt-1d">1D</button>
+        <button class="mkt-tab">1W</button>
+        <button class="mkt-tab">1M</button>
+        <button class="mkt-tab">1Y</button>
+        <button class="mkt-tab">MAX</button>
+      </div>
+
+      <div class="mkt-stats">
+        <div class="mkt-stat-box">
+          <div class="mkt-stat-lbl">Volume</div>
+          <div class="mkt-stat-val tabular" id="mkt-vol-val">1.42M</div>
+        </div>
+        <div class="mkt-stat-box">
+          <div class="mkt-stat-lbl">Feed Sync</div>
+          <div class="mkt-stat-val tabular" id="mkt-sync-val">Tap LIVE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skin 2: Social Feed -->
+    <div class="stealth-skin hidden" id="stealth-skin-feed">
+      <div class="feed-card">
+        <div class="feed-head">
+          <div class="feed-author">
+            <div class="feed-avatar"></div>
+            <div>
+              <div class="feed-name">nordic.architecture</div>
+              <div class="feed-time tabular" id="feed-timestamp">Copenhagen · 2h</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted);font-weight:800;">···</span>
+        </div>
+
+        <div class="feed-media">
+          <svg width="180" height="120" viewBox="0 0 180 120" fill="none" opacity="0.55">
+            <rect x="24" y="28" width="52" height="72" stroke="var(--text-muted)" stroke-width="1.6"/>
+            <rect x="76" y="14" width="64" height="86" stroke="var(--text-muted)" stroke-width="1.6"/>
+            <line x1="10" y1="100" x2="170" y2="100" stroke="var(--text-muted)" stroke-width="1.6"/>
+            <circle cx="148" cy="34" r="10" stroke="var(--primary)" stroke-width="1.6"/>
+          </svg>
+        </div>
+
+        <div class="feed-dots" id="feed-dots">
+          <span class="feed-dot"></span>
+          <span class="feed-dot"></span>
+          <span class="feed-dot"></span>
+          <span class="feed-dot"></span>
+          <span class="feed-dot"></span>
+        </div>
+
+        <div class="feed-actions">
+          <div class="feed-actions-left">
+            <button class="feed-icon-btn" id="feed-heart-icon" aria-label="Like">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+            <button class="feed-icon-btn" aria-label="Comment">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+          <button class="feed-icon-btn" id="btn-feed-bookmark" aria-label="Save">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="feed-caption" id="feed-caption">
+          <strong>nordic.architecture</strong> Minimalist concrete and timber pavilion in coastal light. <span id="feed-status-tag" style="color:var(--primary);font-weight:700;"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skin 3: Article Reader -->
+    <div class="stealth-skin hidden" id="stealth-skin-reader">
+      <div class="reader-rail reader-rail-left"><div class="reader-rail-fill" id="reader-rail-l"></div></div>
+      <div class="reader-rail reader-rail-right"><div class="reader-rail-fill" id="reader-rail-r"></div></div>
+
+      <div class="reader-meta-row">
+        <span class="reader-tag">Design &amp; Acoustics</span>
+        <button class="reader-trigger" id="btn-reader-toggle">3 min read</button>
+      </div>
+
+      <article class="reader-article">
+        <h2>Quiet Materials in Modern Workspaces</h2>
+        <p>Contemporary interior design increasingly prioritizes acoustic comfort alongside visual clarity. Micro-perforated timber panels and mineral wool baffles reduce ambient reverberation without altering the minimalist character of open rooms.</p>
+        <p>Studies on cognitive load show that steady, predictable background acoustics allow deeper concentration during routine tasks. Rather than isolating sound completely, architects aim for balanced absorption across mid-range frequencies.</p>
+        <p>In smaller studio environments, even subtle adjustments—such as layered textiles, heavy curtains, or matte surface finishes—measurably soften reflections and create a calmer daily rhythm.</p>
+      </article>
+
+      <div class="reader-footer tabular">
+        <span id="reader-footer-left">Edition 14</span>
+        <span id="reader-footer-right">Tap "3 min read"</span>
+      </div>
     </div>
   </div>
 
@@ -2548,7 +3083,7 @@
          ========================================================= */
       const I18N = {
         en: {
-          kicker: 'Peak Vitality & Control',
+          kicker: 'Vorn · Peak Control',
           kickerStealth: 'Focus Timer',
           welcome: 'Ready to Train',
           sub: 'Build control, stamina & peak power',
@@ -2556,7 +3091,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v20',
+          updateTitle: 'Updated to v21',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -2717,9 +3252,12 @@
           settingsTitle: 'Settings',
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Color Theme',
-          setStealthHead: 'Incognito Mode (Eye Icon)',
-          setStealthMinLbl: 'Minimal Player Disguise',
-          setStealthMinSub: 'Hides graph & cues in incognito mode (pure breathing ring)',
+          setStealthHead: 'Stealth Camouflage (Eye Icon)',
+          skinChart: 'Market Chart',
+          skinFeed: 'Social Feed',
+          skinReader: 'Reader',
+          setStealthLaunchLbl: 'Start Directly in Stealth',
+          setStealthLaunchSub: 'Opens the camouflage view immediately on app launch',
           setSignalsHead: 'Audio & Light Elevator',
           soundSoft: 'Soft',
           soundClear: 'Clear',
@@ -2882,7 +3420,7 @@
           }
         },
         de: {
-          kicker: 'Manneskraft & Kontrolle',
+          kicker: 'Vorn · Kontrolle & Kraft',
           kickerStealth: 'Fokus-Timer',
           welcome: 'Bereit fürs Training',
           sub: 'Kontrolle, Ausdauer & Spitzenkraft aufbauen',
@@ -2890,7 +3428,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v20 aktualisiert',
+          updateTitle: 'Auf v21 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -3051,9 +3589,12 @@
           settingsTitle: 'Einstellungen',
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Farbthema',
-          setStealthHead: 'Inkognito-Modus (Auge-Symbol)',
-          setStealthMinLbl: 'Minimal-Tarnung im Player',
-          setStealthMinSub: 'Blendet Graph & Hinweise im Inkognito-Modus aus (reiner Atem-Ring)',
+          setStealthHead: 'Stealth-Tarnung (Auge-Symbol)',
+          skinChart: 'Börsen-Chart',
+          skinFeed: 'Social-Feed',
+          skinReader: 'Artikel',
+          setStealthLaunchLbl: 'Direkt im Stealth-Modus starten',
+          setStealthLaunchSub: 'Öffnet beim App-Start sofort die gewählte Tarn-Ansicht',
           setSignalsHead: 'Signale & Licht-Fahrstuhl',
           soundSoft: 'Sanft',
           soundClear: 'Klar',
@@ -3231,7 +3772,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 20;
+      const APP_VERSION = 21;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -3242,7 +3783,8 @@
         theme: 'obsidian',
         unlockedLevelId: 4,
         discreet: false,
-        stealthMinimal: false,
+        stealthSkin: 'chart',
+        stealthOnLaunch: false,
         dailyGoal: 3,
         selectedMode: 'level',
         selectedLevelId: 4,
@@ -4162,7 +4704,7 @@
           // Sync timer if iOS / AirPods pauses or resumes playback externally
           workoutAudio.addEventListener('pause', () => {
             if (internalAudioToggle) return;
-            const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden');
+            const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden') || !document.getElementById('stealth-overlay').classList.contains('hidden');
             const activeViewVisible = !document.getElementById('player-active-view').classList.contains('hidden');
             if (playerOpen && activeViewVisible && !isPaused && !workoutAudio.ended) {
               togglePlayerPause(true);
@@ -4170,7 +4712,7 @@
           });
           workoutAudio.addEventListener('play', () => {
             if (internalAudioToggle) return;
-            const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden');
+            const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden') || !document.getElementById('stealth-overlay').classList.contains('hidden');
             const activeViewVisible = !document.getElementById('player-active-view').classList.contains('hidden');
             if (playerOpen && activeViewVisible && isPaused) {
               togglePlayerPause(true);
@@ -4254,7 +4796,7 @@
         if (!('mediaSession' in navigator)) return;
         try {
           navigator.mediaSession.metadata = new MediaMetadata({
-            title: titleText || 'Fokus Timer',
+            title: titleText || 'Vorn',
             artist: 'Fokus-Session',
             album: 'Intervall-Timer'
           });
@@ -4280,7 +4822,7 @@
 
       function handleAppResume() {
         if (document.visibilityState === 'hidden') return;
-        const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden');
+        const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden') || !document.getElementById('stealth-overlay').classList.contains('hidden');
         if (playerOpen && !isPaused) {
           syncWorkoutFromWallClock();
           acquireWakeLock();
@@ -4349,7 +4891,7 @@
          5. DASHBOARD RENDERING & INCOGNITO TEXTS
          ========================================================= */
       function updateDashboard() {
-        const discreet = !!appState.discreet;
+        const discreet = false;
         const lang = getLang();
         document.documentElement.lang = lang;
         applyStaticTranslations();
@@ -4392,9 +4934,11 @@
 
         const active = getActiveWorkout();
         const durText = formatMinutes(estimateDurationSec(active)) + (lang === 'de' ? ' Min.' : ' min');
-        const cleanTitle = active.title.includes('–')
-          ? active.title.split('–')[1].replace(/\s*\([^)]*\)/g, '').trim()
-          : active.title.replace(/\s*\([^)]*\)/g, '').trim();
+        const cleanTitle = (function(raw) {
+          const parts = raw.split(/\s+[–—-]\s+/);
+          const core = parts.length > 1 ? parts.slice(1).join(' – ') : raw;
+          return core.replace(/\s*\([^)]*\)?/g, '').trim();
+        })(active.title);
         document.getElementById('dash-workout-title').textContent = discreet
           ? (appState.selectedMode === 'custom' ? 'Custom Rhythm' : 'Focus Program ' + active.id)
           : cleanTitle;
@@ -4571,7 +5115,7 @@
          ========================================================= */
       function updateDockVisibility() {
         const anySheetOpen = document.querySelector('.sheet-backdrop.open') !== null;
-        const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden');
+        const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden') || !document.getElementById('stealth-overlay').classList.contains('hidden');
         document.getElementById('start-dock').classList.toggle('hidden', anySheetOpen || playerOpen);
       }
 
@@ -4729,7 +5273,10 @@
         document.querySelectorAll('.theme-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.themeChoice === appState.theme);
         });
-        document.getElementById('chk-stealth-minimal').checked = !!appState.stealthMinimal;
+        document.getElementById('chk-stealth-launch').checked = !!appState.stealthOnLaunch;
+        document.querySelectorAll('#stealth-skin-group .pill-opt').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.skin === (appState.stealthSkin || 'chart'));
+        });
         document.querySelectorAll('#sound-profile-group .pill-opt').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.sound === appState.soundProfile);
         });
@@ -4753,18 +5300,18 @@
         const helpBtnSpan = document.querySelector('#btn-open-help span');
         if (helpBtnSpan) helpBtnSpan.textContent = appState.discreet ? t('helpBtnStealth') : t('helpBtnLbl');
         const verEl = document.getElementById('app-version-footer');
-        if (verEl) verEl.textContent = 'Version v' + APP_VERSION + ' · Offline PWA';
+        if (verEl) verEl.textContent = 'Vorn v' + APP_VERSION + ' · Offline PWA';
       }
 
       function renderHelpSheet() {
-        const discreet = !!appState.discreet;
+        const discreet = false;
         document.getElementById('help-sheet-title').textContent = discreet ? t('helpTitleStealth') : t('helpTitle');
         document.getElementById('help-sheet-body').innerHTML = discreet ? t('helpHtmlStealth') : t('helpHtml');
       }
 
       function renderPreviewSheet() {
         const w = getActiveWorkout();
-        const discreet = !!appState.discreet;
+        const discreet = false;
         document.getElementById('preview-title').textContent = discreet ? t('previewTitleStealth') : t('previewTitle');
 
         const pathMap = {
@@ -5122,7 +5669,7 @@
         if (!step) return;
         const nextStep = playerSteps[currentStepIdx + 1];
         const color = getPhaseColor(step.type);
-        const discreet = !!appState.discreet;
+        const discreet = false;
         const minimalStealth = discreet && !!appState.stealthMinimal;
 
         const w = getActiveWorkout();
@@ -5230,6 +5777,7 @@
         document.getElementById('player-remaining-total').textContent = t('remaining') + ': ' + formatMinutes(remainingTotalSec);
 
         updateGraphScroll(elapsedTotalMs, cur, stepElapsedMs, getPhaseColor(cur.type));
+        updateStealthLiveFrame(elapsedTotalMs, cur, stepElapsedMs, remainingSec, overallPct);
       }
 
       function tickPlayer() {
@@ -5293,14 +5841,19 @@
         document.getElementById('player-active-view').classList.remove('hidden');
         document.getElementById('player-bottom-controls').classList.remove('hidden');
         document.getElementById('player-complete-view').classList.add('hidden');
-        document.getElementById('player-overlay').classList.remove('hidden');
+        if (!stealthActive) {
+          document.getElementById('player-overlay').classList.remove('hidden');
+          updateEdgeRails(playerSteps[0].type, playerSteps[0].level, !!playerSteps[0].ramp);
+        } else {
+          hideEdgeRails();
+          updateStealthIdleUI();
+        }
         document.getElementById('btn-player-mute').classList.toggle('active', playerMuted);
-        document.getElementById('btn-player-discreet').classList.toggle('active', !!appState.discreet);
+        document.getElementById('btn-player-discreet').classList.toggle('active', stealthActive);
 
         updateDockVisibility();
         acquireWakeLock();
         applyStepUI();
-        updateEdgeRails(playerSteps[0].type, playerSteps[0].level, !!playerSteps[0].ramp);
         updateGraphScroll(0, playerSteps[0], 0, getPhaseColor(playerSteps[0].type));
 
         setupMediaSession(appState.discreet ? 'Fokus-Session' : w.title);
@@ -5411,6 +5964,7 @@
         const isSunday = new Date().getDay() === 0;
         const showQuickBackup = isSunday || (appState.totalSessions > 0 && appState.totalSessions % 10 === 0);
         document.getElementById('btn-complete-backup').classList.toggle('hidden', !showQuickBackup);
+        if (stealthActive) showStealthComplete();
       }
 
       function stopWorkout() {
@@ -5461,14 +6015,14 @@
           }
         }, null, 2);
 
-        const fileName = 'focus-timer-backup.json';
+        const fileName = 'vorn-backup.json';
 
         try {
           const file = new File([payload], fileName, { type: 'application/json' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({
               files: [file],
-              title: 'Fokus Timer Backup'
+              title: 'Vorn Backup'
             });
             msg.textContent = t('bkShareOpen');
             return;
@@ -5634,13 +6188,158 @@
       /* =========================================================
          11. EVENT LISTENERS & INIT
          ========================================================= */
-      function toggleDiscreetMode() {
-        appState.discreet = !appState.discreet;
-        saveState();
-        updateDashboard();
-        if (!document.getElementById('player-overlay').classList.contains('hidden')) {
+
+      /* =========================================================
+         8b. TRUE CAMOUFLAGE STEALTH ENGINE (v21)
+         ========================================================= */
+      let stealthActive = false;
+      let stealthChartHistory = [];
+      let lastStealthChartTick = 0;
+
+      function isWorkoutRunning() {
+        return rafId !== null && playerSteps.length > 0;
+      }
+
+      function renderStealthSkinLayout() {
+        const skin = appState.stealthSkin || 'chart';
+        ['chart', 'feed', 'reader'].forEach((s) => {
+          document.getElementById('stealth-skin-' + s).classList.toggle('hidden', s !== skin);
+        });
+        const titles = { chart: 'Markets', feed: 'Discover', reader: 'Journal' };
+        document.getElementById('stealth-topbar-title').textContent = titles[skin] || 'Markets';
+        updateStealthIdleUI();
+      }
+
+      function updateStealthIdleUI() {
+        const running = isWorkoutRunning() && !isPaused;
+        const mktBtn = document.getElementById('btn-mkt-toggle');
+        if (mktBtn) mktBtn.classList.toggle('running', running);
+        const mktLbl = document.getElementById('mkt-live-lbl');
+        if (mktLbl) mktLbl.textContent = running ? 'LIVE' : (isWorkoutRunning() && isPaused ? 'PAUSED' : 'LIVE');
+        const feedBm = document.getElementById('btn-feed-bookmark');
+        if (feedBm) feedBm.classList.toggle('bookmarked', running);
+        const readerBtn = document.getElementById('btn-reader-toggle');
+        if (readerBtn) {
+          readerBtn.classList.toggle('running', running);
+          readerBtn.textContent = running ? 'Reading…' : (isWorkoutRunning() && isPaused ? 'Paused' : '3 min read');
+        }
+        if (!isWorkoutRunning()) {
+          document.getElementById('stealth-progress-fill').style.width = '0%';
+          document.getElementById('mkt-sync-val').textContent = 'Tap LIVE';
+          document.getElementById('mkt-status-line').textContent = '+1.24% · Ready';
+          document.getElementById('feed-timestamp').textContent = 'Copenhagen · 2h';
+          document.getElementById('feed-status-tag').textContent = '';
+          document.querySelectorAll('#feed-dots .feed-dot').forEach((d) => d.classList.remove('lit'));
+          document.getElementById('reader-footer-right').textContent = 'Tap "3 min read"';
+          document.getElementById('reader-rail-l').style.transform = 'translate3d(0, 100%, 0)';
+          document.getElementById('reader-rail-r').style.transform = 'translate3d(0, 100%, 0)';
+        }
+      }
+
+      function enterStealthMode() {
+        stealthActive = true;
+        renderStealthSkinLayout();
+        document.getElementById('stealth-overlay').classList.remove('hidden');
+        if (isWorkoutRunning()) {
+          document.getElementById('player-overlay').classList.add('hidden');
+          hideEdgeRails();
+        }
+        updateDockVisibility();
+      }
+
+      function exitStealthMode() {
+        stealthActive = false;
+        document.getElementById('stealth-overlay').classList.add('hidden');
+        if (isWorkoutRunning()) {
+          document.getElementById('player-overlay').classList.remove('hidden');
           applyStepUI();
         }
+        updateDockVisibility();
+      }
+
+      function toggleStealthWorkout() {
+        if (!isWorkoutRunning()) {
+          stealthChartHistory = [];
+          startWorkout();
+        } else {
+          togglePlayerPause(false);
+          updateStealthIdleUI();
+        }
+      }
+
+      function updateStealthLiveFrame(elapsedTotalMs, step, stepElapsed, remainingSec, overallPct) {
+        if (!stealthActive) return;
+        const skin = appState.stealthSkin || 'chart';
+        const lvl = getInterpolatedLevel(step, stepElapsed);
+        const color = getPhaseColor(step.type);
+        document.getElementById('stealth-progress-fill').style.width = overallPct.toFixed(1) + '%';
+
+        if (skin === 'chart') {
+          const now = Date.now();
+          if (now - lastStealthChartTick >= 180) {
+            lastStealthChartTick = now;
+            stealthChartHistory.push(lvl);
+            if (stealthChartHistory.length > 48) stealthChartHistory.shift();
+            let d = '';
+            const n = stealthChartHistory.length;
+            for (let i = 0; i < n; i++) {
+              const x = (i / Math.max(1, 47)) * 312;
+              const y = 130 - stealthChartHistory[i] * 108;
+              d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+            }
+            const lineEl = document.getElementById('mkt-chart-line');
+            const dotEl = document.getElementById('mkt-chart-dot');
+            if (lineEl) { lineEl.setAttribute('d', d.trim() || 'M0 130 L312 130'); lineEl.setAttribute('stroke', color); }
+            if (dotEl) {
+              const lastX = ((n - 1) / Math.max(1, 47)) * 312;
+              const lastY = 130 - lvl * 108;
+              dotEl.setAttribute('cx', lastX.toFixed(1));
+              dotEl.setAttribute('cy', lastY.toFixed(1));
+              dotEl.setAttribute('fill', color);
+            }
+          }
+          const fakePrice = (142.0 + lvl * 3.5).toFixed(2);
+          document.getElementById('mkt-price-val').textContent = fakePrice + ' €';
+          document.getElementById('mkt-status-line').textContent = (lvl > 0.05 ? '+' : '') + (lvl * 2.5).toFixed(2) + '% · Live';
+          document.getElementById('mkt-status-line').style.color = color;
+          document.getElementById('mkt-sync-val').textContent = 'Update in ' + remainingSec + 's';
+        } else if (skin === 'feed') {
+          document.getElementById('feed-timestamp').textContent = 'Copenhagen · ' + remainingSec + 's';
+          const dots = document.querySelectorAll('#feed-dots .feed-dot');
+          const litCount = lvl <= 0.05 ? 0 : Math.min(5, Math.max(1, Math.round(lvl * 5)));
+          dots.forEach((dot, idx) => {
+            dot.classList.toggle('lit', idx < litCount);
+            dot.style.backgroundColor = idx < litCount ? color : '';
+          });
+          const heart = document.getElementById('feed-heart-icon');
+          if (heart) heart.classList.toggle('pulse-hit', step.type === 'pulse');
+        } else if (skin === 'reader') {
+          const translatePct = ((1 - Math.max(0, Math.min(1, lvl))) * 100).toFixed(1);
+          const tr = 'translate3d(0, ' + translatePct + '%, 0)';
+          const rl = document.getElementById('reader-rail-l');
+          const rr = document.getElementById('reader-rail-r');
+          if (rl) { rl.style.transform = tr; rl.style.backgroundColor = color; }
+          if (rr) { rr.style.transform = tr; rr.style.backgroundColor = color; }
+          document.getElementById('reader-footer-right').textContent = 'Section ' + remainingSec;
+        }
+      }
+
+      function showStealthComplete() {
+        if (!stealthActive) return;
+        updateStealthIdleUI();
+        document.getElementById('stealth-progress-fill').style.width = '100%';
+        document.getElementById('mkt-status-line').textContent = '+1.42% · Closed ✓';
+        document.getElementById('mkt-sync-val').textContent = 'Synced ✓';
+        document.getElementById('feed-status-tag').textContent = '✓ Saved';
+        document.querySelectorAll('#feed-dots .feed-dot').forEach((d) => d.classList.remove('lit'));
+        document.getElementById('reader-footer-right').textContent = 'Read ✓';
+        document.getElementById('reader-rail-l').style.transform = 'translate3d(0, 100%, 0)';
+        document.getElementById('reader-rail-r').style.transform = 'translate3d(0, 100%, 0)';
+      }
+
+      function toggleDiscreetMode() {
+        if (stealthActive) exitStealthMode();
+        else enterStealthMode();
       }
 
       let demoTimers = [];
@@ -5911,10 +6610,31 @@
           btn.addEventListener('click', () => applyTheme(btn.dataset.themeChoice));
         });
 
-        document.getElementById('chk-stealth-minimal').addEventListener('change', (e) => {
-          appState.stealthMinimal = e.target.checked;
+        document.getElementById('chk-stealth-launch').addEventListener('change', (e) => {
+          appState.stealthOnLaunch = e.target.checked;
           saveState();
         });
+
+        document.querySelectorAll('#stealth-skin-group .pill-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.stealthSkin = btn.dataset.skin;
+            saveState();
+            renderSettingsSheet();
+          });
+        });
+
+        document.getElementById('btn-stealth-exit').addEventListener('click', exitStealthMode);
+        let lastTopbarTap = 0;
+        document.getElementById('stealth-topbar').addEventListener('click', () => {
+          const now = Date.now();
+          if (now - lastTopbarTap < 360) exitStealthMode();
+          lastTopbarTap = now;
+        });
+
+        document.getElementById('btn-mkt-toggle').addEventListener('click', toggleStealthWorkout);
+        document.getElementById('btn-mkt-1d').addEventListener('click', toggleStealthWorkout);
+        document.getElementById('btn-feed-bookmark').addEventListener('click', toggleStealthWorkout);
+        document.getElementById('btn-reader-toggle').addEventListener('click', toggleStealthWorkout);
 
         document.querySelectorAll('#sound-profile-group .pill-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -6037,6 +6757,8 @@
         reconcileVaultOnStartup();
         if (!appState.onboarded) {
           openOnboarding();
+        } else if (appState.stealthOnLaunch) {
+          enterStealthMode();
         }
       });
     })();

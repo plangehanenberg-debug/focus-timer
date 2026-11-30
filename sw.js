@@ -1,4 +1,4 @@
-const CACHE_NAME = 'focus-timer-v20';
+const CACHE_NAME = 'vorn-v21';
 const ASSETS = [
   './',
   './index.html',
