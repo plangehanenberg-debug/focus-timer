@@ -1662,7 +1662,7 @@
     }
 
   
-    /* v21: True Camouflage Stealth Overlay (Chart / Social Feed / Article Reader) */
+    /* v22: Upgraded Authentic Camouflage Stealth Overlay (Brokerage / Editorial Feed / Longform Reader) */
     #stealth-overlay {
       position: fixed;
       inset: 0;
@@ -1671,41 +1671,7 @@
       color: var(--text-main);
       display: flex;
       flex-direction: column;
-      padding: calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .stealth-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      max-width: 480px;
-      width: 100%;
-      margin: 0 auto 12px;
-      padding: 4px 2px;
-      user-select: none;
-    }
-
-    .stealth-brand {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--text-main);
-    }
-
-    .stealth-exit-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      opacity: 0.42;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      overflow: hidden;
     }
 
     .stealth-progress-hairline {
@@ -1715,7 +1681,7 @@
       right: 0;
       height: 2.5px;
       background: transparent;
-      z-index: 125;
+      z-index: 130;
       pointer-events: none;
     }
 
@@ -1723,54 +1689,157 @@
       height: 100%;
       width: 0%;
       background-color: var(--primary);
-      opacity: 0.7;
+      opacity: 0.78;
       transition: width 0.25s linear;
+    }
+
+    .stealth-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--bg);
+      user-select: none;
+      flex-shrink: 0;
+      z-index: 122;
+    }
+
+    .stealth-topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stealth-brand {
+      font-size: 17px;
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .stealth-sub-pill {
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--text-muted);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .stealth-exit-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      opacity: 0.55;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .stealth-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      width: 100%;
     }
 
     .stealth-skin {
       max-width: 480px;
       width: 100%;
       margin: 0 auto;
-      flex: 1;
+      padding: 14px 16px 24px;
       display: flex;
       flex-direction: column;
     }
 
-    /* Skin 1: Market Chart */
+    /* Native-feeling Bottom Tab Bar for Chart & Feed */
+    .stealth-bottom-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background-color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .stealth-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 650;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    .stealth-nav-item.active {
+      color: var(--text-main);
+    }
+
+    /* ================= SKIN 1: BROKERAGE / MARKET CHART ================= */
     .mkt-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .mkt-ticker {
-      font-size: 12px;
+    .mkt-isin {
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
-    .mkt-price {
-      font-size: 30px;
-      font-weight: 850;
-      letter-spacing: -0.02em;
+    .mkt-name {
+      font-size: 17px;
+      font-weight: 800;
       margin-top: 2px;
+      letter-spacing: -0.01em;
+    }
+
+    .mkt-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .mkt-price {
+      font-size: 29px;
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
     }
 
     .mkt-delta {
-      font-size: 13px;
-      font-weight: 750;
+      font-size: 13.5px;
+      font-weight: 800;
       color: #2FA67E;
-      margin-top: 2px;
     }
 
     .mkt-live-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background-color: var(--surface);
@@ -1778,6 +1847,7 @@
       font-size: 12px;
       font-weight: 800;
       cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     .mkt-live-dot {
@@ -1787,33 +1857,38 @@
       background-color: var(--text-muted);
     }
 
+    .mkt-live-pill.running {
+      border-color: rgba(47, 166, 126, 0.5);
+      background-color: rgba(47, 166, 126, 0.12);
+    }
+
     .mkt-live-pill.running .mkt-live-dot {
       background-color: #2FA67E;
-      box-shadow: 0 0 8px rgba(47, 166, 126, 0.7);
+      box-shadow: 0 0 8px rgba(47, 166, 126, 0.85);
     }
 
     .mkt-chart-card {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 14px 10px 10px;
-      margin-bottom: 12px;
+      padding: 12px 10px 8px;
+      margin-bottom: 10px;
     }
 
     .mkt-tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .mkt-tab {
-      border: none;
+      border: 1px solid transparent;
       background-color: var(--surface);
       color: var(--text-muted);
       font-size: 12px;
       font-weight: 750;
-      padding: 8px 0;
+      padding: 7px 0;
       border-radius: 10px;
       cursor: pointer;
     }
@@ -1821,40 +1896,141 @@
     .mkt-tab.active {
       background-color: var(--primary-tint);
       color: var(--primary);
+      border-color: rgba(255,255,255,0.06);
     }
 
     .mkt-stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
+      margin-bottom: 16px;
     }
 
     .mkt-stat-box {
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 12px;
+      border-radius: 13px;
+      padding: 9px 10px;
     }
 
     .mkt-stat-lbl {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       font-weight: 650;
     }
 
     .mkt-stat-val {
-      font-size: 14px;
-      font-weight: 750;
+      font-size: 13.5px;
+      font-weight: 800;
       margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Skin 2: Social Feed */
+    .mkt-section-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 2px 8px;
+    }
+
+    .mkt-watchlist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mkt-wl-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .mkt-wl-row.active {
+      border-color: var(--primary);
+    }
+
+    .mkt-wl-sym { font-size: 13.5px; font-weight: 800; }
+    .mkt-wl-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
+    .mkt-wl-right { text-align: right; }
+    .mkt-wl-price { font-size: 13.5px; font-weight: 800; }
+    .mkt-wl-chg { font-size: 11.5px; font-weight: 700; color: #2FA67E; margin-top: 1px; }
+    .mkt-wl-chg.neg { color: #E07A3A; }
+
+    /* ================= SKIN 2: EDITORIAL SOCIAL FEED ================= */
+    .feed-sticky-hud {
+      position: sticky;
+      top: 0;
+      z-index: 15;
+      background-color: var(--bg);
+      padding: 8px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .feed-story-bars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 9px;
+    }
+
+    .feed-story-seg {
+      height: 3.5px;
+      border-radius: 999px;
+      background-color: var(--surface-soft);
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .feed-story-seg.lit {
+      background-color: var(--primary);
+    }
+
+    .feed-chips {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .feed-chips::-webkit-scrollbar { display: none; }
+
+    .feed-chip {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .feed-chip.active {
+      background-color: var(--text-main);
+      color: var(--bg);
+      border-color: var(--text-main);
+    }
+
     .feed-card {
       background-color: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .feed-head {
@@ -1871,33 +2047,33 @@
     }
 
     .feed-avatar {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--surface-soft), var(--primary-tint));
-      border: 1px solid var(--border);
-    }
-
-    .feed-name {
-      font-size: 13px;
-      font-weight: 750;
-    }
-
-    .feed-time {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 650;
+      font-weight: 850;
+      color: #FFFFFF;
+      flex-shrink: 0;
     }
+
+    .feed-name { font-size: 13.5px; font-weight: 800; }
+    .feed-time { font-size: 11.5px; color: var(--text-muted); font-weight: 650; }
 
     .feed-media {
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: linear-gradient(155deg, var(--surface-soft) 0%, var(--bg) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
       position: relative;
       overflow: hidden;
+      display: block;
+    }
+
+    .feed-media svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .feed-dots {
@@ -1905,29 +2081,29 @@
       justify-content: center;
       align-items: center;
       gap: 6px;
-      padding: 10px 0 4px;
+      padding: 10px 0 2px;
     }
 
     .feed-dot {
-      width: 7px;
-      height: 7px;
+      width: 6.5px;
+      height: 6.5px;
       border-radius: 50%;
       background-color: var(--text-muted);
-      opacity: 0.28;
+      opacity: 0.25;
       transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
     }
 
     .feed-dot.lit {
       background-color: var(--primary);
       opacity: 1;
-      transform: scale(1.25);
+      transform: scale(1.28);
     }
 
     .feed-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 13px 10px;
+      padding: 6px 12px 6px;
     }
 
     .feed-actions-left {
@@ -1944,13 +2120,19 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
       transition: transform 0.14s ease, color 0.18s ease;
     }
 
     .feed-icon-btn.pulse-hit {
       color: var(--phase-pulse);
-      transform: scale(1.25);
+      transform: scale(1.22);
+    }
+
+    .feed-icon-btn.liked {
+      color: #E85D5D;
     }
 
     .feed-icon-btn.bookmarked {
@@ -1958,22 +2140,20 @@
     }
 
     .feed-caption {
-      padding: 0 13px 13px;
-      font-size: 12.5px;
+      padding: 2px 13px 13px;
+      font-size: 13px;
       color: var(--text-muted);
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
-    .feed-caption strong {
-      color: var(--text-main);
-    }
+    .feed-caption strong { color: var(--text-main); }
 
-    /* Skin 3: Article Reader */
+    /* ================= SKIN 3: LONGFORM ARTICLE READER ================= */
     .reader-rail {
       position: fixed;
       top: 0;
       bottom: 0;
-      width: 3.5px;
+      width: 4.5px;
       pointer-events: none;
       z-index: 124;
       overflow: hidden;
@@ -1981,12 +2161,21 @@
     .reader-rail-left { left: 0; }
     .reader-rail-right { right: 0; }
 
+    .reader-rail-tick {
+      position: absolute;
+      width: 4.5px;
+      height: 1.5px;
+      background-color: var(--text-muted);
+      opacity: 0.28;
+      z-index: 2;
+    }
+
     .reader-rail-fill {
       position: absolute;
       inset: 0;
       background-color: var(--primary);
       transform: translate3d(0, 100%, 0);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+      transition: transform 0.30s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
       will-change: transform;
     }
 
@@ -1994,15 +2183,30 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .reader-tag {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .reader-topic-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .reader-topic-btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
       color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 750;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .reader-topic-btn.active {
+      background-color: var(--primary-tint);
+      color: var(--primary);
+      border-color: transparent;
     }
 
     .reader-trigger {
@@ -2014,6 +2218,9 @@
       padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .reader-trigger.running {
@@ -2022,29 +2229,110 @@
       background-color: var(--primary-tint);
     }
 
-    .reader-article h2 {
-      font-size: 21px;
-      line-height: 1.25;
-      margin: 0 0 12px;
+    .reader-article {
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      padding: 4px 4px 18px;
+    }
+
+    .reader-article.large-text p {
+      font-size: 17.5px;
+      line-height: 1.72;
+    }
+
+    .reader-kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-size: 11px;
       font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .reader-article h2 {
+      font-size: 24px;
+      line-height: 1.22;
+      margin: 0 0 10px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .reader-byline {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .reader-article p {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: var(--text-muted);
-      margin: 0 0 12px;
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: var(--text-main);
+      opacity: 0.88;
+      margin: 0 0 14px;
     }
 
-    .reader-footer {
-      margin-top: auto;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+    .reader-bottom-bar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      gap: 10px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background-color: var(--bg);
+      flex-shrink: 0;
+    }
+
+    .reader-aa-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-family: Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .reader-pace-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .reader-pace-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .reader-pace-dot.lit {
+      background-color: var(--primary);
+      border-color: transparent;
+      transform: scale(1.18);
+    }
+
+    .reader-bar-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 750;
       color: var(--text-muted);
-      font-weight: 650;
+    }
+
+    .reader-pct-badge {
+      color: var(--text-main);
+      font-weight: 800;
     }
 
   </style>
@@ -2115,7 +2403,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v21</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v22</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -2564,6 +2852,7 @@
             <button class="pill-opt" data-skin="feed" data-i18n="skinFeed">Social Feed</button>
             <button class="pill-opt" data-skin="reader" data-i18n="skinReader">Reader</button>
           </div>
+          <div class="info-note" id="stealth-skin-legend" style="margin-top:0;margin-bottom:10px;"></div>
           <div class="control-row">
             <div>
               <div class="control-label" data-i18n="setStealthLaunchLbl">Start Directly in Stealth</div>
@@ -2663,7 +2952,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v21 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v22 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -2680,16 +2969,20 @@
     </div>
   </div>
 
-  <!-- Camouflage Stealth Overlay (v21: Market Chart / Social Feed / Article Reader) -->
+  <!-- Camouflage Stealth Overlay (v22: Authentic Brokerage / Editorial Feed / Longform Reader) -->
   <div id="stealth-overlay" class="hidden">
     <div class="stealth-progress-hairline">
       <div class="stealth-progress-hairline-fill" id="stealth-progress-fill"></div>
     </div>
 
+    <!-- Top App Chrome (Double-tap anywhere here to exit Stealth) -->
     <div class="stealth-topbar" id="stealth-topbar" title="Double-tap to exit Stealth">
-      <span class="stealth-brand" id="stealth-topbar-title">Markets</span>
+      <div class="stealth-topbar-left">
+        <span class="stealth-brand" id="stealth-topbar-title">Markets</span>
+        <span class="stealth-sub-pill tabular" id="stealth-topbar-pill">XETRA · Live</span>
+      </div>
       <button class="stealth-exit-btn" id="btn-stealth-exit" aria-label="Exit Stealth">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
           <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
           <line x1="1" y1="1" x2="23" y2="23"/>
@@ -2697,128 +2990,374 @@
       </button>
     </div>
 
-    <!-- Skin 1: Market Chart -->
-    <div class="stealth-skin hidden" id="stealth-skin-chart">
-      <div class="mkt-head">
-        <div>
-          <div class="mkt-ticker">VRN · GLOBAL CORE ETF</div>
-          <div class="mkt-price tabular" id="mkt-price-val">142.80 €</div>
-          <div class="mkt-delta tabular" id="mkt-status-line">+1.24% · Ready</div>
-        </div>
-        <button class="mkt-live-pill" id="btn-mkt-toggle">
-          <span class="mkt-live-dot"></span>
-          <span id="mkt-live-lbl">LIVE</span>
-        </button>
+    <!-- Pinned HUD for Social Feed (always visible even while scrolling posts) -->
+    <div class="feed-sticky-hud hidden" id="feed-sticky-hud">
+      <div class="feed-story-bars" id="feed-story-bars">
+        <span class="feed-story-seg"></span>
+        <span class="feed-story-seg"></span>
+        <span class="feed-story-seg"></span>
+        <span class="feed-story-seg"></span>
+        <span class="feed-story-seg"></span>
       </div>
-
-      <div class="mkt-chart-card">
-        <svg width="100%" height="150" viewBox="0 0 320 150" preserveAspectRatio="none">
-          <line x1="0" y1="20" x2="320" y2="20" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-          <line x1="0" y1="75" x2="320" y2="75" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-          <line x1="0" y1="130" x2="320" y2="130" stroke="var(--border)" stroke-width="1"/>
-          <path id="mkt-chart-line" d="M0 130 L320 130" fill="none" stroke="#2FA67E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle id="mkt-chart-dot" cx="312" cy="130" r="4.5" fill="#2FA67E" stroke="#FFFFFF" stroke-width="1.5"/>
-        </svg>
-      </div>
-
-      <div class="mkt-tabs">
-        <button class="mkt-tab active" id="btn-mkt-1d">1D</button>
-        <button class="mkt-tab">1W</button>
-        <button class="mkt-tab">1M</button>
-        <button class="mkt-tab">1Y</button>
-        <button class="mkt-tab">MAX</button>
-      </div>
-
-      <div class="mkt-stats">
-        <div class="mkt-stat-box">
-          <div class="mkt-stat-lbl">Volume</div>
-          <div class="mkt-stat-val tabular" id="mkt-vol-val">1.42M</div>
-        </div>
-        <div class="mkt-stat-box">
-          <div class="mkt-stat-lbl">Feed Sync</div>
-          <div class="mkt-stat-val tabular" id="mkt-sync-val">Tap LIVE</div>
-        </div>
+      <div class="feed-chips" id="feed-chips">
+        <button class="feed-chip active">For You</button>
+        <button class="feed-chip">Architecture</button>
+        <button class="feed-chip">Nordic</button>
+        <button class="feed-chip">Light</button>
+        <button class="feed-chip">Minimal</button>
       </div>
     </div>
 
-    <!-- Skin 2: Social Feed -->
-    <div class="stealth-skin hidden" id="stealth-skin-feed">
-      <div class="feed-card">
-        <div class="feed-head">
-          <div class="feed-author">
-            <div class="feed-avatar"></div>
-            <div>
-              <div class="feed-name">nordic.architecture</div>
-              <div class="feed-time tabular" id="feed-timestamp">Copenhagen · 2h</div>
+    <!-- Scrollable Main Area -->
+    <div class="stealth-scroll-area" id="stealth-scroll-area">
+
+      <!-- ============ SKIN 1: BROKERAGE / MARKET CHART ============ -->
+      <div class="stealth-skin hidden" id="stealth-skin-chart">
+        <div class="mkt-head">
+          <div>
+            <div class="mkt-isin" id="mkt-isin-lbl">IE00B4L5Y983 · ETF</div>
+            <div class="mkt-name" id="mkt-name-lbl">VRN Global Core</div>
+            <div class="mkt-price-row">
+              <div class="mkt-price tabular" id="mkt-price-val">140.00 €</div>
+              <div class="mkt-delta tabular" id="mkt-status-line">+0.00%</div>
             </div>
           </div>
-          <span style="color:var(--text-muted);font-weight:800;">···</span>
-        </div>
-
-        <div class="feed-media">
-          <svg width="180" height="120" viewBox="0 0 180 120" fill="none" opacity="0.55">
-            <rect x="24" y="28" width="52" height="72" stroke="var(--text-muted)" stroke-width="1.6"/>
-            <rect x="76" y="14" width="64" height="86" stroke="var(--text-muted)" stroke-width="1.6"/>
-            <line x1="10" y1="100" x2="170" y2="100" stroke="var(--text-muted)" stroke-width="1.6"/>
-            <circle cx="148" cy="34" r="10" stroke="var(--primary)" stroke-width="1.6"/>
-          </svg>
-        </div>
-
-        <div class="feed-dots" id="feed-dots">
-          <span class="feed-dot"></span>
-          <span class="feed-dot"></span>
-          <span class="feed-dot"></span>
-          <span class="feed-dot"></span>
-          <span class="feed-dot"></span>
-        </div>
-
-        <div class="feed-actions">
-          <div class="feed-actions-left">
-            <button class="feed-icon-btn" id="feed-heart-icon" aria-label="Like">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </button>
-            <button class="feed-icon-btn" aria-label="Comment">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-              </svg>
-            </button>
-          </div>
-          <button class="feed-icon-btn" id="btn-feed-bookmark" aria-label="Save">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-            </svg>
+          <button class="mkt-live-pill" id="btn-mkt-toggle">
+            <span class="mkt-live-dot"></span>
+            <span id="mkt-live-lbl">LIVE</span>
           </button>
         </div>
 
-        <div class="feed-caption" id="feed-caption">
-          <strong>nordic.architecture</strong> Minimalist concrete and timber pavilion in coastal light. <span id="feed-status-tag" style="color:var(--primary);font-weight:700;"></span>
+        <div class="mkt-chart-card">
+          <svg width="100%" height="162" viewBox="0 0 320 162" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="mkt-area-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" id="mkt-grad-top" stop-color="#2FA67E" stop-opacity="0.26"/>
+                <stop offset="100%" stop-color="#2FA67E" stop-opacity="0.0"/>
+              </linearGradient>
+            </defs>
+            <line x1="0" y1="22" x2="282" y2="22" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="0" y1="80" x2="282" y2="80" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="0" y1="138" x2="282" y2="138" stroke="var(--border)" stroke-width="1"/>
+            <text x="286" y="25" font-size="9" font-weight="700" fill="var(--text-muted)" id="mkt-axis-top">144.0</text>
+            <text x="286" y="83" font-size="9" font-weight="700" fill="var(--text-muted)" id="mkt-axis-mid">142.0</text>
+            <text x="286" y="141" font-size="9" font-weight="700" fill="var(--text-muted)" id="mkt-axis-bot">140.0</text>
+            <path id="mkt-chart-area" d="" fill="url(#mkt-area-grad)"/>
+            <path id="mkt-chart-line" d="" fill="none" stroke="#2FA67E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle id="mkt-chart-dot" cx="276" cy="138" r="4.5" fill="#2FA67E" stroke="#FFFFFF" stroke-width="1.6"/>
+          </svg>
+        </div>
+
+        <div class="mkt-tabs">
+          <button class="mkt-tab active" id="btn-mkt-1d">1D</button>
+          <button class="mkt-tab">1W</button>
+          <button class="mkt-tab">1M</button>
+          <button class="mkt-tab">1Y</button>
+          <button class="mkt-tab" id="btn-mkt-max">MAX</button>
+        </div>
+
+        <div class="mkt-stats">
+          <div class="mkt-stat-box">
+            <div class="mkt-stat-lbl" id="mkt-lbl-tick">Next Tick</div>
+            <div class="mkt-stat-val tabular" id="mkt-sync-val">Tap LIVE</div>
+          </div>
+          <div class="mkt-stat-box">
+            <div class="mkt-stat-lbl" id="mkt-lbl-next">Next Bid</div>
+            <div class="mkt-stat-val tabular" id="mkt-next-val">+0.25%</div>
+          </div>
+          <div class="mkt-stat-box">
+            <div class="mkt-stat-lbl" id="mkt-lbl-vol">Volume</div>
+            <div class="mkt-stat-val tabular" id="mkt-vol-val">1.42M</div>
+          </div>
+        </div>
+
+        <div class="mkt-section-lbl" id="mkt-wl-heading">Watchlist</div>
+        <div class="mkt-watchlist" id="mkt-watchlist">
+          <button class="mkt-wl-row active" data-wl="0">
+            <div>
+              <div class="mkt-wl-sym">VRN Global Core</div>
+              <div class="mkt-wl-sub">IE00B4L5Y983 · XETRA</div>
+            </div>
+            <div class="mkt-wl-right tabular">
+              <div class="mkt-wl-price">140.00 €</div>
+              <div class="mkt-wl-chg">+0.84%</div>
+            </div>
+          </button>
+          <button class="mkt-wl-row" data-wl="1">
+            <div>
+              <div class="mkt-wl-sym">MSCI World Tech</div>
+              <div class="mkt-wl-sub">IE00BM67HT60 · XETRA</div>
+            </div>
+            <div class="mkt-wl-right tabular">
+              <div class="mkt-wl-price">96.40 €</div>
+              <div class="mkt-wl-chg">+1.12%</div>
+            </div>
+          </button>
+          <button class="mkt-wl-row" data-wl="2">
+            <div>
+              <div class="mkt-wl-sym">Euro Stoxx 50</div>
+              <div class="mkt-wl-sub">DE0005933956 · XETRA</div>
+            </div>
+            <div class="mkt-wl-right tabular">
+              <div class="mkt-wl-price">52.80 €</div>
+              <div class="mkt-wl-chg neg">-0.18%</div>
+            </div>
+          </button>
         </div>
       </div>
+
+      <!-- ============ SKIN 2: EDITORIAL SOCIAL FEED ============ -->
+      <div class="stealth-skin hidden" id="stealth-skin-feed">
+        <!-- Post 1 (Primary active card with carousel dots & live timestamp) -->
+        <article class="feed-card">
+          <div class="feed-head">
+            <div class="feed-author">
+              <div class="feed-avatar" style="background:linear-gradient(135deg,#2E4A5B,#5B869C);">NA</div>
+              <div>
+                <div class="feed-name">nordic.architecture</div>
+                <div class="feed-time tabular" id="feed-timestamp">Aarhus · 2h</div>
+              </div>
+            </div>
+            <span style="color:var(--text-muted);font-weight:800;">···</span>
+          </div>
+
+          <div class="feed-media">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="fp1-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1A2634"/>
+                  <stop offset="60%" stop-color="#354B5E"/>
+                  <stop offset="100%" stop-color="#C88D63"/>
+                </linearGradient>
+                <linearGradient id="fp1-water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#2B3D4D"/>
+                  <stop offset="100%" stop-color="#111820"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#fp1-sky)"/>
+              <circle cx="305" cy="148" r="32" fill="#F2C99D" opacity="0.85"/>
+              <path d="M0 190 L95 128 L190 178 L278 135 L400 185 L400 205 L0 205 Z" fill="#1F2D3A"/>
+              <rect x="0" y="200" width="400" height="100" fill="url(#fp1-water)"/>
+              <rect x="64" y="138" width="128" height="62" fill="#E6E1D6"/>
+              <rect x="78" y="150" width="44" height="36" fill="#233240"/>
+              <rect x="132" y="150" width="46" height="50" fill="#D99B66" opacity="0.85"/>
+              <line x1="60" y1="138" x2="196" y2="138" stroke="#18222B" stroke-width="4"/>
+              <rect x="132" y="205" width="46" height="40" fill="#D99B66" opacity="0.18"/>
+            </svg>
+          </div>
+
+          <div class="feed-dots" id="feed-dots">
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+          </div>
+
+          <div class="feed-actions">
+            <div class="feed-actions-left">
+              <button class="feed-icon-btn feed-like-btn" id="feed-heart-icon" aria-label="Like">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span class="tabular">1,284</span>
+              </button>
+              <button class="feed-icon-btn" aria-label="Comment">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span class="tabular">42</span>
+              </button>
+            </div>
+            <button class="feed-icon-btn feed-bm-trigger" id="btn-feed-bookmark" aria-label="Save">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="feed-caption" id="feed-caption-1">
+            <strong>nordic.architecture</strong> Coastal timber pavilion facing the afternoon sun. Clean horizontal lines over dark slate water. <span id="feed-status-tag" style="color:var(--primary);font-weight:750;"></span>
+          </div>
+        </article>
+
+        <!-- Post 2 (Scrollable content for genuine realism) -->
+        <article class="feed-card">
+          <div class="feed-head">
+            <div class="feed-author">
+              <div class="feed-avatar" style="background:linear-gradient(135deg,#5D4037,#A1887F);">BK</div>
+              <div>
+                <div class="feed-name">bauhaus.archive</div>
+                <div class="feed-time">Dessau · 5h</div>
+              </div>
+            </div>
+            <span style="color:var(--text-muted);font-weight:800;">···</span>
+          </div>
+
+          <div class="feed-media">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="300" fill="#23272D"/>
+              <polygon points="0,300 0,80 185,42 185,300" fill="#D8D2C5"/>
+              <polygon points="185,42 400,98 400,300 185,300" fill="#B5AFA2"/>
+              <rect x="34" y="102" width="118" height="16" fill="#20262D"/>
+              <rect x="34" y="138" width="118" height="16" fill="#20262D"/>
+              <rect x="34" y="174" width="118" height="16" fill="#20262D"/>
+              <rect x="218" y="110" width="136" height="92" fill="#2D3A46"/>
+              <line x1="264" y1="110" x2="264" y2="202" stroke="#D8D2C5" stroke-width="3"/>
+              <line x1="310" y1="110" x2="310" y2="202" stroke="#D8D2C5" stroke-width="3"/>
+              <circle cx="330" cy="48" r="18" fill="#E07A3A" opacity="0.9"/>
+            </svg>
+          </div>
+
+          <div class="feed-actions">
+            <div class="feed-actions-left">
+              <button class="feed-icon-btn feed-like-btn" aria-label="Like">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span class="tabular">892</span>
+              </button>
+              <button class="feed-icon-btn" aria-label="Comment">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span class="tabular">19</span>
+              </button>
+            </div>
+            <button class="feed-icon-btn feed-bm-trigger" aria-label="Save">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="feed-caption" id="feed-caption-2">
+            <strong>bauhaus.archive</strong> Curtain-wall geometry and winter shadow lines on raw concrete.
+          </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article class="feed-card">
+          <div class="feed-head">
+            <div class="feed-author">
+              <div class="feed-avatar" style="background:linear-gradient(135deg,#24473A,#4A8B74);">KL</div>
+              <div>
+                <div class="feed-name">kyoto.spaces</div>
+                <div class="feed-time">Kyoto · 9h</div>
+              </div>
+            </div>
+            <span style="color:var(--text-muted);font-weight:800;">···</span>
+          </div>
+
+          <div class="feed-media">
+            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="300" fill="#171E1B"/>
+              <rect x="46" y="34" width="308" height="200" fill="#2A3530"/>
+              <rect x="66" y="54" width="120" height="160" fill="#ECE6DA" opacity="0.88"/>
+              <line x1="106" y1="54" x2="106" y2="214" stroke="#8E8679" stroke-width="2"/>
+              <line x1="146" y1="54" x2="146" y2="214" stroke="#8E8679" stroke-width="2"/>
+              <line x1="66" y1="108" x2="186" y2="108" stroke="#8E8679" stroke-width="2"/>
+              <line x1="66" y1="162" x2="186" y2="162" stroke="#8E8679" stroke-width="2"/>
+              <ellipse cx="275" cy="184" rx="46" ry="22" fill="#3C594B"/>
+              <rect x="0" y="234" width="400" height="66" fill="#231D18"/>
+            </svg>
+          </div>
+
+          <div class="feed-actions">
+            <div class="feed-actions-left">
+              <button class="feed-icon-btn feed-like-btn" aria-label="Like">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span class="tabular">2,105</span>
+              </button>
+              <button class="feed-icon-btn" aria-label="Comment">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span class="tabular">67</span>
+              </button>
+            </div>
+            <button class="feed-icon-btn feed-bm-trigger" aria-label="Save">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="feed-caption" id="feed-caption-3">
+            <strong>kyoto.spaces</strong> Diffused morning light through shoji paper overlooking a quiet moss courtyard.
+          </div>
+        </article>
+      </div>
+
+      <!-- ============ SKIN 3: LONGFORM ARTICLE READER ============ -->
+      <div class="stealth-skin hidden" id="stealth-skin-reader">
+        <div class="reader-rail reader-rail-left">
+          <div class="reader-rail-tick" style="top:25%;"></div>
+          <div class="reader-rail-tick" style="top:50%;"></div>
+          <div class="reader-rail-tick" style="top:75%;"></div>
+          <div class="reader-rail-fill" id="reader-rail-l"></div>
+        </div>
+        <div class="reader-rail reader-rail-right">
+          <div class="reader-rail-tick" style="top:25%;"></div>
+          <div class="reader-rail-tick" style="top:50%;"></div>
+          <div class="reader-rail-tick" style="top:75%;"></div>
+          <div class="reader-rail-fill" id="reader-rail-r"></div>
+        </div>
+
+        <div class="reader-meta-row">
+          <div class="reader-topic-pills" id="reader-topic-pills">
+            <button class="reader-topic-btn active" data-article="0">Akustik</button>
+            <button class="reader-topic-btn" data-article="1">Architektur</button>
+          </div>
+          <button class="reader-trigger" id="btn-reader-toggle">▶ 4 min read</button>
+        </div>
+
+        <article class="reader-article" id="reader-article-body"></article>
+      </div>
+
     </div>
 
-    <!-- Skin 3: Article Reader -->
-    <div class="stealth-skin hidden" id="stealth-skin-reader">
-      <div class="reader-rail reader-rail-left"><div class="reader-rail-fill" id="reader-rail-l"></div></div>
-      <div class="reader-rail reader-rail-right"><div class="reader-rail-fill" id="reader-rail-r"></div></div>
+    <!-- Bottom Bar for Chart & Feed -->
+    <nav class="stealth-bottom-nav hidden" id="stealth-bottom-nav">
+      <button class="stealth-nav-item active" id="stealth-nav-0">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span id="stealth-nav-lbl-0">Markets</span>
+      </button>
+      <button class="stealth-nav-item" id="stealth-nav-1">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span id="stealth-nav-lbl-1">Search</span>
+      </button>
+      <button class="stealth-nav-item" id="stealth-nav-2">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span id="stealth-nav-lbl-2">Watchlist</span>
+      </button>
+      <button class="stealth-nav-item" id="stealth-nav-3">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="stealth-nav-lbl-3">Profile</span>
+      </button>
+    </nav>
 
-      <div class="reader-meta-row">
-        <span class="reader-tag">Design &amp; Acoustics</span>
-        <button class="reader-trigger" id="btn-reader-toggle">3 min read</button>
+    <!-- Sticky Bottom Reader Bar for Skin 3 -->
+    <div class="reader-bottom-bar hidden" id="reader-bottom-bar">
+      <button class="reader-aa-btn" id="btn-reader-aa">Aa</button>
+      <div class="reader-bar-center tabular">
+        <div class="reader-pace-dots" id="reader-pace-dots">
+          <span class="reader-pace-dot"></span>
+          <span class="reader-pace-dot"></span>
+          <span class="reader-pace-dot"></span>
+          <span class="reader-pace-dot"></span>
+          <span class="reader-pace-dot"></span>
+        </div>
+        <span class="reader-pct-badge" id="reader-pct-val">0 %</span>
+        <span id="reader-footer-right">§ —</span>
       </div>
-
-      <article class="reader-article">
-        <h2>Quiet Materials in Modern Workspaces</h2>
-        <p>Contemporary interior design increasingly prioritizes acoustic comfort alongside visual clarity. Micro-perforated timber panels and mineral wool baffles reduce ambient reverberation without altering the minimalist character of open rooms.</p>
-        <p>Studies on cognitive load show that steady, predictable background acoustics allow deeper concentration during routine tasks. Rather than isolating sound completely, architects aim for balanced absorption across mid-range frequencies.</p>
-        <p>In smaller studio environments, even subtle adjustments—such as layered textiles, heavy curtains, or matte surface finishes—measurably soften reflections and create a calmer daily rhythm.</p>
-      </article>
-
-      <div class="reader-footer tabular">
-        <span id="reader-footer-left">Edition 14</span>
-        <span id="reader-footer-right">Tap "3 min read"</span>
-      </div>
+      <button class="feed-icon-btn" id="btn-reader-bm" aria-label="Bookmark">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
     </div>
   </div>
 
@@ -3091,7 +3630,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v21',
+          updateTitle: 'Updated to v22',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -3428,7 +3967,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v21 aktualisiert',
+          updateTitle: 'Auf v22 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -3772,7 +4311,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 21;
+      const APP_VERSION = 22;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -5274,9 +5813,26 @@
           btn.classList.toggle('active', btn.dataset.themeChoice === appState.theme);
         });
         document.getElementById('chk-stealth-launch').checked = !!appState.stealthOnLaunch;
+        const curSkin = appState.stealthSkin || 'chart';
         document.querySelectorAll('#stealth-skin-group .pill-opt').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.skin === (appState.stealthSkin || 'chart'));
+          btn.classList.toggle('active', btn.dataset.skin === curSkin);
         });
+        const legEl = document.getElementById('stealth-skin-legend');
+        if (legEl) {
+          const isDe = getLang() === 'de';
+          const legends = {
+            chart: isDe
+              ? '<strong>Start/Pause:</strong> Tippe auf <em>LIVE</em> oder <em>1D</em> (<em>MAX</em> stoppt bei Pause). <strong>Chiffre:</strong> Kurs-Delta = exakte Stufe (+0,25 % bis +1,00 %), Kurve = live Verlauf, <em>Nächster Tick</em> = Countdown, <em>Nächstes Gebot</em> = kommende Stufe. <strong>Beenden:</strong> Doppeltipp auf Kopfzeile.'
+              : '<strong>Start/Pause:</strong> Tap <em>LIVE</em> or <em>1D</em> (<em>MAX</em> resets when paused). <strong>Cipher:</strong> Delta = exact stage (+0.25% to +1.00%), line = live curve, <em>Next Tick</em> = countdown, <em>Next Bid</em> = upcoming tier. <strong>Exit:</strong> Double-tap header.',
+            feed: isDe
+              ? '<strong>Start/Pause:</strong> Tippe auf ein <em>Lesezeichen</em>. <strong>Chiffre:</strong> 5 Story-Balken oben (bleiben beim Scrollen sichtbar) &amp; Karussell-Punkte = Stufe, Herz pulsiert bei schnellen Pulsen, Zeitstempel oben = Countdown. <strong>Beenden:</strong> Doppeltipp auf Kopfzeile.'
+              : '<strong>Start/Pause:</strong> Tap any <em>Bookmark</em> icon. <strong>Cipher:</strong> Pinned 5-bar story header (stays visible while scrolling) &amp; carousel dots = stage, heart pulses on fast pulses, top badge = countdown. <strong>Exit:</strong> Double-tap header.',
+            reader: isDe
+              ? '<strong>Start/Pause:</strong> Tippe auf <em>▶ Lesezeit</em> oder das <em>Lesezeichen</em> unten rechts. <strong>Chiffre:</strong> Randbalken + 5 Punkte &amp; Prozentzahl unten = exakte Spannung (0–100 %), <em>§ X</em> = Countdown. <strong>Beenden:</strong> Doppeltipp auf Kopfzeile.'
+              : '<strong>Start/Pause:</strong> Tap <em>▶ read time</em> or bottom-right <em>Bookmark</em>. <strong>Cipher:</strong> Margin rails + 5 bottom dots &amp; percentage = exact tension (0–100%), <em>§ X</em> = countdown. <strong>Exit:</strong> Double-tap header.'
+          };
+          legEl.innerHTML = legends[curSkin] || legends.chart;
+        }
         document.querySelectorAll('#sound-profile-group .pill-opt').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.sound === appState.soundProfile);
         });
@@ -6190,47 +6746,239 @@
          ========================================================= */
 
       /* =========================================================
-         8b. TRUE CAMOUFLAGE STEALTH ENGINE (v21)
+         8b. TRUE CAMOUFLAGE STEALTH ENGINE (v22)
          ========================================================= */
       let stealthActive = false;
       let stealthChartHistory = [];
       let lastStealthChartTick = 0;
+      let stealthWatchlistIdx = 0;
+      let stealthArticleIdx = 0;
+
+      const STEALTH_TICKERS = [
+        { name: 'VRN Global Core', isin: 'IE00B4L5Y983 · ETF', base: 140.0, span: 4.0, vol: '1.42M' },
+        { name: 'MSCI World Tech', isin: 'IE00BM67HT60 · ETF', base: 96.0, span: 4.0, vol: '2.85M' },
+        { name: 'Euro Stoxx 50', isin: 'DE0005933956 · ETF', base: 52.0, span: 4.0, vol: '4.18M' }
+      ];
+
+      const STEALTH_ARTICLES = {
+        de: [
+          {
+            topic: 'Akustik',
+            kicker: 'ARCHITEKTUR & RAUMAKUSTIK',
+            title: 'Stille Materialien in modernen Arbeitsräumen',
+            byline: 'Von Clara Lindholm · 4 Min. Lesezeit · Ausgabe 14',
+            paras: [
+              'Zeitgenössische Innenarchitektur betrachtet akustischen Komfort längst nicht mehr als nachgelagerte Technikfrage. Mikroperforierte Holzpaneele, mineralische Akustikputze und schwer gewebte Naturtextilien dämpfen Nachhallzeiten, ohne die offene Geometrie moderner Räume zu stören.',
+              'Untersuchungen zur kognitiven Belastung zeigen, dass nicht absolute Stille, sondern ein gleichmäßiges, reflexionsarmes Klangbild tiefes Arbeiten fördert. Harte Glas- und Betonflächen werfen mittlere Sprachfrequenzen ungebremst zurück und erzeugen unterschwellige Ermüdung.',
+              'In skandinavischen Studios setzt man daher auf schichtweise Absorption: offenporige Fichtenlatten über dunklem Filz an der Decke, kombiniert mit matten Bodenbelägen. Der Raum wirkt optisch ruhig, während die Nachhallzeit unter 0,5 Sekunden sinkt.',
+              'Besonders wirksam sind kleine Eingriffe an den Raumkanten, wo sich tiefe stehende Wellen sammeln. Schon wenige gezielt gesetzte Wandmodule verändern die Sprachverständlichkeit spürbar und lassen Gespräche im Hintergrund sanft abklingen.',
+              'So entsteht eine ruhige Alltagsatmosphäre, in der Konzentration ohne Kopfhörer möglich bleibt – ein gestalterischer Gegenentwurf zur akustischen Reizüberflutung offener Großraumbüros.'
+            ]
+          },
+          {
+            topic: 'Architektur',
+            kicker: 'NORDISCHES BAUEN',
+            title: 'Tageslicht als Baustoff an der Küste',
+            byline: 'Von Henrik Sorensen · 5 Min. Lesezeit · Ausgabe 14',
+            paras: [
+              'In den nördlichen Breiten verändert der flache Sonnenstand die Wahrnehmung von Fassaden über das ganze Jahr hinweg. Architekten planen Öffnungen dort weniger als Ausblicke, sondern als präzise Lichtlenker für tiefe Innenräume.',
+              'Unbehandeltes Lärchenholz und heller Kalkstein reagieren sensibel auf Streiflicht: Morgens kühl und grafisch, am späten Nachmittag warm und weich. Tiefe Fensterlaibungen brechen harte Kontraste und verteilen die Helligkeit gleichmäßig an der Decke.',
+              'Ein klassisches Mittel der dänischen Moderne ist das indirekte Oberlicht entlang einer tragenden Wand. Die Fläche beginnt von innen heraus zu leuchten und vermittelt selbst an bedeckten Novembertagen Weite und Ruhe.',
+              'Entscheidend ist dabei das Verhältnis von geschlossener Masse zu Glas. Zu große Fensterflächen erzeugen Blendung und thermische Unruhe, während gezielt proportionierte Öffnungen den Blick bündeln und den Raum schützen.',
+              'Gute Küstenarchitektur ordnet sich dem Wetter nicht unter, sondern macht wechselnde Lichtstimmungen im Inneren ruhig erlebbar.'
+            ]
+          }
+        ],
+        en: [
+          {
+            topic: 'Acoustics',
+            kicker: 'DESIGN & ACOUSTICS',
+            title: 'Quiet Materials in Modern Workspaces',
+            byline: 'By Clara Lindholm · 4 min read · Issue 14',
+            paras: [
+              'Contemporary interior architecture no longer treats acoustic comfort as an afterthought. Micro-perforated timber panels, mineral acoustic plasters, and densely woven textiles soften reverberation without compromising the open geometry of modern rooms.',
+              'Research on cognitive load shows that steady, low-reflection soundscapes—rather than total silence—support deep concentration. Untreated glass and concrete bounce mid-range speech frequencies back into the room, causing subtle mental fatigue.',
+              'Nordic design studios increasingly rely on layered absorption: open-slat spruce backed by dark acoustic felt across ceilings, paired with matte mineral floors. The room remains visually minimal while reverberation drops below half a second.',
+              'Subtle interventions along room edges, where low-frequency reflections gather, often produce the clearest improvement. Even a small grid of wall baffles noticeably calms background chatter.',
+              'The result is a composed daily environment where focus feels effortless—a deliberate alternative to the acoustic fatigue of conventional open-plan offices.'
+            ]
+          },
+          {
+            topic: 'Architecture',
+            kicker: 'NORDIC ARCHITECTURE',
+            title: 'Daylight as a Structural Material',
+            byline: 'By Henrik Sorensen · 5 min read · Issue 14',
+            paras: [
+              'At northern latitudes, low winter sun angles transform how surfaces read throughout the day. Architects design openings less as picture frames and more as calibrated instruments that guide natural light deep into floor plans.',
+              'Untreated larch timber and pale limestone respond subtly to grazing light—crisp and graphic in the morning, warm and muted by late afternoon. Deep window reveals soften harsh glare and wash light evenly across ceilings.',
+              'A signature move of Danish modernism is the concealed skylight tracing a load-bearing wall. The wall itself becomes a gentle reflector, bringing calm clarity even on overcast coastal days.',
+              'Balance between solid mass and glass remains essential. Oversized glazing often introduces glare and visual restlessness, whereas measured proportions anchor the room and quiet the eye.',
+              'At its best, coastal architecture turns shifting weather into a quiet, steady rhythm indoors.'
+            ]
+          }
+        ]
+      };
 
       function isWorkoutRunning() {
         return rafId !== null && playerSteps.length > 0;
       }
 
+      function initStealthChartBaseline() {
+        stealthChartHistory = [];
+        // Subtle organic intraday baseline around 0.04..0.10 so idle chart looks 100% real
+        let val = 0.05;
+        for (let i = 0; i < 48; i++) {
+          val += (Math.sin(i * 0.35) * 0.012) + (Math.cos(i * 0.7) * 0.008);
+          val = Math.max(0.01, Math.min(0.14, val));
+          stealthChartHistory.push(val);
+        }
+        renderStealthChartSVG('#2FA67E', stealthChartHistory[stealthChartHistory.length - 1]);
+      }
+
+      function renderStealthChartSVG(color, curLvl) {
+        const n = stealthChartHistory.length;
+        if (!n) return;
+        let lineD = '';
+        for (let i = 0; i < n; i++) {
+          const x = (i / Math.max(1, 47)) * 276;
+          const y = 138 - Math.max(0, Math.min(1, stealthChartHistory[i])) * 116;
+          lineD += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
+        }
+        const lastX = ((n - 1) / Math.max(1, 47)) * 276;
+        const lastY = 138 - Math.max(0, Math.min(1, curLvl)) * 116;
+        const areaD = lineD + 'L' + lastX.toFixed(1) + ' 138 L0 138 Z';
+
+        const lineEl = document.getElementById('mkt-chart-line');
+        const areaEl = document.getElementById('mkt-chart-area');
+        const dotEl = document.getElementById('mkt-chart-dot');
+        const gradTop = document.getElementById('mkt-grad-top');
+        if (lineEl) { lineEl.setAttribute('d', lineD.trim()); lineEl.setAttribute('stroke', color); }
+        if (areaEl) areaEl.setAttribute('d', areaD.trim());
+        if (gradTop) gradTop.setAttribute('stop-color', color);
+        if (dotEl) {
+          dotEl.setAttribute('cx', lastX.toFixed(1));
+          dotEl.setAttribute('cy', lastY.toFixed(1));
+          dotEl.setAttribute('fill', color);
+        }
+      }
+
+      function renderStealthTickerMeta() {
+        const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
+        document.getElementById('mkt-isin-lbl').textContent = tk.isin;
+        document.getElementById('mkt-name-lbl').textContent = tk.name;
+        document.getElementById('mkt-vol-val').textContent = tk.vol;
+        document.getElementById('mkt-axis-top').textContent = (tk.base + tk.span).toFixed(1);
+        document.getElementById('mkt-axis-mid').textContent = (tk.base + tk.span / 2).toFixed(1);
+        document.getElementById('mkt-axis-bot').textContent = tk.base.toFixed(1);
+        if (!isWorkoutRunning()) {
+          document.getElementById('mkt-price-val').textContent = tk.base.toFixed(2) + ' €';
+        }
+        document.querySelectorAll('#mkt-watchlist .mkt-wl-row').forEach((row) => {
+          row.classList.toggle('active', Number(row.dataset.wl) === stealthWatchlistIdx);
+        });
+      }
+
+      function renderStealthArticle() {
+        const list = STEALTH_ARTICLES[getLang()] || STEALTH_ARTICLES.en;
+        const art = list[stealthArticleIdx % list.length];
+        document.querySelectorAll('#reader-topic-pills .reader-topic-btn').forEach((btn, idx) => {
+          btn.classList.toggle('active', idx === (stealthArticleIdx % list.length));
+          if (list[idx]) btn.textContent = list[idx].topic;
+        });
+        const body = document.getElementById('reader-article-body');
+        if (body) {
+          body.innerHTML =
+            '<div class="reader-kicker">' + art.kicker + '</div>' +
+            '<h2>' + art.title + '</h2>' +
+            '<div class="reader-byline">' + art.byline + '</div>' +
+            art.paras.map((p) => '<p>' + p + '</p>').join('');
+        }
+      }
+
       function renderStealthSkinLayout() {
         const skin = appState.stealthSkin || 'chart';
+        const isDe = getLang() === 'de';
         ['chart', 'feed', 'reader'].forEach((s) => {
           document.getElementById('stealth-skin-' + s).classList.toggle('hidden', s !== skin);
         });
-        const titles = { chart: 'Markets', feed: 'Discover', reader: 'Journal' };
+
+        document.getElementById('feed-sticky-hud').classList.toggle('hidden', skin !== 'feed');
+        document.getElementById('stealth-bottom-nav').classList.toggle('hidden', skin === 'reader');
+        document.getElementById('reader-bottom-bar').classList.toggle('hidden', skin !== 'reader');
+
+        const titles = {
+          chart: isDe ? 'Märkte' : 'Markets',
+          feed: 'Vorn.',
+          reader: 'Journal'
+        };
+        const pills = {
+          chart: 'XETRA · Live',
+          feed: isDe ? 'Entdecken' : 'Discover',
+          reader: isDe ? 'Ausgabe 14' : 'Issue 14'
+        };
         document.getElementById('stealth-topbar-title').textContent = titles[skin] || 'Markets';
+        document.getElementById('stealth-topbar-pill').textContent = pills[skin] || '';
+
+        if (skin === 'chart') {
+          document.getElementById('mkt-lbl-tick').textContent = isDe ? 'Nächster Tick' : 'Next Tick';
+          document.getElementById('mkt-lbl-next').textContent = isDe ? 'Nächstes Gebot' : 'Next Bid';
+          document.getElementById('mkt-lbl-vol').textContent = isDe ? 'Volumen' : 'Volume';
+          document.getElementById('mkt-wl-heading').textContent = isDe ? 'Beobachtungsliste' : 'Watchlist';
+          document.getElementById('stealth-nav-lbl-0').textContent = isDe ? 'Märkte' : 'Markets';
+          document.getElementById('stealth-nav-lbl-1').textContent = isDe ? 'Suche' : 'Search';
+          document.getElementById('stealth-nav-lbl-2').textContent = 'Watchlist';
+          document.getElementById('stealth-nav-lbl-3').textContent = isDe ? 'Depot' : 'Portfolio';
+          renderStealthTickerMeta();
+          if (!stealthChartHistory.length) initStealthChartBaseline();
+        } else if (skin === 'feed') {
+          document.getElementById('stealth-nav-lbl-0').textContent = 'Feed';
+          document.getElementById('stealth-nav-lbl-1').textContent = isDe ? 'Suche' : 'Explore';
+          document.getElementById('stealth-nav-lbl-2').textContent = isDe ? 'Gespeichert' : 'Saved';
+          document.getElementById('stealth-nav-lbl-3').textContent = isDe ? 'Profil' : 'Profile';
+        } else if (skin === 'reader') {
+          renderStealthArticle();
+        }
         updateStealthIdleUI();
       }
 
       function updateStealthIdleUI() {
+        const isDe = getLang() === 'de';
         const running = isWorkoutRunning() && !isPaused;
+        const paused = isWorkoutRunning() && isPaused;
+
         const mktBtn = document.getElementById('btn-mkt-toggle');
         if (mktBtn) mktBtn.classList.toggle('running', running);
         const mktLbl = document.getElementById('mkt-live-lbl');
-        if (mktLbl) mktLbl.textContent = running ? 'LIVE' : (isWorkoutRunning() && isPaused ? 'PAUSED' : 'LIVE');
-        const feedBm = document.getElementById('btn-feed-bookmark');
-        if (feedBm) feedBm.classList.toggle('bookmarked', running);
+        if (mktLbl) mktLbl.textContent = running ? 'LIVE' : (paused ? (isDe ? 'PAUSE' : 'PAUSED') : 'LIVE');
+
+        document.querySelectorAll('.feed-bm-trigger').forEach((b) => b.classList.toggle('bookmarked', running));
+        const rBm = document.getElementById('btn-reader-bm');
+        if (rBm) rBm.classList.toggle('bookmarked', running);
+
         const readerBtn = document.getElementById('btn-reader-toggle');
         if (readerBtn) {
           readerBtn.classList.toggle('running', running);
-          readerBtn.textContent = running ? 'Reading…' : (isWorkoutRunning() && isPaused ? 'Paused' : '3 min read');
+          readerBtn.textContent = running
+            ? (isDe ? '❚❚ Aktiv' : '❚❚ Reading')
+            : (paused ? (isDe ? '▶ Fortsetzen' : '▶ Resume') : (isDe ? '▶ 4 Min.' : '▶ 4 min read'));
         }
+
         if (!isWorkoutRunning()) {
+          const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
           document.getElementById('stealth-progress-fill').style.width = '0%';
-          document.getElementById('mkt-sync-val').textContent = 'Tap LIVE';
-          document.getElementById('mkt-status-line').textContent = '+1.24% · Ready';
-          document.getElementById('feed-timestamp').textContent = 'Copenhagen · 2h';
+          document.getElementById('mkt-price-val').textContent = tk.base.toFixed(2) + ' €';
+          document.getElementById('mkt-status-line').textContent = '+0.00%';
+          document.getElementById('mkt-status-line').style.color = '#2FA67E';
+          document.getElementById('mkt-sync-val').textContent = isDe ? 'Tippe LIVE' : 'Tap LIVE';
+          document.getElementById('mkt-next-val').textContent = '+0.25%';
+          document.getElementById('feed-timestamp').textContent = 'Aarhus · 2h';
           document.getElementById('feed-status-tag').textContent = '';
-          document.querySelectorAll('#feed-dots .feed-dot').forEach((d) => d.classList.remove('lit'));
-          document.getElementById('reader-footer-right').textContent = 'Tap "3 min read"';
+          document.querySelectorAll('#feed-dots .feed-dot, #feed-story-bars .feed-story-seg, #reader-pace-dots .reader-pace-dot').forEach((el) => {
+            el.classList.remove('lit');
+            el.style.backgroundColor = '';
+          });
+          document.getElementById('reader-pct-val').textContent = '0 %';
+          document.getElementById('reader-footer-right').textContent = '§ —';
           document.getElementById('reader-rail-l').style.transform = 'translate3d(0, 100%, 0)';
           document.getElementById('reader-rail-r').style.transform = 'translate3d(0, 100%, 0)';
         }
@@ -6259,7 +7007,7 @@
 
       function toggleStealthWorkout() {
         if (!isWorkoutRunning()) {
-          stealthChartHistory = [];
+          initStealthChartBaseline();
           startWorkout();
         } else {
           togglePlayerPause(false);
@@ -6267,49 +7015,55 @@
         }
       }
 
+      function getStealthPhaseColor(type) {
+        if (type === 'pulse') return '#E86A42';
+        if (type === 'rest' || type === 'setRest' || type === 'prep') return '#5E839E';
+        return '#2FA67E';
+      }
+
       function updateStealthLiveFrame(elapsedTotalMs, step, stepElapsed, remainingSec, overallPct) {
         if (!stealthActive) return;
         const skin = appState.stealthSkin || 'chart';
         const lvl = getInterpolatedLevel(step, stepElapsed);
-        const color = getPhaseColor(step.type);
+        const pctInt = Math.round(lvl * 100);
+        const color = getStealthPhaseColor(step.type);
+        const nextStep = playerSteps[currentStepIdx + 1];
+        const nextLvl = nextStep ? (nextStep.level || 0) : 0;
+
         document.getElementById('stealth-progress-fill').style.width = overallPct.toFixed(1) + '%';
 
         if (skin === 'chart') {
+          const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
           const now = Date.now();
-          if (now - lastStealthChartTick >= 180) {
+          if (now - lastStealthChartTick >= 160) {
             lastStealthChartTick = now;
-            stealthChartHistory.push(lvl);
+            // Subtle ±0.008 organic market micro-jitter so curve looks like a live exchange feed
+            const jitter = lvl > 0.02 ? (Math.random() - 0.5) * 0.016 : (Math.random() * 0.008);
+            const plotVal = Math.max(0, Math.min(1, lvl + jitter));
+            stealthChartHistory.push(plotVal);
             if (stealthChartHistory.length > 48) stealthChartHistory.shift();
-            let d = '';
-            const n = stealthChartHistory.length;
-            for (let i = 0; i < n; i++) {
-              const x = (i / Math.max(1, 47)) * 312;
-              const y = 130 - stealthChartHistory[i] * 108;
-              d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
-            }
-            const lineEl = document.getElementById('mkt-chart-line');
-            const dotEl = document.getElementById('mkt-chart-dot');
-            if (lineEl) { lineEl.setAttribute('d', d.trim() || 'M0 130 L312 130'); lineEl.setAttribute('stroke', color); }
-            if (dotEl) {
-              const lastX = ((n - 1) / Math.max(1, 47)) * 312;
-              const lastY = 130 - lvl * 108;
-              dotEl.setAttribute('cx', lastX.toFixed(1));
-              dotEl.setAttribute('cy', lastY.toFixed(1));
-              dotEl.setAttribute('fill', color);
-            }
+            renderStealthChartSVG(color, plotVal);
           }
-          const fakePrice = (142.0 + lvl * 3.5).toFixed(2);
+          const fakePrice = (tk.base + lvl * tk.span).toFixed(2);
+          const deltaStr = '+' + lvl.toFixed(2) + '%';
           document.getElementById('mkt-price-val').textContent = fakePrice + ' €';
-          document.getElementById('mkt-status-line').textContent = (lvl > 0.05 ? '+' : '') + (lvl * 2.5).toFixed(2) + '% · Live';
-          document.getElementById('mkt-status-line').style.color = color;
-          document.getElementById('mkt-sync-val').textContent = 'Update in ' + remainingSec + 's';
+          const stLine = document.getElementById('mkt-status-line');
+          stLine.textContent = deltaStr;
+          stLine.style.color = color;
+          document.getElementById('mkt-sync-val').textContent = remainingSec + 's';
+          document.getElementById('mkt-next-val').textContent = '+' + nextLvl.toFixed(2) + '%';
+          document.getElementById('stealth-topbar-pill').textContent = 'XETRA · ' + remainingSec + 's';
         } else if (skin === 'feed') {
-          document.getElementById('feed-timestamp').textContent = 'Copenhagen · ' + remainingSec + 's';
-          const dots = document.querySelectorAll('#feed-dots .feed-dot');
-          const litCount = lvl <= 0.05 ? 0 : Math.min(5, Math.max(1, Math.round(lvl * 5)));
-          dots.forEach((dot, idx) => {
+          document.getElementById('stealth-topbar-pill').textContent = 'Live · ' + remainingSec + 's';
+          document.getElementById('feed-timestamp').textContent = 'Aarhus · ' + remainingSec + 's';
+          const litCount = lvl <= 0.04 ? 0 : Math.min(5, Math.max(1, Math.round(lvl * 5)));
+          document.querySelectorAll('#feed-dots .feed-dot').forEach((dot, idx) => {
             dot.classList.toggle('lit', idx < litCount);
             dot.style.backgroundColor = idx < litCount ? color : '';
+          });
+          document.querySelectorAll('#feed-story-bars .feed-story-seg').forEach((seg, idx) => {
+            seg.classList.toggle('lit', idx < litCount);
+            seg.style.backgroundColor = idx < litCount ? color : '';
           });
           const heart = document.getElementById('feed-heart-icon');
           if (heart) heart.classList.toggle('pulse-hit', step.type === 'pulse');
@@ -6320,21 +7074,29 @@
           const rr = document.getElementById('reader-rail-r');
           if (rl) { rl.style.transform = tr; rl.style.backgroundColor = color; }
           if (rr) { rr.style.transform = tr; rr.style.backgroundColor = color; }
-          document.getElementById('reader-footer-right').textContent = 'Section ' + remainingSec;
+          const litCount = lvl <= 0.04 ? 0 : Math.min(5, Math.max(1, Math.round(lvl * 5)));
+          document.querySelectorAll('#reader-pace-dots .reader-pace-dot').forEach((dot, idx) => {
+            dot.classList.toggle('lit', idx < litCount);
+            dot.style.backgroundColor = idx < litCount ? color : '';
+          });
+          const arrow = nextLvl > lvl + 0.05 ? ' ↑' : (nextLvl < lvl - 0.05 ? ' ↓' : '');
+          document.getElementById('reader-pct-val').textContent = pctInt + ' %' + arrow;
+          document.getElementById('reader-pct-val').style.color = color;
+          document.getElementById('reader-footer-right').textContent = '§ ' + remainingSec;
+          document.getElementById('stealth-topbar-pill').textContent = '§ ' + remainingSec;
         }
       }
 
       function showStealthComplete() {
         if (!stealthActive) return;
+        const isDe = getLang() === 'de';
         updateStealthIdleUI();
         document.getElementById('stealth-progress-fill').style.width = '100%';
-        document.getElementById('mkt-status-line').textContent = '+1.42% · Closed ✓';
-        document.getElementById('mkt-sync-val').textContent = 'Synced ✓';
-        document.getElementById('feed-status-tag').textContent = '✓ Saved';
-        document.querySelectorAll('#feed-dots .feed-dot').forEach((d) => d.classList.remove('lit'));
-        document.getElementById('reader-footer-right').textContent = 'Read ✓';
-        document.getElementById('reader-rail-l').style.transform = 'translate3d(0, 100%, 0)';
-        document.getElementById('reader-rail-r').style.transform = 'translate3d(0, 100%, 0)';
+        document.getElementById('mkt-status-line').textContent = isDe ? '+1.00% · Geschlossen ✓' : '+1.00% · Closed ✓';
+        document.getElementById('mkt-sync-val').textContent = isDe ? 'Gespeichert ✓' : 'Synced ✓';
+        document.getElementById('feed-status-tag').textContent = isDe ? '✓ Gespeichert' : '✓ Saved';
+        document.getElementById('reader-pct-val').textContent = '100 % ✓';
+        document.getElementById('reader-footer-right').textContent = isDe ? 'Gelesen ✓' : 'Read ✓';
       }
 
       function toggleDiscreetMode() {
@@ -6633,8 +7395,44 @@
 
         document.getElementById('btn-mkt-toggle').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-mkt-1d').addEventListener('click', toggleStealthWorkout);
-        document.getElementById('btn-feed-bookmark').addEventListener('click', toggleStealthWorkout);
+        document.getElementById('btn-mkt-max').addEventListener('click', () => {
+          if (isWorkoutRunning() && isPaused) {
+            stopWorkout();
+            initStealthChartBaseline();
+            updateStealthIdleUI();
+          }
+        });
+        document.querySelectorAll('#mkt-watchlist .mkt-wl-row').forEach((row) => {
+          row.addEventListener('click', () => {
+            stealthWatchlistIdx = Number(row.dataset.wl) || 0;
+            renderStealthTickerMeta();
+          });
+        });
+
+        document.querySelectorAll('.feed-bm-trigger').forEach((btn) => {
+          btn.addEventListener('click', toggleStealthWorkout);
+        });
+        document.querySelectorAll('.feed-like-btn').forEach((btn) => {
+          btn.addEventListener('click', () => btn.classList.toggle('liked'));
+        });
+        document.querySelectorAll('#feed-chips .feed-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            document.querySelectorAll('#feed-chips .feed-chip').forEach((c) => c.classList.remove('active'));
+            chip.classList.add('active');
+          });
+        });
+
         document.getElementById('btn-reader-toggle').addEventListener('click', toggleStealthWorkout);
+        document.getElementById('btn-reader-bm').addEventListener('click', toggleStealthWorkout);
+        document.getElementById('btn-reader-aa').addEventListener('click', () => {
+          document.getElementById('reader-article-body').classList.toggle('large-text');
+        });
+        document.querySelectorAll('#reader-topic-pills .reader-topic-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            stealthArticleIdx = Number(btn.dataset.article) || 0;
+            renderStealthArticle();
+          });
+        });
 
         document.querySelectorAll('#sound-profile-group .pill-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
