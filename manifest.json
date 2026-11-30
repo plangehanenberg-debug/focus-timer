@@ -1,0 +1,10 @@
+{
+  "name": "Vorn",
+  "short_name": "Vorn",
+  "description": "Precision pelvic floor & stamina training",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0D1115",
+  "theme_color": "#0D1115",
+  "orientation": "portrait"
+}
