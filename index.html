@@ -1,142 +1,154 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Fokus Timer" />
-  <meta name="theme-color" content="#F6F7F5" id="meta-theme-color" />
+  <meta name="theme-color" content="#0D1115" id="meta-theme-color" />
   <title>Kegel Trainer</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" id="apple-touch-icon" href="" />
   <style>
-    :root, [data-theme="sage"] {
-      --bg: #F6F7F5;
-      --surface: #FFFFFF;
-      --surface-soft: #EEF2F0;
-      --text-main: #1F2926;
-      --text-muted: #667570;
-      --border: rgba(31, 41, 38, 0.08);
-      --shadow-sm: 0 2px 8px rgba(24, 39, 34, 0.04);
-      --shadow-md: 0 8px 24px rgba(24, 39, 34, 0.07);
-      --shadow-lg: 0 14px 36px rgba(24, 39, 34, 0.14);
-      --primary: #2A7B6F;
-      --primary-hover: #216359;
-      --primary-tint: rgba(42, 123, 111, 0.12);
-      --accent-goal: #D96B52;
-      --accent-goal-tint: rgba(217, 107, 82, 0.12);
-      --accent-streak: #6B68A8;
-      --accent-streak-tint: rgba(107, 104, 168, 0.12);
-      --phase-soft: #4F9A8F;
-      --phase-soft-bg: rgba(79, 154, 143, 0.09);
-      --phase-contract: #1F685D;
-      --phase-contract-bg: rgba(31, 104, 93, 0.12);
-      --phase-rest: #5B8FB9;
-      --phase-rest-bg: rgba(91, 143, 185, 0.10);
-      --phase-pulse: #D96B52;
-      --phase-pulse-bg: rgba(217, 107, 82, 0.14);
-      --phase-prep: #6B68A8;
-      --phase-prep-bg: rgba(107, 104, 168, 0.09);
-      --ring-track: rgba(31, 41, 38, 0.09);
-      --sheet-bg: #FFFFFF;
-      --backdrop: rgba(18, 26, 24, 0.42);
-    }
-
-    [data-theme="ocean"] {
-      --bg: #F2F6F9;
-      --surface: #FFFFFF;
-      --surface-soft: #E8F0F5;
-      --text-main: #182633;
-      --text-muted: #5F7385;
-      --border: rgba(24, 38, 51, 0.08);
-      --shadow-sm: 0 2px 8px rgba(18, 42, 64, 0.04);
-      --shadow-md: 0 8px 24px rgba(18, 42, 64, 0.07);
-      --shadow-lg: 0 14px 36px rgba(18, 42, 64, 0.14);
-      --primary: #1D6F8A;
-      --primary-hover: #165970;
-      --primary-tint: rgba(29, 111, 138, 0.12);
-      --accent-goal: #D48A3B;
-      --accent-goal-tint: rgba(212, 138, 59, 0.13);
-      --accent-streak: #4F6D9A;
-      --accent-streak-tint: rgba(79, 109, 154, 0.13);
-      --phase-soft: #4592AD;
-      --phase-soft-bg: rgba(69, 146, 173, 0.10);
-      --phase-contract: #15586E;
-      --phase-contract-bg: rgba(21, 88, 110, 0.13);
-      --phase-rest: #4FA3A5;
-      --phase-rest-bg: rgba(79, 163, 165, 0.11);
-      --phase-pulse: #D48A3B;
-      --phase-pulse-bg: rgba(212, 138, 59, 0.15);
-      --phase-prep: #4F6D9A;
-      --phase-prep-bg: rgba(79, 109, 154, 0.10);
-      --ring-track: rgba(24, 38, 51, 0.09);
-      --sheet-bg: #FFFFFF;
-      --backdrop: rgba(15, 28, 40, 0.42);
-    }
-
-    [data-theme="sunset"] {
-      --bg: #FAF6F2;
-      --surface: #FFFFFF;
-      --surface-soft: #F3EAE3;
-      --text-main: #2D221E;
-      --text-muted: #7C6A63;
-      --border: rgba(45, 34, 30, 0.08);
-      --shadow-sm: 0 2px 8px rgba(58, 35, 25, 0.04);
-      --shadow-md: 0 8px 24px rgba(58, 35, 25, 0.07);
-      --shadow-lg: 0 14px 36px rgba(58, 35, 25, 0.14);
-      --primary: #C45A45;
-      --primary-hover: #A64836;
-      --primary-tint: rgba(196, 90, 69, 0.12);
-      --accent-goal: #5B8A72;
-      --accent-goal-tint: rgba(91, 138, 114, 0.13);
-      --accent-streak: #7C5378;
-      --accent-streak-tint: rgba(124, 83, 120, 0.13);
-      --phase-soft: #DC836E;
-      --phase-soft-bg: rgba(220, 131, 110, 0.10);
-      --phase-contract: #A8432F;
-      --phase-contract-bg: rgba(168, 67, 47, 0.13);
-      --phase-rest: #5B8A72;
-      --phase-rest-bg: rgba(91, 138, 114, 0.11);
-      --phase-pulse: #D98A3C;
-      --phase-pulse-bg: rgba(217, 138, 60, 0.15);
-      --phase-prep: #7C5378;
-      --phase-prep-bg: rgba(124, 83, 120, 0.10);
-      --ring-track: rgba(45, 34, 30, 0.09);
-      --sheet-bg: #FFFFFF;
-      --backdrop: rgba(36, 22, 18, 0.44);
-    }
-
-    [data-theme="night"] {
-      --bg: #11161B;
-      --surface: #1A222A;
-      --surface-soft: #232E38;
-      --text-main: #EEF3F6;
-      --text-muted: #93A4B3;
+    :root, [data-theme="obsidian"] {
+      --bg: #0D1115;
+      --surface: #151B22;
+      --surface-soft: #1D2630;
+      --text-main: #F1F5F8;
+      --text-muted: #8E9DAA;
       --border: rgba(255, 255, 255, 0.08);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
-      --primary: #38B2AC;
-      --primary-hover: #2E9A94;
-      --primary-tint: rgba(56, 178, 172, 0.16);
-      --accent-goal: #E87A64;
-      --accent-goal-tint: rgba(232, 122, 100, 0.16);
-      --accent-streak: #8A86D6;
-      --accent-streak-tint: rgba(138, 134, 214, 0.16);
-      --phase-soft: #68D391;
-      --phase-soft-bg: rgba(104, 211, 145, 0.10);
-      --phase-contract: #38B2AC;
-      --phase-contract-bg: rgba(56, 178, 172, 0.14);
-      --phase-rest: #63B3ED;
-      --phase-rest-bg: rgba(99, 179, 237, 0.11);
-      --phase-pulse: #E87A64;
-      --phase-pulse-bg: rgba(232, 122, 100, 0.18);
-      --phase-prep: #8A86D6;
-      --phase-prep-bg: rgba(138, 134, 214, 0.11);
-      --ring-track: rgba(255, 255, 255, 0.1);
-      --sheet-bg: #1A222A;
-      --backdrop: rgba(0, 0, 0, 0.65);
+      --glass-bg: rgba(21, 27, 34, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.58);
+      --primary: #E07A3A;
+      --primary-hover: #C9682B;
+      --primary-tint: rgba(224, 122, 58, 0.16);
+      --primary-glow: rgba(224, 122, 58, 0.38);
+      --accent-goal: #E5B55C;
+      --accent-goal-tint: rgba(229, 181, 92, 0.15);
+      --accent-streak: #4A90B8;
+      --accent-streak-tint: rgba(74, 144, 184, 0.16);
+      --phase-soft: #E5A055;
+      --phase-soft-bg: rgba(229, 160, 85, 0.12);
+      --phase-contract: #E07A3A;
+      --phase-contract-bg: rgba(224, 122, 58, 0.18);
+      --phase-rest: #4A90B8;
+      --phase-rest-bg: rgba(74, 144, 184, 0.13);
+      --phase-pulse: #F05D43;
+      --phase-pulse-bg: rgba(240, 93, 67, 0.20);
+      --phase-prep: #7E8BA3;
+      --phase-prep-bg: rgba(126, 139, 163, 0.12);
+      --ring-track: rgba(255, 255, 255, 0.09);
+      --sheet-bg: #151B22;
+      --backdrop: rgba(0, 0, 0, 0.70);
+    }
+
+    [data-theme="steel"] {
+      --bg: #F1F4F8;
+      --surface: #FFFFFF;
+      --surface-soft: #E5ECF3;
+      --text-main: #13202C;
+      --text-muted: #5A6D7E;
+      --border: rgba(19, 32, 44, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(19, 32, 44, 0.10);
+      --shadow-sm: 0 2px 8px rgba(15, 32, 50, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 32, 50, 0.08);
+      --shadow-lg: 0 14px 36px rgba(15, 32, 50, 0.15);
+      --primary: #1E5C7B;
+      --primary-hover: #164861;
+      --primary-tint: rgba(30, 92, 123, 0.12);
+      --primary-glow: rgba(30, 92, 123, 0.30);
+      --accent-goal: #D96B38;
+      --accent-goal-tint: rgba(217, 107, 56, 0.13);
+      --accent-streak: #3E6B89;
+      --accent-streak-tint: rgba(62, 107, 137, 0.13);
+      --phase-soft: #3D82A3;
+      --phase-soft-bg: rgba(61, 130, 163, 0.10);
+      --phase-contract: #1E5C7B;
+      --phase-contract-bg: rgba(30, 92, 123, 0.14);
+      --phase-rest: #4B9A95;
+      --phase-rest-bg: rgba(75, 154, 149, 0.11);
+      --phase-pulse: #D96B38;
+      --phase-pulse-bg: rgba(217, 107, 56, 0.16);
+      --phase-prep: #5B6E82;
+      --phase-prep-bg: rgba(91, 110, 130, 0.10);
+      --ring-track: rgba(19, 32, 44, 0.09);
+      --sheet-bg: #FFFFFF;
+      --backdrop: rgba(12, 22, 34, 0.45);
+    }
+
+    [data-theme="pine"] {
+      --bg: #0E1613;
+      --surface: #16221D;
+      --surface-soft: #1E2E28;
+      --text-main: #EDF4F0;
+      --text-muted: #8BA399;
+      --border: rgba(255, 255, 255, 0.08);
+      --glass-bg: rgba(22, 34, 29, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.40);
+      --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.56);
+      --primary: #2FA67E;
+      --primary-hover: #258B69;
+      --primary-tint: rgba(47, 166, 126, 0.16);
+      --primary-glow: rgba(47, 166, 126, 0.36);
+      --accent-goal: #D98245;
+      --accent-goal-tint: rgba(217, 130, 69, 0.16);
+      --accent-streak: #5AA3B8;
+      --accent-streak-tint: rgba(90, 163, 184, 0.16);
+      --phase-soft: #54C29B;
+      --phase-soft-bg: rgba(84, 194, 155, 0.11);
+      --phase-contract: #2FA67E;
+      --phase-contract-bg: rgba(47, 166, 126, 0.16);
+      --phase-rest: #5AA3B8;
+      --phase-rest-bg: rgba(90, 163, 184, 0.12);
+      --phase-pulse: #E07A3A;
+      --phase-pulse-bg: rgba(224, 122, 58, 0.18);
+      --phase-prep: #79968A;
+      --phase-prep-bg: rgba(121, 150, 138, 0.11);
+      --ring-track: rgba(255, 255, 255, 0.09);
+      --sheet-bg: #16221D;
+      --backdrop: rgba(0, 0, 0, 0.68);
+    }
+
+    [data-theme="carbon"] {
+      --bg: #0A0B0D;
+      --surface: #14161A;
+      --surface-soft: #1D2026;
+      --text-main: #F6F3EA;
+      --text-muted: #9C9688;
+      --border: rgba(212, 175, 55, 0.16);
+      --glass-bg: rgba(20, 22, 26, 0.78);
+      --glass-border: rgba(212, 175, 55, 0.24);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.38);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.50);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.65);
+      --primary: #D4AF37;
+      --primary-hover: #BA9628;
+      --primary-tint: rgba(212, 175, 55, 0.16);
+      --primary-glow: rgba(212, 175, 55, 0.42);
+      --accent-goal: #E6C86E;
+      --accent-goal-tint: rgba(230, 200, 110, 0.15);
+      --accent-streak: #8FA3B8;
+      --accent-streak-tint: rgba(143, 163, 184, 0.15);
+      --phase-soft: #E6C86E;
+      --phase-soft-bg: rgba(230, 200, 110, 0.11);
+      --phase-contract: #D4AF37;
+      --phase-contract-bg: rgba(212, 175, 55, 0.18);
+      --phase-rest: #6E8FA8;
+      --phase-rest-bg: rgba(110, 143, 168, 0.12);
+      --phase-pulse: #E86A42;
+      --phase-pulse-bg: rgba(232, 106, 66, 0.20);
+      --phase-prep: #8A8578;
+      --phase-prep-bg: rgba(138, 133, 120, 0.11);
+      --ring-track: rgba(255, 255, 255, 0.09);
+      --sheet-bg: #14161A;
+      --backdrop: rgba(0, 0, 0, 0.74);
     }
 
     * {
@@ -1331,9 +1343,196 @@
     .hm-dot.lvl-2 { background-color: var(--primary); opacity: 0.68; }
     .hm-dot.lvl-3 { background-color: var(--primary); opacity: 1; }
 
+  
+    /* v16: Performance UI, Hero Ring, Sculpture, Badges & Glassmorphism */
+    .icon-btn {
+      background-color: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .lang-btn {
+      width: auto;
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .start-btn {
+      box-shadow: 0 10px 28px var(--primary-glow), 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--surface) 0%, var(--surface-soft) 100%);
+      border: 1px solid var(--glass-border);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero-ring-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-ring-svg {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-90deg);
+    }
+
+    .hero-ring-center {
+      text-align: center;
+      z-index: 2;
+    }
+
+    .hero-ring-num {
+      font-size: 20px;
+      font-weight: 850;
+      line-height: 1;
+      color: var(--text-main);
+    }
+
+    .hero-ring-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .hero-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background-color: var(--primary-tint);
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .hero-goal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Player Tension Sculpture */
+    .sculpture-ring {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      transform-origin: 116px 116px;
+    }
+
+    .organic-core {
+      box-shadow: 0 0 28px var(--primary-tint);
+    }
+
+    .organic-core.phase-contract, .organic-core.phase-pulse {
+      box-shadow: 0 0 38px var(--primary-glow);
+    }
+
+    /* Level Locks, Stars & Trial Run */
+    .level-item.locked {
+      opacity: 0.72;
+    }
+
+    .level-stars {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--accent-goal);
+    }
+
+    .trial-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background-color: var(--accent-goal-tint);
+      color: var(--accent-goal);
+    }
+
+    /* SVG Badges Grid */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .badge-card {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.45;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .badge-card.earned {
+      opacity: 1;
+      border-color: var(--primary);
+      background-color: var(--primary-tint);
+    }
+
+    .badge-icon-wrap {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+
+    .badge-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .badge-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .theme-btn.locked-theme {
+      opacity: 0.55;
+    }
+
   </style>
 </head>
-<body data-theme="sage">
+<body data-theme="obsidian">
   <!-- Peripheral Side-Rail Light Elevator (Option 1) -->
   <div id="edge-rails" aria-hidden="true">
     <div class="edge-bottom-rest"></div>
@@ -1370,7 +1569,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn" id="btn-discreet" aria-label="Inkognito-Modus umschalten" title="Inkognito-Modus">
+        <button class="icon-btn" id="btn-discreet" aria-label="Toggle Incognito Mode" title="Incognito">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
             <circle cx="12" cy="12" r="3"/>
@@ -1399,7 +1598,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title">Auf v15 aktualisiert</strong>
+        <strong id="update-restore-title">Updated to v17</strong>
         <span id="update-restore-text">Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?</span>
       </div>
       <div class="nudge-actions">
@@ -1420,7 +1619,32 @@
       </div>
     </div>
 
-    <!-- Card 1: Next Workout -->
+    <!-- Card 1: Hero Performance Ring & Daily Goal (v16) -->
+    <section class="card hero-card">
+      <div class="hero-top">
+        <div class="hero-ring-wrap">
+          <svg class="hero-ring-svg" width="92" height="92" viewBox="0 0 92 92" id="hero-ring-svg">
+            <circle cx="46" cy="46" r="38" fill="none" stroke="var(--ring-track)" stroke-width="8"></circle>
+            <circle id="hero-ring-fg" cx="46" cy="46" r="38" fill="none" stroke="var(--primary)" stroke-width="8" stroke-linecap="round" stroke-dasharray="238.76" stroke-dashoffset="238.76" style="transition: stroke-dashoffset 0.45s cubic-bezier(0.22,1,0.36,1); filter: drop-shadow(0 0 5px var(--primary-glow));"></circle>
+          </svg>
+          <div class="hero-ring-center">
+            <div class="hero-ring-num tabular" id="dash-goal-count">0/3</div>
+            <div class="hero-ring-lbl" id="lbl-today-short">Today</div>
+          </div>
+        </div>
+        <div class="hero-info">
+          <div class="rank-pill" id="dash-rank-pill">Foundation</div>
+          <div class="goal-text" id="dash-goal-text" style="margin-bottom:4px;">3 sessions left</div>
+          <div class="workout-sub tabular" id="dash-hero-sub">Rank progress</div>
+        </div>
+      </div>
+      <div class="hero-goal-row">
+        <button class="link-btn goal-color" id="btn-open-goal" style="min-height:30px;padding:2px 0;">Edit Goal ›</button>
+        <button class="quick-log-btn" id="btn-quick-log" title="Quick log session">+1 Session</button>
+      </div>
+    </section>
+
+    <!-- Card 2: Active Workout -->
     <section class="card">
       <div class="card-head">
         <div class="card-head-left">
@@ -1430,56 +1654,31 @@
               <path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/>
             </svg>
           </div>
-          <span class="card-label" id="lbl-next-workout">Nächstes Workout</span>
+          <span class="card-label" id="lbl-next-workout">Next Session</span>
         </div>
-        <button class="link-btn" id="btn-open-levels">Level wählen ›</button>
+        <button class="link-btn" id="btn-open-levels">Programs ›</button>
       </div>
 
-      <div class="mode-chip" id="dash-mode-chip">Aufbauphase</div>
+      <div class="mode-chip" id="dash-mode-chip">Build Phase</div>
       <div class="workout-title-row">
-        <h2 class="workout-title" id="dash-workout-title">Aufbau 4 – 4-Stufen-Fahrstuhl</h2>
-        <div class="sparkline-box" id="dash-sparkline" title="Spannungsprofil"></div>
+        <h2 class="workout-title" id="dash-workout-title">Build 4 – 4-Stage Elevator</h2>
+        <div class="sparkline-box" id="dash-sparkline" title="Tension Profile"></div>
       </div>
-      <div class="workout-tagline" id="dash-workout-tagline">Feindosierung: 25 → 50 → 75 → 100 % & abwärts</div>
+      <div class="workout-tagline" id="dash-workout-tagline">Fine control: 25 → 50 → 75 → 100 %</div>
 
       <div class="workout-progress-line" id="dash-level-progress-wrap">
         <div class="mini-track"><div class="mini-fill" id="dash-level-fill" style="width:0%"></div></div>
-        <span class="mini-label tabular" id="dash-level-progress-txt">0 / 10 Sitzungen</span>
+        <span class="mini-label tabular" id="dash-level-progress-txt">0 / 10</span>
       </div>
 
       <div class="level-up-banner hidden" id="level-up-banner">
-        <span id="level-up-text">Bereit für die nächste Stufe?</span>
-        <button class="level-up-btn" id="btn-level-up">Wechseln</button>
+        <span id="level-up-text">Ready for next level?</span>
+        <button class="level-up-btn" id="btn-level-up">Upgrade</button>
       </div>
 
       <div class="workout-meta-row">
-        <div class="workout-sub tabular" id="dash-workout-sub">Sitzung 1 · ca. 2:00 Min.</div>
+        <div class="workout-sub tabular" id="dash-workout-sub">Session 1 · ~2:00 min</div>
         <button class="pill-info" id="btn-workout-info">Details</button>
-      </div>
-    </section>
-
-    <!-- Card 2: Daily Goal -->
-    <section class="card">
-      <div class="card-head">
-        <div class="card-head-left">
-          <div class="card-badge badge-goal">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>
-            </svg>
-          </div>
-          <span class="card-label">Aktuelles Ziel</span>
-        </div>
-        <button class="link-btn goal-color" id="btn-open-goal">Bearbeiten ›</button>
-      </div>
-      <div class="goal-headline">
-        <div class="goal-text" id="dash-goal-text">3 Workouts fällig</div>
-        <div class="goal-right-group">
-          <span class="goal-count tabular" id="dash-goal-count">0 / 3</span>
-          <button class="quick-log-btn" id="btn-quick-log" title="Absolvierte Einheit direkt abhaken">+1</button>
-        </div>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="dash-goal-bar"></div>
       </div>
     </section>
 
@@ -1787,7 +1986,9 @@
             <div class="stat-lbl">Beste Serie (Tage)</div>
           </div>
         </div>
-        <div class="setting-heading" style="margin-top:4px;">Aktivitäts-Heatmap (12 Wochen)</div>
+        <div class="setting-heading" id="lbl-badges-heading" style="margin-top:4px;">Mastery Badges</div>
+        <div class="badges-grid" id="badges-grid"></div>
+        <div class="setting-heading" id="lbl-heatmap-heading" style="margin-top:4px;">Activity Heatmap (12 Weeks)</div>
         <div class="heatmap-wrap">
           <div class="heatmap-grid" id="heatmap-grid"></div>
           <div class="heatmap-legend">
@@ -1816,23 +2017,31 @@
       </div>
       <div class="sheet-body">
         <div class="setting-section">
+          <div class="setting-heading" id="lbl-setting-lang">Language / Sprache</div>
+          <div class="pill-group" id="lang-profile-group" style="grid-template-columns: 1fr 1fr;">
+            <button class="pill-opt" data-lang="en">English (US)</button>
+            <button class="pill-opt" data-lang="de">Deutsch</button>
+          </div>
+        </div>
+
+        <div class="setting-section">
           <div class="setting-heading">Farbthema</div>
           <div class="theme-grid">
-            <button class="theme-btn" data-theme-choice="sage">
-              <span class="theme-dot" style="background: linear-gradient(135deg, #2A7B6F, #D96B52);"></span>
-              Nordic Sage
+            <button class="theme-btn" data-theme-choice="obsidian">
+              <span class="theme-dot" style="background: linear-gradient(135deg, #0D1115, #E07A3A);"></span>
+              Obsidian Ember
             </button>
-            <button class="theme-btn" data-theme-choice="ocean">
-              <span class="theme-dot" style="background: linear-gradient(135deg, #1D6F8A, #D48A3B);"></span>
-              Ozean-Ruhe
+            <button class="theme-btn" data-theme-choice="steel">
+              <span class="theme-dot" style="background: linear-gradient(135deg, #1E5C7B, #D96B38);"></span>
+              Steel &amp; Slate
             </button>
-            <button class="theme-btn" data-theme-choice="sunset">
-              <span class="theme-dot" style="background: linear-gradient(135deg, #C45A45, #5B8A72);"></span>
-              Abendsonne
+            <button class="theme-btn" data-theme-choice="pine">
+              <span class="theme-dot" style="background: linear-gradient(135deg, #0E1613, #2FA67E);"></span>
+              Nordic Pine
             </button>
-            <button class="theme-btn" data-theme-choice="night">
-              <span class="theme-dot" style="background: linear-gradient(135deg, #11161B, #38B2AC);"></span>
-              Nachtmodus
+            <button class="theme-btn" data-theme-choice="carbon" id="btn-theme-carbon">
+              <span class="theme-dot" style="background: linear-gradient(135deg, #0A0B0D, #D4AF37);"></span>
+              <span id="lbl-theme-carbon">24K Carbon</span>
             </button>
           </div>
         </div>
@@ -1974,7 +2183,9 @@
       <div class="ring-stage">
         <svg class="ring-svg" width="232" height="232" viewBox="0 0 232 232">
           <circle class="ring-bg" cx="116" cy="116" r="102"></circle>
-          <circle class="ring-fg" id="ring-fg" cx="116" cy="116" r="102" stroke-dasharray="640.88" stroke-dashoffset="0"></circle>
+          <circle class="sculpture-ring" id="sculp-ring-1" cx="116" cy="116" r="90" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.28"></circle>
+          <circle class="sculpture-ring" id="sculp-ring-2" cx="116" cy="116" r="82" fill="none" stroke="var(--primary)" stroke-width="1.2" opacity="0.18"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="116" cy="116" r="102" stroke-dasharray="640.88" stroke-dashoffset="0" style="filter: drop-shadow(0 0 6px var(--primary-glow));"></circle>
         </svg>
         <div class="organic-core" id="organic-core">
           <div class="phase-label" id="phase-label">Ankommen</div>
@@ -1992,8 +2203,11 @@
               <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.26" />
               <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.02" />
             </linearGradient>
-            <clipPath id="graph-clip">
-              <rect x="28" y="4" width="286" height="60" />
+            <clipPath id="graph-clip-past">
+              <rect x="28" y="4" width="68" height="60" />
+            </clipPath>
+            <clipPath id="graph-clip-future">
+              <rect x="96" y="4" width="218" height="60" />
             </clipPath>
           </defs>
           <line x1="28" y1="10" x2="314" y2="10" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
@@ -2002,10 +2216,16 @@
           <text x="0" y="13" font-size="8.5" font-weight="700" fill="var(--text-muted)">100%</text>
           <text x="4" y="37" font-size="8.5" font-weight="700" fill="var(--text-muted)">50%</text>
           <text x="8" y="61" font-size="8.5" font-weight="700" fill="var(--text-muted)">0%</text>
-          <g clip-path="url(#graph-clip)">
+          <g clip-path="url(#graph-clip-future)" opacity="0.42">
+            <g id="curve-track-future">
+              <path id="curve-area-future" d="" fill="url(#curve-grad)"></path>
+              <path id="curve-line-future" d="" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </g>
+          </g>
+          <g clip-path="url(#graph-clip-past)">
             <g id="curve-track-group">
               <path id="curve-area" d="" fill="url(#curve-grad)"></path>
-              <path id="curve-line" d="" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path id="curve-line" d="" fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px var(--primary-glow));"></path>
             </g>
           </g>
           <line id="curve-cursor" x1="96" y1="6" x2="96" y2="62" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="2 2"></line>
@@ -2173,20 +2393,216 @@
       };
 
       const THEME_META = {
-        sage: { bg: '#F6F7F5', c1: '#2A7B6F', c2: '#63A396' },
-        ocean: { bg: '#F2F6F9', c1: '#1D6F8A', c2: '#4FA3B8' },
-        sunset: { bg: '#FAF6F2', c1: '#C45A45', c2: '#E28B6B' },
-        night: { bg: '#11161B', c1: '#1E2D36', c2: '#38B2AC' }
+        obsidian: { bg: '#0D1115', c1: '#151B22', c2: '#E07A3A' },
+        steel: { bg: '#F1F4F8', c1: '#1E5C7B', c2: '#D96B38' },
+        pine: { bg: '#0E1613', c1: '#16221D', c2: '#2FA67E' },
+        carbon: { bg: '#0A0B0D', c1: '#14161A', c2: '#D4AF37' }
       };
 
-      const APP_VERSION = 15;
+      function normalizeTheme(val) {
+        if (THEME_META[val]) return val;
+        if (val === 'ocean') return 'steel';
+        if (val === 'sunset') return 'pine';
+        return 'obsidian';
+      }
+
+      /* =========================================================
+         1a. MULTILINGUAL I18N (DEFAULT: AMERICAN ENGLISH + GERMAN)
+         ========================================================= */
+      const I18N = {
+        en: {
+          kicker: 'Peak Vitality & Control',
+          kickerStealth: 'Focus Timer',
+          welcome: 'Ready to Train',
+          sub: 'Build control, stamina & peak power',
+          subStealth: 'Ready for your breathing session',
+          nextSession: 'Active Program',
+          nextSessionStealth: 'Next Session',
+          programsBtn: 'Programs ›',
+          editGoal: 'Edit Goal ›',
+          quickLog: '+1 Session',
+          todayShort: 'Today',
+          details: 'Details',
+          start: 'START',
+          dailyGoalDone: 'Daily target crushed!',
+          sessionsLeftOne: '1 session left',
+          sessionsLeftMany: '{n} sessions left',
+          buildPhase: 'Build Phase · Level {id}/10',
+          maintPhase: 'Maintenance · Rotation',
+          customPhase: 'Custom Protocol',
+          stealthPhase: 'Focus Track',
+          continuityTitle: 'Consistency & Milestones',
+          goalStreak: 'Goal Streak',
+          thisWeek: 'This Week',
+          activeDays: 'Active Days',
+          daysActive: 'days active',
+          nextTarget: 'Next: {n}',
+          jokerRule: '7d = 1 Joker',
+          jokerCount: '🛡 {n} Joker',
+          dailyActivity: 'Sessions per Day',
+          dailyActivityStealth: 'Focus Sessions / Day',
+          statsBtn: 'Stats ›',
+          todayLbl: 'Today',
+          unitOne: '1 session',
+          unitMany: '{n} sessions',
+          pause: 'Pause',
+          resume: 'Resume',
+          nextBtn: 'Skip',
+          remaining: 'Left',
+          nextUp: 'Next: {lbl} · {s}s',
+          lastPhase: 'Final phase of this session',
+          doneTitle: 'Session Complete!',
+          doneSub: 'Completed today: {done} of {goal} sessions.',
+          backOverview: 'Back to Dashboard',
+          backupNow: 'Save Backup to Files',
+          effortTitle: 'How did this session feel?',
+          effortEasy: 'Too Easy',
+          effortGood: 'Just Right',
+          effortHard: 'Intense',
+          trialUnlocked: 'Trial passed! Level {id} is now permanently unlocked.',
+          ranks: ['Foundation', 'Control', 'Stamina', 'Peak Power', 'Master'],
+          badgesHeading: 'Mastery Badges',
+          heatmapHeading: 'Activity Heatmap (12 Weeks)',
+          trialTag: 'Trial Run',
+          lockedHint: 'Locked · Tap for Trial Run',
+          carbonLocked: '24K Carbon 🔒',
+          carbonUnlocked: '24K Carbon',
+          onbKicker: 'Quick Calibration',
+          onbTitle: 'Where are you starting?',
+          onbSub: 'Pick your baseline — your starting level unlocks immediately, and higher levels unlock as you progress.',
+          onbFinish: 'Start Training Plan',
+          onbImport: 'Load Backup from Files…',
+          onbSkip: 'Skip',
+          levelTitles: {
+            1: 'Foundation 1 – Release & 50% Control',
+            2: 'Foundation 2 – Endurance & First Pulses',
+            3: 'Control 3 – 2-Stage Elevator (50/100)',
+            4: 'Control 4 – 4-Stage Elevator (25–100%)',
+            5: 'Stamina 5 – Smooth Wave Control',
+            6: 'Stamina 6 – 5-Stage Precision (20–100%)',
+            7: 'Peak 7 – Random Target Control (25–100%)',
+            8: 'Peak 8 – 10-Second Maximum Hold',
+            9: 'Master 9 – Random 5-Stage Precision',
+            10: 'Master 10 – Peak Vitality Routine'
+          },
+          levelTags: {
+            1: 'Active release + 8× 50% holds (zero straining)',
+            2: 'Release + 8× 6s (50%) + 5 quick pulses',
+            3: 'Staged climb: 50% → 100% → 50% → 0%',
+            4: 'Fine control: 25 → 50 → 75 → 100% & brake',
+            5: 'Fluid build (40→100%) & controlled release',
+            6: '5-tier precision: 20 → 40 → 60 → 80 → 100%',
+            7: 'Adaptive random targets (25/50/75/100%)',
+            8: '10× 10s full-power holds + 10 fast pulses',
+            9: 'Random 5-tier sequences + 12 fast pulses',
+            10: '2× 6 reps 4-stage elevator + 16 power pulses'
+          }
+        },
+        de: {
+          kicker: 'Manneskraft & Kontrolle',
+          kickerStealth: 'Fokus-Timer',
+          welcome: 'Bereit fürs Training',
+          sub: 'Kontrolle, Ausdauer & Spitzenkraft aufbauen',
+          subStealth: 'Bereit für Ihre Atem-Session',
+          nextSession: 'Aktives Programm',
+          nextSessionStealth: 'Nächste Session',
+          programsBtn: 'Programme ›',
+          editGoal: 'Ziel ändern ›',
+          quickLog: '+1 Einheit',
+          todayShort: 'Heute',
+          details: 'Details',
+          start: 'START',
+          dailyGoalDone: 'Tagesziel erreicht!',
+          sessionsLeftOne: 'Noch 1 Einheit fällig',
+          sessionsLeftMany: 'Noch {n} Einheiten fällig',
+          buildPhase: 'Aufbauphase · Stufe {id}/10',
+          maintPhase: 'Erhaltungsplan · Rotation',
+          customPhase: 'Eigene Übung',
+          stealthPhase: 'Fokus-Pfad',
+          continuityTitle: 'Kontinuität & Meilensteine',
+          goalStreak: 'Ziel-Serie',
+          thisWeek: 'Diese Woche',
+          activeDays: 'Aktive Tage',
+          daysActive: 'Tage aktiv',
+          nextTarget: 'Ziel: {n}',
+          jokerRule: '7T = 1 Joker',
+          jokerCount: '🛡 {n} Joker',
+          dailyActivity: 'Einheiten pro Tag',
+          dailyActivityStealth: 'Fokus-Einheiten / Tag',
+          statsBtn: 'Statistik ›',
+          todayLbl: 'Heute',
+          unitOne: '1 Einheit',
+          unitMany: '{n} Einheiten',
+          pause: 'Pause',
+          resume: 'Fortsetzen',
+          nextBtn: 'Weiter',
+          remaining: 'Restzeit',
+          nextUp: 'Nächste: {lbl} · {s}s',
+          lastPhase: 'Letzte Phase dieser Einheit',
+          doneTitle: 'Geschafft!',
+          doneSub: 'Heute absolviert: {done} von {goal} Einheiten.',
+          backOverview: 'Zurück zur Übersicht',
+          backupNow: 'Backup jetzt in „Dateien“ sichern',
+          effortTitle: 'Wie hat sich diese Einheit angefühlt?',
+          effortEasy: 'Zu leicht',
+          effortGood: 'Genau richtig',
+          effortHard: 'Anstrengend',
+          trialUnlocked: 'Probelauf bestanden! Stufe {id} ist jetzt dauerhaft freigeschaltet.',
+          ranks: ['Basis', 'Kontrolle', 'Ausdauer', 'Spitzenkraft', 'Master'],
+          badgesHeading: 'Meisterschafts-Abzeichen',
+          heatmapHeading: 'Aktivitäts-Heatmap (12 Wochen)',
+          trialTag: 'Probelauf',
+          lockedHint: 'Gesperrt · Tippen für Probelauf',
+          carbonLocked: '24K Carbon 🔒',
+          carbonUnlocked: '24K Carbon',
+          onbKicker: 'Kurze Einstufung',
+          onbTitle: 'Wo stehst du aktuell?',
+          onbSub: 'Wähle deinen Einstiegspunkt – dein Start-Level wird sofort freigeschaltet, höhere Stufen spielst du dir frei.',
+          onbFinish: 'Trainingsplan übernehmen',
+          onbImport: 'Backup aus Dateien laden…',
+          onbSkip: 'Überspringen',
+          levelTitles: null,
+          levelTags: null
+        }
+      };
+
+      function getLang() {
+        return appState.lang === 'de' ? 'de' : 'en';
+      }
+
+      function t(key, vars) {
+        const dict = I18N[getLang()] || I18N.en;
+        let str = dict[key] !== undefined ? dict[key] : (I18N.en[key] || key);
+        if (vars && typeof str === 'string') {
+          Object.keys(vars).forEach((k) => {
+            str = str.replace(new RegExp('\{' + k + '\}', 'g'), String(vars[k]));
+          });
+        }
+        return str;
+      }
+
+      function getLevelTitle(lvl) {
+        const dict = I18N[getLang()];
+        if (dict && dict.levelTitles && dict.levelTitles[lvl.id]) return dict.levelTitles[lvl.id];
+        return lvl.title;
+      }
+
+      function getLevelTagline(lvl) {
+        const dict = I18N[getLang()];
+        if (dict && dict.levelTags && dict.levelTags[lvl.id]) return dict.levelTags[lvl.id];
+        return lvl.tagline;
+      }
+
+      const APP_VERSION = 17;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
       const defaultState = {
         appVersion: APP_VERSION,
         updatedAt: 0,
-        theme: 'sage',
+        lang: 'en',
+        theme: 'obsidian',
+        unlockedLevelId: 4,
         discreet: false,
         stealthMinimal: false,
         dailyGoal: 3,
@@ -2249,6 +2665,9 @@
             effortStreak: parsed.effortStreak || { type: null, count: 0 }
           });
           merged.lightMode = normalizeLightMode(parsed.lightMode, parsed.flash);
+          merged.theme = normalizeTheme(parsed.theme);
+          if (!parsed.lang) merged.lang = 'en';
+          if (!parsed.unlockedLevelId) merged.unlockedLevelId = Math.max(4, Number(merged.selectedLevelId) || 4);
           if (merged.totalSessions > 0) merged.onboarded = true;
           if ((Number(parsed.appVersion) || 0) < APP_VERSION) {
             pendingUpdateRestorePrompt = true;
@@ -2442,6 +2861,69 @@
       }
 
       const MAINTENANCE_ROTATION_IDS = [4, 6, 5, 7, 8, 9];
+      let activeTrialLevelId = null;
+
+      function getUserRank() {
+        const lvl = appState.unlockedLevelId || 1;
+        const ranks = I18N[getLang()].ranks;
+        if (lvl >= 9) return ranks[4];
+        if (lvl >= 7) return ranks[3];
+        if (lvl >= 5) return ranks[2];
+        if (lvl >= 3) return ranks[1];
+        return ranks[0];
+      }
+
+      function getMasteryStars(lvlId, target) {
+        const done = appState.levelCompletions[String(lvlId)] || 0;
+        if (done >= (target || 10)) return 3;
+        if (done >= 6) return 2;
+        if (done >= 3) return 1;
+        return 0;
+      }
+
+      function renderBadgesGrid() {
+        const grid = document.getElementById('badges-grid');
+        if (!grid) return;
+        const activeDays = Object.keys(appState.history || {}).filter((k) => (appState.history[k] || 0) > 0).length;
+        const isDe = getLang() === 'de';
+        const badges = [
+          {
+            id: 'control',
+            earned: (appState.unlockedLevelId || 1) >= 4 || appState.totalSessions >= 5,
+            title: isDe ? 'Eisen-Kontrolle' : 'Iron Control',
+            desc: isDe ? 'Stufe 4 oder 5+ Sessions' : 'Level 4 or 5+ sessions',
+            svg: '<svg viewBox="0 0 36 36" fill="none"><polygon points="18,3 31,10 31,26 18,33 5,26 5,10" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><circle cx="18" cy="18" r="5" fill="currentColor"/></svg>'
+          },
+          {
+            id: 'stamina',
+            earned: appState.totalSessions >= 15,
+            title: isDe ? 'Ausdauer-Motor' : 'Stamina Engine',
+            desc: isDe ? '15+ Einheiten absolviert' : '15+ sessions completed',
+            svg: '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><polygon points="19,8 12,20 18,20 17,28 24,16 18,16" fill="currentColor"/></svg>'
+          },
+          {
+            id: 'peak',
+            earned: (appState.unlockedLevelId || 1) >= 7,
+            title: isDe ? 'Spitzenkraft' : 'Peak Power',
+            desc: isDe ? 'Stufe 7+ freigeschaltet' : 'Level 7+ unlocked',
+            svg: '<svg viewBox="0 0 36 36" fill="none"><path d="M18 4L30 28H6L18 4Z" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><circle cx="18" cy="20" r="3.5" fill="currentColor"/></svg>'
+          },
+          {
+            id: 'mastery',
+            earned: activeDays >= 30,
+            title: isDe ? '30-Tage-Meister' : '30-Day Mastery',
+            desc: isDe ? '30 aktive Tage gesamt' : '30 total active days',
+            svg: '<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.2" fill="var(--primary-tint)"/><path d="M12 18L16 22L24 14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          }
+        ];
+
+        grid.innerHTML = badges.map((b) =>
+          '<div class="badge-card' + (b.earned ? ' earned' : '') + '">' +
+          '<div class="badge-icon-wrap" style="color:var(--primary);">' + b.svg + '</div>' +
+          '<div><div class="badge-title">' + b.title + '</div><div class="badge-desc">' + b.desc + '</div></div>' +
+          '</div>'
+        ).join('');
+      }
 
       function getMaintenanceLevel() {
         const idx = (appState.maintenanceIndex || 0) % MAINTENANCE_ROTATION_IDS.length;
@@ -2475,7 +2957,13 @@
             tagline: (mapNames[cw.pattern] || 'Individuell') + ' · ' + cw.reps + '×' + cw.sets + (cw.pulses > 0 ? ' + ' + cw.pulses + ' Pulse' : '')
           }, cw);
         }
-        return LEVELS.find((l) => l.id === appState.selectedLevelId) || LEVELS[0];
+        const targetId = activeTrialLevelId || appState.selectedLevelId;
+        const baseLvl = LEVELS.find((l) => l.id === targetId) || LEVELS[0];
+        return Object.assign({}, baseLvl, {
+          title: getLevelTitle(baseLvl),
+          tagline: getLevelTagline(baseLvl),
+          isTrial: !!activeTrialLevelId
+        });
       }
 
       function getSparklineSVG(pattern) {
@@ -2857,8 +3345,14 @@
         } catch (e) {}
       }
 
+      function isCarbonUnlocked() {
+        const activeDays = Object.keys(appState.history || {}).filter((k) => (appState.history[k] || 0) > 0).length;
+        return (appState.unlockedLevelId || 1) >= 5 || activeDays >= 30 || appState.totalSessions >= 25;
+      }
+
       function applyTheme(themeKey) {
-        const valid = THEME_META[themeKey] ? themeKey : 'sage';
+        let valid = normalizeTheme(themeKey);
+        if (valid === 'carbon' && !isCarbonUnlocked()) valid = 'obsidian';
         appState.theme = valid;
         document.body.setAttribute('data-theme', valid);
         const metaEl = document.getElementById('meta-theme-color');
@@ -3223,22 +3717,52 @@
          ========================================================= */
       function updateDashboard() {
         const discreet = !!appState.discreet;
-        document.title = discreet ? 'Fokus Timer' : 'Kegel Trainer';
-        document.getElementById('hdr-kicker').textContent = discreet ? 'Fokus-Timer' : 'Beckenbodentraining';
-        document.getElementById('hdr-sub').textContent = discreet ? 'Bereit für Ihre Atem-Session' : 'Beginnen Sie Ihr Training';
-        document.getElementById('lbl-next-workout').textContent = discreet ? 'Nächste Session' : 'Nächstes Workout';
-        document.getElementById('lbl-daily-activity').textContent = discreet ? 'Fokus-Einheiten pro Tag' : 'Trainingseinheiten pro Tag';
+        const lang = getLang();
+        document.documentElement.lang = lang;
+
+        document.title = discreet ? 'Focus Timer' : (lang === 'de' ? 'Manneskraft & Kontrolle' : 'Peak Vitality');
+        document.getElementById('hdr-kicker').textContent = discreet ? t('kickerStealth') : t('kicker');
+        document.getElementById('hdr-title').textContent = t('welcome');
+        document.getElementById('hdr-sub').textContent = discreet ? t('subStealth') : t('sub');
+        document.getElementById('lbl-next-workout').textContent = discreet ? t('nextSessionStealth') : t('nextSession');
+        document.getElementById('btn-open-levels').textContent = t('programsBtn');
+        document.getElementById('btn-open-goal').textContent = t('editGoal');
+        document.getElementById('btn-quick-log').textContent = t('quickLog');
+        document.getElementById('lbl-today-short').textContent = t('todayShort');
+        document.getElementById('btn-workout-info').textContent = t('details');
+        document.getElementById('lbl-daily-activity').textContent = discreet ? t('dailyActivityStealth') : t('dailyActivity');
+        document.getElementById('btn-open-stats').textContent = t('statsBtn');
         document.getElementById('btn-discreet').classList.toggle('active', discreet);
         document.getElementById('btn-player-discreet').classList.toggle('active', discreet);
 
+        // Continuity labels
+        const contCardLabel = document.querySelector('#cont-box-streak').closest('.card').querySelector('.card-label');
+        if (contCardLabel) contCardLabel.textContent = t('continuityTitle');
+        document.querySelector('#cont-box-streak .streak-cap').textContent = t('goalStreak');
+        document.querySelector('#cont-box-week .streak-cap').textContent = t('thisWeek');
+        document.getElementById('cont-sub-week').textContent = t('daysActive');
+        document.querySelector('#cont-box-total .streak-cap').textContent = t('activeDays');
+
+        // Onboarding & Complete labels
+        document.querySelector('.onb-kicker').textContent = t('onbKicker');
+        document.querySelector('.onb-title').textContent = t('onbTitle');
+        document.querySelector('.onb-sub').textContent = t('onbSub');
+        document.getElementById('btn-onb-finish').textContent = t('onbFinish');
+        document.getElementById('btn-onb-import').textContent = t('onbImport');
+        document.getElementById('btn-onb-skip').textContent = t('onbSkip');
+        document.querySelector('.complete-title').textContent = t('doneTitle');
+        document.querySelector('.feedback-title').textContent = t('effortTitle');
+        document.getElementById('btn-complete-done').textContent = t('backOverview');
+        document.getElementById('btn-complete-backup').textContent = t('backupNow');
+
         const active = getActiveWorkout();
-        const durText = formatMinutes(estimateDurationSec(active)) + ' Min.';
+        const durText = formatMinutes(estimateDurationSec(active)) + (lang === 'de' ? ' Min.' : ' min');
         document.getElementById('dash-workout-title').textContent = discreet
-          ? (appState.selectedMode === 'custom' ? 'Eigener Rhythmus' : 'Fokus-Programm ' + active.id)
+          ? (appState.selectedMode === 'custom' ? 'Custom Rhythm' : 'Focus Program ' + active.id)
           : active.title;
         document.getElementById('dash-sparkline').innerHTML = getSparklineSVG(active.pattern || 'standard');
         document.getElementById('dash-workout-tagline').textContent = discreet
-          ? 'Atem- & Entspannungsfokus'
+          ? (lang === 'de' ? 'Atem- & Entspannungsfokus' : 'Breathing & Focus Rhythm')
           : active.tagline;
 
         const modeChip = document.getElementById('dash-mode-chip');
@@ -3249,62 +3773,72 @@
         const lvlUpBtn = document.getElementById('btn-level-up');
 
         if (appState.selectedMode === 'maintenance') {
-          modeChip.textContent = discreet ? 'Fokus-Rotation' : 'Erhaltungsplan · Rotation';
+          modeChip.textContent = discreet ? t('stealthPhase') : t('maintPhase');
           modeChip.className = 'mode-chip maintenance';
           progWrap.classList.add('hidden');
           lvlBanner.classList.add('hidden');
           document.getElementById('dash-workout-sub').textContent =
-            'Rotation ' + ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1) + '/' + MAINTENANCE_ROTATION_IDS.length + ' · ca. ' + durText;
+            'Rotation ' + ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1) + '/' + MAINTENANCE_ROTATION_IDS.length + ' · ~' + durText;
         } else if (appState.selectedMode === 'level') {
-          modeChip.textContent = discreet ? 'Fokus-Pfad' : 'Aufbauphase · Stufe ' + active.id + '/10';
+          modeChip.textContent = discreet ? t('stealthPhase') : t('buildPhase', { id: active.id });
           modeChip.className = 'mode-chip';
           const target = active.targetSessions || 10;
           const pctLvl = Math.min(100, Math.round((doneInLevel / target) * 100));
           progWrap.classList.remove('hidden');
           document.getElementById('dash-level-fill').style.width = pctLvl + '%';
-          document.getElementById('dash-level-progress-txt').textContent = doneInLevel + ' / ' + target + ' Sitzungen';
+          document.getElementById('dash-level-progress-txt').textContent = doneInLevel + ' / ' + target;
           document.getElementById('dash-workout-sub').textContent =
-            'Sitzung ' + (doneInLevel + 1) + ' · ca. ' + durText;
+            (lang === 'de' ? 'Sitzung ' : 'Session ') + (doneInLevel + 1) + ' · ~' + durText;
 
           if (doneInLevel >= target && active.id < LEVELS.length) {
-            const nextLvl = LEVELS.find((l) => l.id === active.id + 1);
             lvlBanner.classList.remove('hidden');
-            lvlUpBtn.textContent = 'Wechseln';
-            document.getElementById('level-up-text').textContent = discreet
-              ? 'Ziel erreicht – bereit für Fokus-Programm ' + nextLvl.id + '?'
-              : 'Bereit für ' + nextLvl.title.split('–')[0].trim() + '?';
+            lvlUpBtn.textContent = lang === 'de' ? 'Wechseln' : 'Level Up';
+            document.getElementById('level-up-text').textContent = lang === 'de'
+              ? 'Stufe gemeistert – bereit für Stufe ' + (active.id + 1) + '?'
+              : 'Level mastered — unlock Level ' + (active.id + 1) + '?';
           } else if (doneInLevel >= target && active.id === LEVELS.length) {
             lvlBanner.classList.remove('hidden');
-            lvlUpBtn.textContent = 'Starten';
-            document.getElementById('level-up-text').textContent = 'Aufbau abgeschlossen – in den Erhaltungsplan wechseln?';
+            lvlUpBtn.textContent = lang === 'de' ? 'Starten' : 'Switch';
+            document.getElementById('level-up-text').textContent = lang === 'de'
+              ? 'Aufbau abgeschlossen – in den Erhaltungsplan wechseln?'
+              : 'Build complete — switch to Maintenance Plan?';
           } else {
             lvlBanner.classList.add('hidden');
           }
         } else {
-          modeChip.textContent = 'Individuell';
+          modeChip.textContent = t('customPhase');
           modeChip.className = 'mode-chip';
           progWrap.classList.add('hidden');
           lvlBanner.classList.add('hidden');
-          document.getElementById('dash-workout-sub').textContent =
-            doneInLevel + '× absolviert · ca. ' + durText;
+          document.getElementById('dash-workout-sub').textContent = doneInLevel + '× · ~' + durText;
         }
 
+        // Hero Activity Ring & Rank
         const todayCount = appState.history[getTodayKey()] || 0;
         const goal = appState.dailyGoal;
         const remaining = Math.max(0, goal - todayCount);
-        const unit = discreet ? (remaining === 1 ? 'Session' : 'Sessions') : (remaining === 1 ? 'Workout' : 'Workouts');
-        document.getElementById('dash-goal-text').textContent =
-          remaining === 0 ? 'Tagesziel erreicht!' : remaining + ' ' + unit + ' fällig';
-        document.getElementById('dash-goal-count').textContent = todayCount + ' / ' + goal;
-        const pct = Math.min(100, Math.round((todayCount / Math.max(1, goal)) * 100));
-        const bar = document.getElementById('dash-goal-bar');
-        bar.style.width = pct + '%';
-        bar.classList.toggle('done', remaining === 0);
+        document.getElementById('dash-rank-pill').textContent = discreet ? 'Focus' : getUserRank();
+        document.getElementById('dash-goal-text').textContent = remaining === 0
+          ? t('dailyGoalDone')
+          : (remaining === 1 ? t('sessionsLeftOne') : t('sessionsLeftMany', { n: remaining }));
+        document.getElementById('dash-goal-count').textContent = todayCount + '/' + goal;
+        document.getElementById('dash-hero-sub').textContent =
+          (lang === 'de' ? 'Freigeschaltet: Stufe ' : 'Unlocked: Level ') + (appState.unlockedLevelId || 1) + '/10';
 
+        const heroCirc = 2 * Math.PI * 38;
+        const heroFrac = Math.min(1, todayCount / Math.max(1, goal));
+        const heroRingFg = document.getElementById('hero-ring-fg');
+        if (heroRingFg) {
+          heroRingFg.style.strokeDashoffset = (heroCirc * (1 - heroFrac)).toFixed(2);
+        }
+
+        // Continuity Tiles
         const streakInfo = getGoalStreakWithJokers();
         document.getElementById('cont-val-streak').textContent = streakInfo.streak;
         const jokerBadge = document.getElementById('cont-joker-badge');
-        jokerBadge.textContent = streakInfo.jokers > 0 ? ('🛡 ' + streakInfo.jokers + ' Joker') : '7T = 1 Joker';
+        jokerBadge.textContent = streakInfo.jokers > 0
+          ? t('jokerCount', { n: streakInfo.jokers })
+          : t('jokerRule');
         jokerBadge.classList.toggle('empty', streakInfo.jokers === 0);
         document.getElementById('cont-box-streak').classList.toggle('achieved', streakInfo.goalMetToday);
 
@@ -3314,7 +3848,7 @@
 
         const totalInfo = getTotalActiveDaysAndMilestone();
         document.getElementById('cont-val-total').textContent = totalInfo.activeDays;
-        document.getElementById('cont-sub-total').textContent = 'Ziel: ' + totalInfo.nextMilestone;
+        document.getElementById('cont-sub-total').textContent = t('nextTarget', { n: totalInfo.nextMilestone });
 
         renderWeekChart();
         renderNudgeBanners();
@@ -3454,7 +3988,10 @@
       }
 
       function renderLevelsSheet() {
-        document.getElementById('sheet-levels-title').textContent = appState.discreet ? 'Programm wählen' : 'Workout wählen';
+        const lang = getLang();
+        document.getElementById('sheet-levels-title').textContent = appState.discreet
+          ? (lang === 'de' ? 'Programm wählen' : 'Select Program')
+          : (lang === 'de' ? 'Trainingsprogramme' : 'Training Programs');
         const container = document.getElementById('panel-levels');
         container.innerHTML = '';
         const groups = [
@@ -3463,29 +4000,45 @@
           'Fortgeschritten (Präzision & Zufall)',
           'Experte (Kompakt-Performance)'
         ];
+        const groupEn = ['Foundation (50% Control)', 'Control (Elevator)', 'Stamina & Precision', 'Peak & Master'];
+        const maxUnlocked = Math.max(appState.unlockedLevelId || 1, appState.selectedLevelId || 1);
 
         groups.forEach((group, gIdx) => {
           const heading = document.createElement('div');
           heading.className = 'level-group-title';
-          heading.textContent = appState.discreet ? 'Stufe ' + (gIdx + 1) : group;
+          heading.textContent = appState.discreet
+            ? (lang === 'de' ? 'Stufe ' : 'Tier ') + (gIdx + 1)
+            : (lang === 'de' ? group : groupEn[gIdx]);
           container.appendChild(heading);
 
           LEVELS.filter((l) => l.group === group).forEach((lvl) => {
             const btn = document.createElement('button');
-            const isSelected = appState.selectedMode === 'level' && appState.selectedLevelId === lvl.id;
+            const isLocked = lvl.id > maxUnlocked;
+            const isSelected = !isLocked && appState.selectedMode === 'level' && appState.selectedLevelId === lvl.id;
             const doneCount = appState.levelCompletions[String(lvl.id)] || 0;
             const targetCount = lvl.targetSessions || 10;
-            btn.className = 'level-item' + (isSelected ? ' selected' : '');
+            const stars = getMasteryStars(lvl.id, targetCount);
+            const starStr = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+
+            btn.className = 'level-item' + (isSelected ? ' selected' : '') + (isLocked ? ' locked' : '');
             btn.innerHTML =
               '<div style="flex:1;min-width:0;">' +
-              '<div class="level-name">' + (appState.discreet ? 'Fokus-Programm ' + lvl.id : lvl.title) + '</div>' +
-              '<div class="level-desc">' + (appState.discreet ? 'Atem- & Intervall-Rhythmus' : lvl.tagline) + '</div>' +
+              '<div class="level-name">' + (isLocked ? '🔒 ' : '') + (appState.discreet ? 'Focus Program ' + lvl.id : getLevelTitle(lvl)) + '</div>' +
+              '<div class="level-desc">' + (isLocked ? t('lockedHint') : (appState.discreet ? 'Breathing & Interval Rhythm' : getLevelTagline(lvl))) + '</div>' +
+              (isLocked ? '<span class="trial-badge">' + t('trialTag') + '</span>' : '<div class="level-stars">' + starStr + '</div>') +
               '</div>' +
               '<div class="level-right-meta">' +
-              '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(lvl)) + ' Min.</span>' +
-              '<span class="level-sessions-tag tabular">' + doneCount + '/' + targetCount + ' Sitzungen</span>' +
+              '<span class="level-dur tabular">' + formatMinutes(estimateDurationSec(lvl)) + (lang === 'de' ? ' Min.' : ' min') + '</span>' +
+              '<span class="level-sessions-tag tabular">' + doneCount + '/' + targetCount + '</span>' +
               '</div>';
             btn.addEventListener('click', () => {
+              if (isLocked) {
+                activeTrialLevelId = lvl.id;
+                closeSheet('sheet-levels');
+                startWorkout();
+                return;
+              }
+              activeTrialLevelId = null;
               appState.selectedMode = 'level';
               appState.selectedLevelId = lvl.id;
               saveState();
@@ -3529,6 +4082,10 @@
       }
 
       function renderSettingsSheet() {
+        const curLang = getLang();
+        document.querySelectorAll('#lang-profile-group .pill-opt').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === curLang);
+        });
         document.querySelectorAll('.theme-btn').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.themeChoice === appState.theme);
         });
@@ -3548,6 +4105,11 @@
         resetStep = false;
         document.getElementById('btn-reset').textContent = 'Trainingsdaten zurücksetzen';
         document.getElementById('reset-msg').classList.add('hidden');
+        const carbonBtn = document.getElementById('btn-theme-carbon');
+        const carbonLbl = document.getElementById('lbl-theme-carbon');
+        const carbonOpen = isCarbonUnlocked();
+        if (carbonBtn) carbonBtn.classList.toggle('locked-theme', !carbonOpen);
+        if (carbonLbl) carbonLbl.textContent = carbonOpen ? t('carbonUnlocked') : t('carbonLocked');
       }
 
       function renderPreviewSheet() {
@@ -3600,6 +4162,24 @@
 
       let pendingFeedbackAction = null;
       function handleEffortFeedback(effort) {
+        if (activeTrialLevelId && (effort === 'good' || effort === 'easy')) {
+          if (activeTrialLevelId > (appState.unlockedLevelId || 1)) {
+            appState.unlockedLevelId = activeTrialLevelId;
+          }
+          appState.selectedMode = 'level';
+          appState.selectedLevelId = activeTrialLevelId;
+          const unlockedId = activeTrialLevelId;
+          activeTrialLevelId = null;
+          saveState();
+          updateDashboard();
+          document.querySelectorAll('.fb-btn').forEach((b) => b.classList.toggle('selected', b.dataset.effort === effort));
+          const adviceBox = document.getElementById('fb-advice-box');
+          adviceBox.classList.remove('hidden');
+          document.getElementById('btn-fb-action').classList.add('hidden');
+          document.getElementById('fb-advice-text').textContent = t('trialUnlocked', { id: unlockedId });
+          return;
+        }
+        activeTrialLevelId = null;
         document.querySelectorAll('.fb-btn').forEach((b) => {
           b.classList.toggle('selected', b.dataset.effort === effort);
         });
@@ -3738,6 +4318,9 @@
 
         document.getElementById('stat-avg-week').textContent = (sum28 / 28).toFixed(1).replace('.', ',');
         document.getElementById('stat-best-streak').textContent = getBestStreak(1);
+        document.getElementById('lbl-badges-heading').textContent = t('badgesHeading');
+        document.getElementById('lbl-heatmap-heading').textContent = t('heatmapHeading');
+        renderBadgesGrid();
 
         const w = getActiveWorkout();
         if (appState.discreet) {
@@ -3793,10 +4376,16 @@
 
         const lineEl = document.getElementById('curve-line');
         const areaEl = document.getElementById('curve-area');
+        const lineFut = document.getElementById('curve-line-future');
+        const areaFut = document.getElementById('curve-area-future');
         const trackGroup = document.getElementById('curve-track-group');
+        const trackFut = document.getElementById('curve-track-future');
         if (lineEl) lineEl.setAttribute('d', lineD.trim());
         if (areaEl) areaEl.setAttribute('d', areaD.trim());
+        if (lineFut) lineFut.setAttribute('d', lineD.trim());
+        if (areaFut) areaFut.setAttribute('d', areaD.trim());
         if (trackGroup) trackGroup.style.transform = 'translate3d(0px, 0px, 0px)';
+        if (trackFut) trackFut.style.transform = 'translate3d(0px, 0px, 0px)';
       }
 
       function getInterpolatedLevel(step, stepElapsed) {
@@ -3811,10 +4400,11 @@
 
       function updateGraphScroll(elapsedTotalMs, step, stepElapsed, activeColor) {
         const shiftPx = -(elapsedTotalMs / 1000) * GRAPH_PX_PER_SEC;
+        const shiftStr = 'translate3d(' + shiftPx.toFixed(2) + 'px, 0px, 0px)';
         const trackGroup = document.getElementById('curve-track-group');
-        if (trackGroup) {
-          trackGroup.style.transform = 'translate3d(' + shiftPx.toFixed(2) + 'px, 0px, 0px)';
-        }
+        const trackFut = document.getElementById('curve-track-future');
+        if (trackGroup) trackGroup.style.transform = shiftStr;
+        if (trackFut) trackFut.style.transform = shiftStr;
 
         const currentLvl = getInterpolatedLevel(step, stepElapsed);
         const dotEl = document.getElementById('curve-dot');
@@ -3915,6 +4505,12 @@
         const core = document.getElementById('organic-core');
         const coreClass = (step.type === 'setRest' || step.type === 'prep') ? 'rest' : step.type;
         core.className = 'organic-core phase-' + coreClass;
+        const sc1 = document.getElementById('sculp-ring-1');
+        const sc2 = document.getElementById('sculp-ring-2');
+        const scale1 = 1 - (step.level || 0) * 0.12;
+        const scale2 = 1 - (step.level || 0) * 0.18;
+        if (sc1) { sc1.style.transform = 'scale(' + scale1.toFixed(3) + ')'; sc1.setAttribute('stroke', color); }
+        if (sc2) { sc2.style.transform = 'scale(' + scale2.toFixed(3) + ')'; sc2.setAttribute('stroke', color); }
 
         const nextEl = document.getElementById('player-next-up');
         if (nextStep) {
@@ -4177,6 +4773,7 @@
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
         if (bgIntervalId !== null) { clearInterval(bgIntervalId); bgIntervalId = null; }
         useAudioClock = false;
+        activeTrialLevelId = null;
         releaseWakeLock();
         hideEdgeRails();
         stopWorkoutAudioTrack();
@@ -4203,6 +4800,8 @@
           dailyGoal: appState.dailyGoal,
           selectedMode: appState.selectedMode,
           selectedLevelId: appState.selectedLevelId,
+          unlockedLevelId: appState.unlockedLevelId,
+          lang: appState.lang,
           customWorkout: appState.customWorkout,
           maintenanceIndex: appState.maintenanceIndex,
           effortStreak: appState.effortStreak,
@@ -4271,6 +4870,8 @@
             if (data.dailyGoal) appState.dailyGoal = Number(data.dailyGoal);
             if (data.selectedMode) appState.selectedMode = data.selectedMode;
             if (data.selectedLevelId) appState.selectedLevelId = Number(data.selectedLevelId);
+            if (data.unlockedLevelId) appState.unlockedLevelId = Number(data.unlockedLevelId);
+            if (data.lang) appState.lang = data.lang;
             if (data.customWorkout) appState.customWorkout = Object.assign({}, appState.customWorkout, data.customWorkout);
             if (data.maintenanceIndex !== undefined) appState.maintenanceIndex = Number(data.maintenanceIndex) || 0;
             if (data.effortStreak) appState.effortStreak = data.effortStreak;
@@ -4433,6 +5034,14 @@
 
       function bindEvents() {
         document.getElementById('btn-start').addEventListener('click', startWorkout);
+        document.querySelectorAll('#lang-profile-group .pill-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.lang = btn.dataset.lang === 'de' ? 'de' : 'en';
+            saveState();
+            updateDashboard();
+            renderSettingsSheet();
+          });
+        });
         document.getElementById('btn-discreet').addEventListener('click', toggleDiscreetMode);
         document.getElementById('btn-player-discreet').addEventListener('click', toggleDiscreetMode);
 
@@ -4447,6 +5056,7 @@
           if (appState.selectedMode === 'level') {
             if (appState.selectedLevelId < LEVELS.length) {
               appState.selectedLevelId += 1;
+              appState.unlockedLevelId = Math.max(appState.unlockedLevelId || 1, appState.selectedLevelId);
             } else {
               appState.selectedMode = 'maintenance';
             }
@@ -4578,6 +5188,7 @@
           } else {
             appState.selectedMode = 'level';
             appState.selectedLevelId = Number(onbSelectedLevel) || 3;
+            appState.unlockedLevelId = Math.max(appState.unlockedLevelId || 1, appState.selectedLevelId);
           }
           appState.dailyGoal = onbSelectedGoal;
           closeOnboarding();
