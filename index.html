@@ -1592,6 +1592,73 @@
       flex-shrink: 0;
     }
 
+  
+    /* v20: Help Sheet & Version Footer */
+    .help-card {
+      background-color: var(--surface-soft);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .help-card h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.01em;
+    }
+
+    .help-card p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .help-list {
+      margin: 6px 0 0;
+      padding-left: 16px;
+      color: var(--text-muted);
+    }
+
+    .help-list li {
+      margin-bottom: 5px;
+    }
+
+    .help-list strong {
+      color: var(--text-main);
+    }
+
+    .help-trigger-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background-color: var(--primary-tint);
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .app-version-footer {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      opacity: 0.75;
+      padding: 10px 0 4px;
+      letter-spacing: 0.03em;
+    }
+
   </style>
 </head>
 <body data-theme="obsidian">
@@ -1660,7 +1727,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v19</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v20</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -2067,6 +2134,11 @@
         <button class="sheet-close" data-close="sheet-settings" aria-label="Close">×</button>
       </div>
       <div class="sheet-body">
+        <button class="help-trigger-btn" id="btn-open-help">
+          <span data-i18n="helpBtnLbl">Guide: Why Pelvic Floor Training?</span>
+          <span>›</span>
+        </button>
+
         <div class="setting-section">
           <div class="setting-heading" id="lbl-setting-lang" data-i18n="setLangHead">Language / Sprache</div>
           <div class="pill-group" id="lang-profile-group" style="grid-template-columns: 1fr 1fr;">
@@ -2197,7 +2269,21 @@
           <button class="btn-danger-full" id="btn-reset" data-i18n="setResetBtn">Reset Training Data</button>
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
+
+        <div class="app-version-footer tabular" id="app-version-footer">Version v20 · Offline PWA</div>
       </div>
+    </div>
+  </div>
+
+  <!-- Sheet: Help / Training Guide (v20) -->
+  <div class="sheet-backdrop" id="sheet-help">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle-area"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title" id="help-sheet-title">Training Guide</h3>
+        <button class="sheet-close" data-close="sheet-help" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-body" id="help-sheet-body"></div>
     </div>
   </div>
 
@@ -2470,7 +2556,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v19',
+          updateTitle: 'Updated to v20',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -2666,6 +2752,31 @@
           swChecking: 'Checking for updates…',
           swUpToDate: 'Cache is up to date.',
           swOfflineErr: 'Cannot update while offline.',
+          helpBtnLbl: 'Guide: Why Pelvic Floor Training?',
+          helpBtnStealth: 'Guide: Focus & Breathing',
+          helpTitle: 'Why Pelvic Floor Training?',
+          helpTitleStealth: 'Focus & Breathing Guide',
+          helpHtml:
+            '<div class="help-card"><h4>What is this app for?</h4>' +
+            '<p>The pelvic floor is a deep muscular sling at the base of your pelvis. Just like any other muscle group, targeted strength and fine motor control fade without training — and improve noticeably within 4–8 weeks of consistent practice.</p></div>' +
+            '<div class="help-card"><h4>Key Benefits for Men</h4>' +
+            '<ul class="help-list">' +
+            '<li><strong>Erectile Quality &amp; Stability:</strong> Stronger pelvic floor muscles support pelvic blood flow and help maintain firmness.</li>' +
+            '<li><strong>Control &amp; Stamina:</strong> Fine tension control (like the 4- and 5-stage elevator) improves neuromuscular control over arousal and timing.</li>' +
+            '<li><strong>Peak Intensity:</strong> Better muscle tone and explosive fast-twitch fibers support stronger contractions.</li>' +
+            '<li><strong>Bladder &amp; Prostate Health:</strong> Long-term continence, recovery, and pelvic circulation.</li>' +
+            '</ul></div>' +
+            '<div class="help-card"><h4>How to Train Effectively</h4>' +
+            '<ul class="help-list">' +
+            '<li><strong>Isolate the muscle:</strong> Lift gently inward and upward (as if stopping urine flow). Keep abs, glutes, and thighs relaxed.</li>' +
+            '<li><strong>Full release matters:</strong> Completely relaxing during rest phases is just as important as tension — avoid chronic tightness.</li>' +
+            '<li><strong>Consistency beats intensity:</strong> 2–3 short sessions (2–4 min) per day deliver far better results than occasional marathon workouts.</li>' +
+            '</ul></div>',
+          helpHtmlStealth:
+            '<div class="help-card"><h4>Focus &amp; Breathing</h4>' +
+            '<p>Short, structured interval sessions help regulate breathing, lower stress, and sharpen concentration throughout the day.</p></div>' +
+            '<div class="help-card"><h4>Recommended Rhythm</h4>' +
+            '<p>2–3 brief sessions per day (2–4 minutes each) are ideal for building a sustainable daily habit.</p></div>',
           setDataHead: 'Data',
           setRecalBtn: 'Recalibrate / Change Plan',
           setResetBtn: 'Reset Training Data',
@@ -2779,7 +2890,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v19 aktualisiert',
+          updateTitle: 'Auf v20 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -2975,6 +3086,31 @@
           swChecking: 'Suche nach Updates…',
           swUpToDate: 'Cache ist auf dem neuesten Stand.',
           swOfflineErr: 'Update im Offline-Modus nicht möglich.',
+          helpBtnLbl: 'Hilfe & Wirkung: Warum trainieren?',
+          helpBtnStealth: 'Anleitung: Atem- & Fokus-Timer',
+          helpTitle: 'Warum Beckenbodentraining?',
+          helpTitleStealth: 'Atem- & Fokus-Anleitung',
+          helpHtml:
+            '<div class="help-card"><h4>Wofür ist diese App da?</h4>' +
+            '<p>Der Beckenboden ist eine tiefe Muskelplatte am unteren Beckenrand. Wie jeder andere Muskel verliert er ohne Training an Spannkraft und Feinsteuerung – und reagiert bei regelmäßigem Training meist schon nach 4–8 Wochen spürbar.</p></div>' +
+            '<div class="help-card"><h4>Konkrete Vorteile für Männer</h4>' +
+            '<ul class="help-list">' +
+            '<li><strong>Erektionsqualität &amp; Stabilität:</strong> Eine kräftige Beckenbodenmuskulatur unterstützt die Durchblutung und hilft, die Festigkeit stabil zu halten.</li>' +
+            '<li><strong>Kontrolle &amp; Ausdauer:</strong> Gezielte Feindosierung (z. B. im 4- und 5-Stufen-Fahrstuhl) verbessert die neuromuskuläre Kontrolle über Erregung und Timing.</li>' +
+            '<li><strong>Intensität:</strong> Trainierte Muskulatur und Schnellkraft-Impulse sorgen für kräftigere Kontraktionen.</li>' +
+            '<li><strong>Blase &amp; Prostata:</strong> Langfristige Kontinenz, gute Beckendurchblutung und aktive Gesundheitsvorsorge.</li>' +
+            '</ul></div>' +
+            '<div class="help-card"><h4>So trainierst du richtig</h4>' +
+            '<ul class="help-list">' +
+            '<li><strong>Sauber isolieren:</strong> Sanft nach innen-oben anheben (als würdest du den Urinstrahl anhalten). Bauch, Po und Oberschenkel bleiben locker.</li>' +
+            '<li><strong>Vollständig lösen:</strong> Das bewusste Entspannen in den Pausen ist genauso wichtig wie die Anspannung, um Verspannungen zu vermeiden.</li>' +
+            '<li><strong>Regelmäßigkeit schlägt Länge:</strong> 2–3 kurze Einheiten (2–4 Min.) pro Tag bringen deutlich mehr als seltene, lange Sitzungen.</li>' +
+            '</ul></div>',
+          helpHtmlStealth:
+            '<div class="help-card"><h4>Atem- &amp; Fokus-Training</h4>' +
+            '<p>Kurze, strukturierte Intervall-Einheiten helfen dabei, den Atem zu beruhigen, Stress abzubauen und die Konzentration im Alltag zu schärfen.</p></div>' +
+            '<div class="help-card"><h4>Empfohlener Rhythmus</h4>' +
+            '<p>2–3 kompakte Einheiten pro Tag (je 2–4 Minuten) reichen aus, um eine stabile Routine aufzubauen.</p></div>',
           setDataHead: 'Daten',
           setRecalBtn: 'Einstufung / Trainingsplan neu wählen',
           setResetBtn: 'Trainingsdaten zurücksetzen',
@@ -3095,7 +3231,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 19;
+      const APP_VERSION = 20;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -4614,6 +4750,16 @@
         const carbonOpen = isCarbonUnlocked();
         if (carbonBtn) carbonBtn.classList.toggle('locked-theme', !carbonOpen);
         if (carbonLbl) carbonLbl.textContent = carbonOpen ? t('carbonUnlocked') : t('carbonLocked');
+        const helpBtnSpan = document.querySelector('#btn-open-help span');
+        if (helpBtnSpan) helpBtnSpan.textContent = appState.discreet ? t('helpBtnStealth') : t('helpBtnLbl');
+        const verEl = document.getElementById('app-version-footer');
+        if (verEl) verEl.textContent = 'Version v' + APP_VERSION + ' · Offline PWA';
+      }
+
+      function renderHelpSheet() {
+        const discreet = !!appState.discreet;
+        document.getElementById('help-sheet-title').textContent = discreet ? t('helpTitleStealth') : t('helpTitle');
+        document.getElementById('help-sheet-body').innerHTML = discreet ? t('helpHtmlStealth') : t('helpHtml');
       }
 
       function renderPreviewSheet() {
@@ -5315,8 +5461,7 @@
           }
         }, null, 2);
 
-        const dateStr = getTodayKey();
-        const fileName = 'fokus-timer-backup-' + dateStr + '.json';
+        const fileName = 'focus-timer-backup.json';
 
         try {
           const file = new File([payload], fileName, { type: 'application/json' });
@@ -5595,6 +5740,12 @@
         document.getElementById('btn-settings').addEventListener('click', () => {
           renderSettingsSheet();
           openSheet('sheet-settings');
+        });
+
+        document.getElementById('btn-open-help').addEventListener('click', () => {
+          closeSheet('sheet-settings');
+          renderHelpSheet();
+          openSheet('sheet-help');
         });
 
         document.querySelectorAll('[data-close]').forEach((btn) => {
