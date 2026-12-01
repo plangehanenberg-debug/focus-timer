@@ -2357,8 +2357,8 @@
     .theme-teams .chat-voice-play { background-color: rgba(91, 95, 199, 0.16); color: #5B5FC7; }
     .chat-voice-play.pulse-hit { background-color: #E86A42 !important; color: #FFFFFF !important; transform: scale(1.1); }
 
-    .chat-wave-bars { flex: 1; height: 28px; display: flex; align-items: center; gap: 2.5px; }
-    .chat-wave-bar { flex: 1; border-radius: 999px; background-color: rgba(17, 27, 33, 0.22); transition: background-color 0.16s ease; }
+    .chat-wave-bars { flex: 1; height: 26px; display: flex; align-items: center; gap: 3px; }
+    .chat-wave-bar { flex: 1; border-radius: 999px; background-color: rgba(17, 27, 33, 0.20); transition: height 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease; will-change: height; }
     .chat-wave-bar.lit { background-color: #00A884; }
     .theme-teams .chat-wave-bar.lit { background-color: #5B5FC7; }
 
@@ -2520,7 +2520,7 @@
     }
 
     /* v28: Real Photos in Stealth-Instagram & Native WhatsApp / MS Teams Polish */
-    .feed-story-inner img, .feed-avatar img {
+    .feed-story-inner img, .feed-avatar img, .stealth-top-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -2923,6 +2923,203 @@
       }
     }
 
+
+    /* v31: Unified Stealth Controls, Fake Chat List, Stealth Effort Bar & Undo Nudge */
+    .skin-feed .stealth-back-btn { display: inline-flex; }
+
+    .stealth-play-trigger {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.10);
+      background-color: rgba(0, 0, 0, 0.05);
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stealth-play-trigger.running {
+      background-color: rgba(0, 168, 68, 0.14);
+      border-color: rgba(0, 168, 68, 0.45);
+      color: #00A844;
+    }
+
+    .stealth-play-trigger.paused {
+      background-color: rgba(232, 106, 66, 0.14);
+      border-color: rgba(232, 106, 66, 0.45);
+      color: #E86A42;
+    }
+
+    /* Fake Chat / Overview Drawer when tapping Back-Chevron in Stealth */
+    .stealth-fake-list {
+      position: absolute;
+      inset: 0;
+      top: calc(55px + env(safe-area-inset-top));
+      z-index: 126;
+      background-color: #FFFFFF;
+      color: #111315;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 8px 14px 24px;
+    }
+
+    .fake-list-search {
+      background-color: #F2F3F5;
+      color: #6B7280;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .fake-list-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 6px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+    }
+
+    .fake-list-av {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .fake-list-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .fake-list-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+    }
+
+    .fake-list-name {
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .fake-list-time {
+      font-size: 11px;
+      color: #6B7280;
+    }
+
+    .fake-list-msg {
+      font-size: 12.5px;
+      color: #6B7280;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Compact Stealth Effort Bar after Session Completion */
+    .stealth-effort-bar {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 12px;
+      background-color: #F8F9FA;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      z-index: 125;
+      flex-shrink: 0;
+    }
+
+    .stealth-effort-btns {
+      display: inline-flex;
+      gap: 5px;
+    }
+
+    .stealth-eff-btn {
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background-color: #FFFFFF;
+      color: inherit;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+
+    .stealth-eff-btn.selected {
+      background-color: #2FA67E;
+      border-color: #2FA67E;
+      color: #FFFFFF;
+    }
+
+    .stealth-text-input {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      padding: 0 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+      margin-top: 4px;
+    }
+
+    .stealth-inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .stealth-play-trigger {
+        border-color: rgba(255, 255, 255, 0.14);
+        background-color: rgba(255, 255, 255, 0.08);
+      }
+      .stealth-fake-list {
+        background-color: #11161B;
+        color: #E9EDEF;
+      }
+      .fake-list-search {
+        background-color: #1F2C34;
+        color: #8696A0;
+      }
+      .fake-list-row {
+        border-bottom-color: rgba(255, 255, 255, 0.07);
+      }
+      .fake-list-time, .fake-list-msg {
+        color: #8696A0;
+      }
+      .stealth-effort-bar {
+        background-color: #1B222A;
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+        color: #E9EDEF;
+      }
+      .stealth-eff-btn {
+        background-color: #26303A;
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+    }
+
   </style>
 </head>
 <body data-theme="obsidian">
@@ -2991,7 +3188,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v29</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v31</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3009,6 +3206,17 @@
       <div class="nudge-actions">
         <button class="nudge-btn" id="btn-quick-backup" data-i18n="backupRemBtn">Save</button>
         <button class="nudge-close" id="btn-dismiss-backup" aria-label="Later">×</button>
+      </div>
+    </div>
+
+    <!-- v31: Quick-Log Undo Toast Banner -->
+    <div class="nudge-banner hidden" id="quick-undo-banner">
+      <div>
+        <strong id="quick-undo-title">+1 Session logged</strong>
+        <span id="quick-undo-sub">Tap Undo to revert</span>
+      </div>
+      <div class="nudge-actions">
+        <button class="nudge-btn" id="btn-quick-undo">Undo</button>
       </div>
     </div>
 
@@ -3135,9 +3343,10 @@
         <h3 class="sheet-title" id="sheet-levels-title">Training Programs</h3>
         <button class="sheet-close" data-close="sheet-levels" aria-label="Close">×</button>
       </div>
-      <div class="tabs" style="grid-template-columns: 1fr 1fr 1fr;">
-        <button class="tab-btn active" id="tab-levels" data-i18n="tabBuild">Build (1–10)</button>
-        <button class="tab-btn" id="tab-maintenance" data-i18n="tabMaint">Maintenance</button>
+      <div class="tabs" style="grid-template-columns: repeat(4, 1fr);">
+        <button class="tab-btn active" id="tab-levels" data-i18n="tabBuild">Build</button>
+        <button class="tab-btn" id="tab-maintenance" data-i18n="tabMaint">Maintain</button>
+        <button class="tab-btn" id="tab-release" data-i18n="tabRelease">Release</button>
         <button class="tab-btn" id="tab-custom" data-i18n="tabCustom">Custom</button>
       </div>
       <div class="sheet-body">
@@ -3162,6 +3371,16 @@
           </div>
           <button class="btn-primary-full" id="btn-activate-maintenance" data-i18n="maintActivateBtn">Start / Apply Maintenance Plan</button>
           <button class="btn-secondary-full" id="btn-skip-rotation" data-i18n="maintSkipBtn">Switch to Next Rotation Profile</button>
+        </div>
+        <div id="panel-release" class="hidden">
+          <div class="maintenance-card-banner" style="background-color:var(--phase-rest-bg);color:var(--phase-rest);" data-i18n-html="releaseBannerHtml">
+            <strong>2-Minute Pelvic Floor Release (Downtraining)</strong><br>
+            Pure diaphragmatic breathing &amp; conscious release with zero contraction — ideal after intense sets or to prevent chronic pelvic floor tension.
+          </div>
+          <div class="info-note" style="margin-bottom:14px;" data-i18n="releaseSeqNote">
+            Sequence: 6 cycles of 10s deep belly inhale &amp; release + 10s calm exhale (~2:00 min).
+          </div>
+          <button class="btn-primary-full" id="btn-start-release" data-i18n="releaseStartBtn">Start 2-Min Release Now</button>
         </div>
         <div id="panel-custom" class="hidden">
           <div class="preset-row">
@@ -3443,6 +3662,16 @@
             <button class="pill-opt" data-skin="reader" data-i18n="skinReader">Reader</button>
           </div>
           <div class="info-note" id="stealth-skin-legend" style="margin-top:0;margin-bottom:10px;"></div>
+          <div class="stealth-inputs-grid">
+            <div>
+              <div class="control-sub" data-i18n="setWaNameLbl">Messenger Contact</div>
+              <input type="text" class="stealth-text-input" id="inp-stealth-wa-name" maxlength="24" placeholder="Alex M." />
+            </div>
+            <div>
+              <div class="control-sub" data-i18n="setTeamsNameLbl">Team Chat Title</div>
+              <input type="text" class="stealth-text-input" id="inp-stealth-teams-name" maxlength="24" placeholder="Project Sync" />
+            </div>
+          </div>
           <div class="control-row">
             <div>
               <div class="control-label" data-i18n="setStealthLaunchLbl">Start Directly in Stealth</div>
@@ -3457,8 +3686,9 @@
 
         <div class="setting-section">
           <div class="setting-heading" data-i18n="setSignalsHead">Audio &amp; Light Elevator</div>
-          <div class="pill-group" id="sound-profile-group">
+          <div class="pill-group" id="sound-profile-group" style="grid-template-columns: repeat(4, 1fr);">
             <button class="pill-opt" data-sound="soft" data-i18n="soundSoft">Soft</button>
+            <button class="pill-opt" data-sound="warm" data-i18n="soundWarm">Warm</button>
             <button class="pill-opt" data-sound="clear" data-i18n="soundClear">Clear</button>
             <button class="pill-opt" data-sound="off" data-i18n="soundOff">Mute</button>
           </div>
@@ -3523,6 +3753,12 @@
         </div>
 
         <div class="setting-section">
+          <div class="setting-heading" data-i18n="setReminderHead">Daily Reminders (iOS Calendar)</div>
+          <div class="control-sub" style="margin-bottom:8px;" data-i18n="setReminderSub">Export discreet daily calendar alerts (.ics) for 09:00, 14:00 &amp; 19:00.</div>
+          <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-ics" data-i18n="setExportIcsBtn">Add Calendar Reminders (.ics)…</button>
+        </div>
+
+        <div class="setting-section">
           <div class="setting-heading" data-i18n="setPwaHead">Offline Mode (PWA)</div>
           <div class="pwa-row">
             <div class="pwa-badge">
@@ -3542,7 +3778,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v29 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v31 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -3565,8 +3801,8 @@
       <div class="stealth-progress-hairline-fill" id="stealth-progress-fill"></div>
     </div>
 
-    <!-- Adaptive Native Top Bar (Double-tap header or tap back chevron to exit Stealth) -->
-    <div class="stealth-topbar" id="stealth-topbar" title="Double-tap to exit Stealth">
+    <!-- Adaptive Native Top Bar (Unified: Top-Left Back = Fake List, Double-Tap Header = Exit Stealth, Top-Right = Play/Pause & Long-Press Reset) -->
+    <div class="stealth-topbar" id="stealth-topbar" title="Double-tap header to exit Stealth">
       <div class="stealth-topbar-left">
         <button class="stealth-back-btn" id="btn-stealth-exit" aria-label="Back">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -3582,12 +3818,23 @@
         </div>
       </div>
       <div class="stealth-topbar-right" id="stealth-topbar-right">
-        <button class="stealth-chrome-icon" id="btn-stealth-right-1" aria-label="Action">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-        </button>
+        <button class="stealth-play-trigger" id="btn-stealth-master-play" aria-label="Start / Pause (Hold to Reset)">▶</button>
         <button class="stealth-chrome-icon" id="btn-stealth-right-2" aria-label="More">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
         </button>
+      </div>
+    </div>
+
+    <!-- Fake Chat / Overview List (Opens on Top-Left Back tap so accidental taps never expose Vorn) -->
+    <div class="stealth-fake-list hidden" id="stealth-fake-list"></div>
+
+    <!-- Discreet Post-Session Effort Bar inside Stealth Mode -->
+    <div class="stealth-effort-bar hidden" id="stealth-effort-bar">
+      <span id="stealth-effort-lbl">Gespeichert ✓</span>
+      <div class="stealth-effort-btns">
+        <button class="stealth-eff-btn" data-stealth-effort="easy" id="seff-easy">Leicht</button>
+        <button class="stealth-eff-btn" data-stealth-effort="good" id="seff-good">Passt</button>
+        <button class="stealth-eff-btn" data-stealth-effort="hard" id="seff-hard">Intensiv</button>
       </div>
     </div>
 
@@ -3810,9 +4057,18 @@
 
           <div class="feed-media feed-photo-tap">
             <img src="https://picsum.photos/id/1067/800/680" alt="Urban architecture at dusk" loading="lazy" onerror="window.fallbackStealthImg(this, 1067)" />
+            <span class="feed-carousel-pill tabular">1/5</span>
             <div class="feed-dbl-heart">
               <svg width="74" height="74" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </div>
+          </div>
+
+          <div class="feed-dots">
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
           </div>
 
           <div class="feed-actions">
@@ -3854,9 +4110,18 @@
 
           <div class="feed-media feed-photo-tap">
             <img src="https://picsum.photos/id/1018/800/680" alt="Highland ridge in soft mist" loading="lazy" onerror="window.fallbackStealthImg(this, 1018)" />
+            <span class="feed-carousel-pill tabular">1/5</span>
             <div class="feed-dbl-heart">
               <svg width="74" height="74" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </div>
+          </div>
+
+          <div class="feed-dots">
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
+            <span class="feed-dot"></span>
           </div>
 
           <div class="feed-actions">
@@ -4253,7 +4518,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v29',
+          updateTitle: 'Updated to v31',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -4423,7 +4688,19 @@
           setStealthLaunchLbl: 'Start Directly in Stealth',
           setStealthLaunchSub: 'Opens the camouflage view immediately on app launch',
           setSignalsHead: 'Audio & Light Elevator',
+          tabRelease: 'Release',
+          releaseBannerHtml: '<strong>2-Minute Pelvic Floor Release (Downtraining)</strong><br>Pure diaphragmatic breathing &amp; conscious release with zero contraction — ideal after intense sets or to prevent chronic pelvic floor tension.',
+          releaseSeqNote: 'Sequence: 6 cycles of 10s deep belly inhale &amp; release + 10s calm exhale (~2:00 min).',
+          releaseStartBtn: 'Start 2-Min Release Now',
+          releaseTitle: '2-Min Release & Downtraining',
+          releaseTagline: '6× 10s deep belly release + 10s calm exhale',
+          setWaNameLbl: 'Messenger Contact',
+          setTeamsNameLbl: 'Team Chat Title',
+          setReminderHead: 'Daily Reminders (iOS Calendar)',
+          setReminderSub: 'Export discreet daily calendar alerts (.ics) for 09:00, 14:00 &amp; 19:00.',
+          setExportIcsBtn: 'Add Calendar Reminders (.ics)…',
           soundSoft: 'Soft',
+          soundWarm: 'Warm',
           soundClear: 'Clear',
           soundOff: 'Mute',
           setVolumeLbl: 'Volume',
@@ -4592,7 +4869,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v29 aktualisiert',
+          updateTitle: 'Auf v31 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -4762,7 +5039,19 @@
           setStealthLaunchLbl: 'Direkt im Stealth-Modus starten',
           setStealthLaunchSub: 'Öffnet beim App-Start sofort die gewählte Tarn-Ansicht',
           setSignalsHead: 'Signale & Licht-Fahrstuhl',
+          tabRelease: 'Lösen',
+          releaseBannerHtml: '<strong>2-Minuten-Entspannung (Downtraining)</strong><br>Reine Bauchatmung &amp; bewusstes Loslassen ohne Anspannung – ideal nach intensiven Sätzen oder zum Vorbeugen von Beckenboden-Verspannungen.',
+          releaseSeqNote: 'Ablauf: 6 Durchgänge à 10s tief in den Bauch einatmen &amp; lösen + 10s ruhig ausatmen (ca. 2:00 Min.).',
+          releaseStartBtn: '2-Min.-Entspannung jetzt starten',
+          releaseTitle: '2-Min. Lösen & Entspannung',
+          releaseTagline: '6× 10s tiefes Lösen + 10s ruhiges Ausatmen',
+          setWaNameLbl: 'Messenger-Kontakt',
+          setTeamsNameLbl: 'Team-Chat-Titel',
+          setReminderHead: 'Tägliche Erinnerungen (iOS Kalender)',
+          setReminderSub: 'Exportiert unauffällige tägliche Kalender-Erinnerungen (.ics) für 09:00, 14:00 &amp; 19:00 Uhr.',
+          setExportIcsBtn: 'Kalender-Erinnerungen (.ics) laden…',
           soundSoft: 'Sanft',
+          soundWarm: 'Warm',
           soundClear: 'Klar',
           soundOff: 'Stumm',
           setVolumeLbl: 'Lautstärke',
@@ -4938,7 +5227,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 29;
+      const APP_VERSION = 31;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -4951,6 +5240,8 @@
         discreet: false,
         stealthSkin: 'chart',
         stealthOnLaunch: false,
+        stealthWaName: 'Alex M.',
+        stealthTeamsName: '',
         dailyGoal: 3,
         selectedMode: 'level',
         selectedLevelId: 4,
@@ -5276,6 +5567,24 @@
       }
 
       function getActiveWorkout() {
+        if (appState.selectedMode === 'release') {
+          return {
+            id: 'release',
+            isRelease: true,
+            title: t('releaseTitle'),
+            tagline: t('releaseTagline'),
+            pattern: 'soft',
+            downSec: 0,
+            contractSec: 10,
+            restSec: 10,
+            reps: 6,
+            sets: 1,
+            setRestSec: 0,
+            pulses: 0,
+            pulseSec: 1.0,
+            isPureRelease: true
+          };
+        }
         if (appState.selectedMode === 'maintenance') {
           const base = getMaintenanceLevel();
           const locTitle = getLevelTitle(base);
@@ -5369,7 +5678,24 @@
               : t('pRepMeta', { r: r, reps: w.reps });
             const totalHoldMs = w.contractSec * 1000;
 
-            if (pattern === 'soft') {
+            if (w.isPureRelease) {
+              steps.push({
+                type: 'prep', level: 0, ramp: false,
+                coreBadge: t('pArriveBadge'),
+                label: t('pArriveLbl'), stealthLabel: t('pArriveStealth'),
+                cue: t('pArriveCue'),
+                stealthCue: t('pArriveStealthCue'),
+                durationMs: totalHoldMs, meta: meta
+              });
+              steps.push({
+                type: 'rest', level: 0, ramp: false,
+                coreBadge: t('pRestBadge'),
+                label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
+                cue: t('pRestCue'),
+                stealthCue: t('pRestStealthCue'),
+                durationMs: w.restSec * 1000, meta: meta
+              });
+            } else if (pattern === 'soft') {
               steps.push({
                 type: 'soft', level: 0.5, ramp: false,
                 coreBadge: t('pSoftBadge'),
@@ -5411,7 +5737,7 @@
               });
               if (brakeMs > 0) {
                 steps.push({
-                  type: 'soft', level: 0.5, ramp: false,
+                  type: 'brake', level: 0.5, ramp: false,
                   coreBadge: t('pBrakeBadge'),
                   label: '50 %', stealthLabel: t('pBrakeStealth'),
                   cue: t('pBrakeCue'),
@@ -5458,7 +5784,7 @@
               const restMs = Math.max(2000, (w.restSec * 1000) - Math.min(downStepMs, (w.restSec * 1000) - 2000));
               if (downStepMs > 0) {
                 steps.push({
-                  type: 'soft',
+                  type: 'brake',
                   level: midDown / 100,
                   ramp: false,
                   coreBadge: t('pBrakeBadge'),
@@ -5792,35 +6118,54 @@
         }
       }
 
-      function mixCueIntoBuffer(buf, sr, startSec, type, levelFrac, isClear) {
+      function mixWarmBellNote(buf, sr, startSec, freq, durSec, gainAmp) {
+        mixNoteIntoBuffer(buf, sr, startSec, freq, durSec, 'sine', gainAmp);
+        mixNoteIntoBuffer(buf, sr, startSec, freq * 2.0, durSec * 0.55, 'sine', gainAmp * 0.26);
+        mixNoteIntoBuffer(buf, sr, startSec, freq * 3.0, durSec * 0.30, 'sine', gainAmp * 0.10);
+      }
+
+      function mixCueIntoBuffer(buf, sr, startSec, type, levelFrac, profile) {
+        const isClear = profile === 'clear';
+        const isWarm = profile === 'warm';
         const wave = isClear ? 'triangle' : 'sine';
+        const playNote = (tSec, f, dSec, g) => {
+          if (isWarm) mixWarmBellNote(buf, sr, tSec, f, dSec, g);
+          else mixNoteIntoBuffer(buf, sr, tSec, f, dSec, wave, g);
+        };
+
         if (type === 'tick') {
-          mixNoteIntoBuffer(buf, sr, startSec, isClear ? 660 : 520, 0.06, 'sine', 0.26);
+          mixNoteIntoBuffer(buf, sr, startSec, isClear ? 660 : (isWarm ? 480 : 520), 0.06, 'sine', 0.24);
         } else if (type === 'soft' || type === 'contract') {
-          const baseFreq = 330 + (levelFrac || 0.5) * 260;
-          mixNoteIntoBuffer(buf, sr, startSec, baseFreq, 0.18, wave, 0.52);
+          const baseFreq = (isWarm ? 293.66 : 330) + (levelFrac || 0.5) * 260;
+          playNote(startSec, baseFreq, isWarm ? 0.28 : 0.18, 0.50);
           if ((levelFrac || 0) >= 0.75) {
-            mixNoteIntoBuffer(buf, sr, startSec + 0.09, baseFreq * 1.25, 0.24, wave, 0.50);
+            playNote(startSec + 0.09, baseFreq * 1.25, isWarm ? 0.34 : 0.24, 0.48);
           }
+        } else if (type === 'brake') {
+          // Distinct downward-gliding 2-step cue so controlled descent (e.g. 100% -> 50%) is immediately recognizable blind
+          const hiFreq = isWarm ? 493.88 : 523.25;
+          const loFreq = isWarm ? 392.00 : 415.30;
+          playNote(startSec, hiFreq, 0.14, 0.46);
+          playNote(startSec + 0.10, loFreq, 0.24, 0.48);
         } else if (type === 'rest') {
-          mixNoteIntoBuffer(buf, sr, startSec, isClear ? 440 : 392, 0.20, wave, 0.48);
-          mixNoteIntoBuffer(buf, sr, startSec + 0.10, isClear ? 349.23 : 329.63, 0.28, wave, 0.48);
+          playNote(startSec, isClear ? 440 : 392, 0.20, 0.46);
+          playNote(startSec + 0.10, isClear ? 349.23 : 329.63, 0.28, 0.46);
         } else if (type === 'setRest') {
           // Distinct warm 3-note descending cadence for set transitions
-          mixNoteIntoBuffer(buf, sr, startSec, isClear ? 587.33 : 523.25, 0.18, 'sine', 0.44);
-          mixNoteIntoBuffer(buf, sr, startSec + 0.13, isClear ? 440.0 : 392.0, 0.20, 'sine', 0.44);
-          mixNoteIntoBuffer(buf, sr, startSec + 0.26, isClear ? 349.23 : 329.63, 0.36, 'sine', 0.46);
+          playNote(startSec, isClear ? 587.33 : 523.25, 0.18, 0.44);
+          playNote(startSec + 0.13, isClear ? 440.0 : 392.0, 0.20, 0.44);
+          playNote(startSec + 0.26, isClear ? 349.23 : 329.63, 0.36, 0.46);
         } else if (type === 'pulsePrep') {
           // Distinct crisp 3-pip ascending staccato signaling transition to fast pulses
-          mixNoteIntoBuffer(buf, sr, startSec, isClear ? 493.88 : 440.0, 0.075, wave, 0.48);
-          mixNoteIntoBuffer(buf, sr, startSec + 0.095, isClear ? 622.25 : 554.37, 0.075, wave, 0.50);
-          mixNoteIntoBuffer(buf, sr, startSec + 0.19, isClear ? 739.99 : 659.25, 0.11, wave, 0.54);
+          playNote(startSec, isClear ? 493.88 : 440.0, 0.075, 0.48);
+          playNote(startSec + 0.095, isClear ? 622.25 : 554.37, 0.075, 0.50);
+          playNote(startSec + 0.19, isClear ? 739.99 : 659.25, 0.11, 0.54);
         } else if (type === 'pulse') {
-          mixNoteIntoBuffer(buf, sr, startSec, isClear ? 740 : 587.33, 0.12, wave, 0.54);
+          playNote(startSec, isClear ? 740 : (isWarm ? 523.25 : 587.33), 0.12, 0.54);
         } else if (type === 'complete') {
-          mixNoteIntoBuffer(buf, sr, startSec, 523.25, 0.22, wave, 0.50);
-          mixNoteIntoBuffer(buf, sr, startSec + 0.12, 659.25, 0.22, wave, 0.50);
-          mixNoteIntoBuffer(buf, sr, startSec + 0.24, 783.99, 0.42, wave, 0.54);
+          playNote(startSec, 523.25, 0.24, 0.48);
+          playNote(startSec + 0.12, 659.25, 0.24, 0.48);
+          playNote(startSec + 0.24, 783.99, 0.46, 0.52);
         }
       }
 
@@ -5829,26 +6174,29 @@
         const totalSec = (totalMs / 1000) + 1.0; // +1s tail for completion chord
         const totalSamples = Math.ceil(totalSec * sr);
         const buf = new Float32Array(totalSamples);
-        const isClear = appState.soundProfile === 'clear';
-        const ticksOn = appState.countdownTicks !== false;
+        const profile = appState.soundProfile || 'soft';
 
+        // When muted ('off'), return an all-zero silent WAV stream so iOS keeps the background audio clock alive
+        if (profile === 'off') {
+          return encodeWavBlobUrl(buf, sr);
+        }
+
+        const ticksOn = appState.countdownTicks !== false;
         let accSec = 0;
         for (let i = 0; i < steps.length; i++) {
           const st = steps[i];
           const durSec = st.durationMs / 1000;
           const endSec = accSec + durSec;
 
-          // Phase start cue (skip step 0 prep silence, or subtle cue if not prep)
           if (i > 0) {
-            mixCueIntoBuffer(buf, sr, accSec, st.type, st.level, isClear);
+            mixCueIntoBuffer(buf, sr, accSec, st.type, st.level, profile);
           }
 
-          // 3-2-1 countdown ticks inside steps >= 4s
           if (ticksOn && st.type !== 'pulse' && st.durationMs >= 4000) {
             [3, 2, 1].forEach((secLeft) => {
               const tickSec = endSec - secLeft;
               if (tickSec > accSec + 0.2) {
-                mixCueIntoBuffer(buf, sr, tickSec, 'tick', 0, isClear);
+                mixCueIntoBuffer(buf, sr, tickSec, 'tick', 0, profile);
               }
             });
           }
@@ -5856,9 +6204,7 @@
           accSec = endSec;
         }
 
-        // Completion chord at workout end
-        mixCueIntoBuffer(buf, sr, totalMs / 1000, 'complete', 1.0, isClear);
-
+        mixCueIntoBuffer(buf, sr, totalMs / 1000, 'complete', 1.0, profile);
         return encodeWavBlobUrl(buf, sr);
       }
 
@@ -5913,22 +6259,23 @@
       }
 
       function getFxWavUrl(type, levelFrac) {
-        const isClear = appState.soundProfile === 'clear';
+        const profile = appState.soundProfile || 'soft';
         const pctBucket = Math.round((levelFrac || 0.5) * 20) * 5;
-        const key = (isClear ? 'c_' : 's_') + type + '_' + pctBucket;
+        const key = profile + '_' + type + '_' + pctBucket;
         if (fxWavCache[key]) return fxWavCache[key];
 
         const sr = WAV_SAMPLE_RATE;
-        const durSec = type === 'demo' ? 2.15 : (type === 'complete' ? 0.75 : 0.45);
+        const durSec = type === 'demo' ? 2.55 : (type === 'complete' ? 0.75 : 0.45);
         const buf = new Float32Array(Math.ceil(durSec * sr));
 
         if (type === 'demo') {
-          mixCueIntoBuffer(buf, sr, 0.02, 'soft', 0.25, isClear);
-          mixCueIntoBuffer(buf, sr, 0.44, 'soft', 0.50, isClear);
-          mixCueIntoBuffer(buf, sr, 0.90, 'contract', 1.0, isClear);
-          mixCueIntoBuffer(buf, sr, 1.47, 'rest', 0, isClear);
+          mixCueIntoBuffer(buf, sr, 0.02, 'soft', 0.25, profile);
+          mixCueIntoBuffer(buf, sr, 0.46, 'soft', 0.50, profile);
+          mixCueIntoBuffer(buf, sr, 0.92, 'contract', 1.0, profile);
+          mixCueIntoBuffer(buf, sr, 1.42, 'brake', 0.50, profile);
+          mixCueIntoBuffer(buf, sr, 1.92, 'rest', 0, profile);
         } else {
-          mixCueIntoBuffer(buf, sr, 0.01, type, pctBucket / 100, isClear);
+          mixCueIntoBuffer(buf, sr, 0.01, type, pctBucket / 100, profile);
         }
 
         fxWavCache[key] = encodeWavBlobUrl(buf, sr);
@@ -6451,6 +6798,10 @@
           btn.classList.toggle('active', btn.dataset.themeChoice === appState.theme);
         });
         document.getElementById('chk-stealth-launch').checked = !!appState.stealthOnLaunch;
+        const inpWa = document.getElementById('inp-stealth-wa-name');
+        const inpTeams = document.getElementById('inp-stealth-teams-name');
+        if (inpWa) inpWa.value = appState.stealthWaName || '';
+        if (inpTeams) inpTeams.value = appState.stealthTeamsName || '';
         const curSkin = appState.stealthSkin || 'chart';
         document.querySelectorAll('#stealth-skin-group .pill-opt').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.skin === curSkin);
@@ -6836,6 +7187,7 @@
       let useAudioClock = false;
       let rafId = null;
       let bgIntervalId = null;
+      let workoutSessionActive = false;
       let isPaused = false;
       let playerMuted = false;
 
@@ -6852,7 +7204,7 @@
       }
 
       function getPhaseColor(type) {
-        if (type === 'soft') return 'var(--phase-soft)';
+        if (type === 'soft' || type === 'brake') return 'var(--phase-soft)';
         if (type === 'contract') return 'var(--phase-contract)';
         if (type === 'pulsePrep') return 'var(--phase-pulse)';
         if (type === 'rest' || type === 'setRest') return 'var(--phase-rest)';
@@ -6861,7 +7213,7 @@
       }
 
       function getAmbientBgColor(type) {
-        if (type === 'soft') return 'var(--phase-soft-bg)';
+        if (type === 'soft' || type === 'brake') return 'var(--phase-soft-bg)';
         if (type === 'contract') return 'var(--phase-contract-bg)';
         if (type === 'pulsePrep') return 'var(--phase-pulse-bg)';
         if (type === 'rest' || type === 'setRest') return 'var(--phase-rest-bg)';
@@ -6899,7 +7251,7 @@
         if (overlay) overlay.style.setProperty('--ambient-tint', getAmbientBgColor(step.type));
 
         const core = document.getElementById('organic-core');
-        const coreClass = (step.type === 'setRest' || step.type === 'prep' || step.type === 'pulsePrep') ? 'rest' : step.type;
+        const coreClass = (step.type === 'setRest' || step.type === 'prep' || step.type === 'pulsePrep') ? 'rest' : (step.type === 'brake' ? 'soft' : step.type);
         core.className = 'organic-core phase-' + coreClass;
         const sc1 = document.getElementById('sculp-ring-1');
         const sc2 = document.getElementById('sculp-ring-2');
@@ -6931,7 +7283,7 @@
       }
 
       function syncWorkoutFromWallClock() {
-        if (!playerSteps.length) return;
+        if (!workoutSessionActive || !playerSteps.length || totalWorkoutMs <= 0) return;
         const elapsedTotalMs = getCurrentElapsedWorkoutMs();
 
         if (elapsedTotalMs >= totalWorkoutMs) {
@@ -7007,12 +7359,13 @@
         workoutStartWallMs = Date.now();
         pausedAccumulatedMs = 0;
         pauseStartedWallMs = 0;
+        workoutSessionActive = true;
         isPaused = false;
         playerMuted = appState.soundProfile === 'off';
         useAudioClock = false;
 
-        // Pre-render the entire workout into a native HTML5 <audio> WAV stream
-        if (appState.soundProfile !== 'off') {
+        // Pre-render the entire workout into a native HTML5 <audio> WAV stream (silent keep-alive track when muted)
+        if (true) {
           try {
             currentWorkoutWavUrl = buildWorkoutWavUrl(playerSteps, totalWorkoutMs);
             const wa = ensureWorkoutAudio();
@@ -7132,6 +7485,8 @@
       }
 
       function finishWorkout() {
+        if (!workoutSessionActive) return;
+        workoutSessionActive = false;
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
         if (bgIntervalId !== null) { clearInterval(bgIntervalId); bgIntervalId = null; }
         releaseWakeLock();
@@ -7173,6 +7528,13 @@
       }
 
       function stopWorkout() {
+        workoutSessionActive = false;
+        isPaused = false;
+        playerSteps = [];
+        totalWorkoutMs = 0;
+        currentStepIdx = 0;
+        stepElapsedMs = 0;
+        completedWorkoutMs = 0;
         if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
         if (bgIntervalId !== null) { clearInterval(bgIntervalId); bgIntervalId = null; }
         useAudioClock = false;
@@ -7182,6 +7544,7 @@
         stopWorkoutAudioTrack();
         clearMediaSession();
         document.getElementById('player-overlay').classList.add('hidden');
+        if (stealthActive) updateStealthIdleUI();
         updateDockVisibility();
       }
 
@@ -7220,7 +7583,7 @@
           }
         }, null, 2);
 
-        const fileName = 'vorn-backup.json';
+        const fileName = 'vorn-backup-' + getTodayKey() + '.json';
 
         try {
           const file = new File([payload], fileName, { type: 'application/json' });
@@ -7590,10 +7953,10 @@
 
       function buildPinnedVoiceBarHTML(prefix) {
         const isDe = getLang() === 'de';
-        const heights = [7, 13, 18, 11, 22, 15, 23, 19, 12, 22, 16, 20, 9, 17, 21, 14, 19, 11, 15, 8, 13, 9];
-        const bars = heights.map((h) => '<span class="chat-wave-bar" style="height:' + h + 'px;"></span>').join('');
+        const baseHeights = [7, 11, 15, 9, 17, 12, 19, 14, 10, 18, 13, 16, 8, 14, 17, 11, 15, 9, 12, 7];
+        const bars = baseHeights.map((h) => '<span class="chat-wave-bar" data-base-h="' + h + '" style="height:' + Math.max(5, Math.round(h * 0.45)) + 'px;"></span>').join('');
         const senderLabel = prefix === 'wa'
-          ? (isDe ? 'Sprachnachricht · Alex M.' : 'Voice message · Alex M.')
+          ? ((isDe ? 'Sprachnachricht · ' : 'Voice message · ') + ((appState.stealthWaName || '').trim() || 'Alex M.'))
           : (isDe ? 'Audio-Notiz · Lukas Weber' : 'Audio clip · Daniel Brooks');
         const speedLabel = STEALTH_VOICE_SPEEDS[stealthVoiceSpeedIdx % STEALTH_VOICE_SPEEDS.length];
         return (
@@ -7655,7 +8018,7 @@
               '<div class="chat-bubble out wa-tail-out">Bin gerade noch an den letzten Folien, komme in ca. 20 Minuten los.<span class="wa-inline-meta">14:14 <span class="wa-check">✓✓</span></span></div>' +
               '<div class="chat-bubble in wa-tail-in">Alles klar, kein Stress. Sollen wir danach noch kurz einkaufen?<span class="wa-inline-meta">14:15</span></div>' +
               '<div class="chat-bubble out wa-tail-out">' +
-                '<div class="wa-quote"><div class="wa-quote-author">Alex M.</div><div class="wa-quote-txt">Sollen wir danach noch kurz einkaufen?</div></div>' +
+                '<div class="wa-quote"><div class="wa-quote-author">' + ((appState.stealthWaName || '').trim() || 'Alex M.') + '</div><div class="wa-quote-txt">Sollen wir danach noch kurz einkaufen?</div></div>' +
                 'Ja, passt perfekt. Brauchen wir noch Kaffeebohnen oder Hafermilch?<span class="wa-inline-meta">14:16 <span class="wa-check">✓✓</span></span>' +
               '</div>' +
               '<div class="chat-bubble in wa-tail-in">Kaffeebohnen wären super, der Rest ist noch da.<span class="wa-inline-meta">14:17</span></div>' +
@@ -7672,7 +8035,7 @@
               '<div class="chat-bubble out wa-tail-out">Wrapping up the last slides now, leaving in about 20 min.<span class="wa-inline-meta">2:14 PM <span class="wa-check">✓✓</span></span></div>' +
               '<div class="chat-bubble in wa-tail-in">Sounds good, no rush. Want to grab coffee on the way?<span class="wa-inline-meta">2:15 PM</span></div>' +
               '<div class="chat-bubble out wa-tail-out">' +
-                '<div class="wa-quote"><div class="wa-quote-author">Alex M.</div><div class="wa-quote-txt">Want to grab coffee on the way?</div></div>' +
+                '<div class="wa-quote"><div class="wa-quote-author">' + ((appState.stealthWaName || '').trim() || 'Alex M.') + '</div><div class="wa-quote-txt">Want to grab coffee on the way?</div></div>' +
                 'Sure thing — do we need anything else from the store?<span class="wa-inline-meta">2:16 PM <span class="wa-check">✓✓</span></span>' +
               '</div>' +
               '<div class="chat-bubble in wa-tail-in">Just coffee beans, we are good on everything else.<span class="wa-inline-meta">2:17 PM</span></div>' +
@@ -7763,9 +8126,11 @@
           document.getElementById('teams-tab-more').textContent = isDe ? 'Mehr' : 'More';
         }
 
+        const waCustom = (appState.stealthWaName || '').trim() || 'Alex M.';
+        const teamsCustom = (appState.stealthTeamsName || '').trim() || (isDe ? 'Projekt-Sync' : 'Project Sync');
         const titles = {
-          messenger: 'Alex M.',
-          teams: isDe ? 'Projekt-Sync' : 'Project Sync',
+          messenger: waCustom,
+          teams: teamsCustom,
           chart: isDe ? 'Märkte' : 'Markets',
           feed: 'Vorn.',
           reader: 'JOURNAL'
@@ -7837,6 +8202,12 @@
         const mktLbl = document.getElementById('mkt-live-lbl');
         if (mktLbl) mktLbl.textContent = running ? 'LIVE' : (paused ? (isDe ? 'PAUSE' : 'PAUSED') : 'LIVE');
 
+        const masterPlay = document.getElementById('btn-stealth-master-play');
+        if (masterPlay) {
+          masterPlay.textContent = running ? '❚❚' : '▶';
+          masterPlay.classList.toggle('running', running);
+          masterPlay.classList.toggle('paused', paused);
+        }
         const chatMic = document.getElementById('btn-chat-toggle');
         if (chatMic) chatMic.classList.toggle('running', running);
         ['wa-voice-btn', 'teams-voice-btn'].forEach((id) => {
@@ -7867,9 +8238,16 @@
           document.getElementById('feed-timestamp').textContent = 'Aarhus · 2h';
           document.getElementById('feed-status-tag').textContent = '';
           document.getElementById('chat-input-next').textContent = '';
-          document.querySelectorAll('#feed-dots .feed-dot, #feed-story-bars .feed-story-seg, #reader-pace-dots .reader-pace-dot, .chat-wave-bar').forEach((el) => {
+          document.querySelectorAll('.feed-carousel-pill').forEach((b) => { b.textContent = '1/5'; });
+          document.querySelectorAll('.feed-dots .feed-dot, #feed-story-bars .feed-story-seg, #reader-pace-dots .reader-pace-dot').forEach((el) => {
             el.classList.remove('lit');
             el.style.backgroundColor = '';
+          });
+          document.querySelectorAll('.chat-wave-bar').forEach((el) => {
+            el.classList.remove('lit');
+            el.style.backgroundColor = '';
+            const bh = Number(el.dataset.baseH) || 12;
+            el.style.height = Math.max(5, Math.round(bh * 0.45)) + 'px';
           });
           ['wa-voice-pct', 'teams-voice-pct'].forEach((id) => {
             const el = document.getElementById(id);
@@ -7901,8 +8279,48 @@
         metaEl.setAttribute('content', (isDark ? darkMap : lightMap)[skin] || '#FFFFFF');
       }
 
+      function openStealthFakeList() {
+        const listEl = document.getElementById('stealth-fake-list');
+        if (!listEl) return;
+        const isDe = getLang() === 'de';
+        const waName = (appState.stealthWaName || '').trim() || 'Alex M.';
+        const teamsName = (appState.stealthTeamsName || '').trim() || (isDe ? 'Projekt-Sync' : 'Project Sync');
+        const rows = [
+          { skin: 'messenger', av: waName.slice(0, 2).toUpperCase(), bg: '#2B5876', name: waName, time: '14:18', msg: isDe ? 'Top, bringe ich mit. Bis gleich!' : 'Got it — see you shortly!' },
+          { skin: 'teams', av: 'PS', bg: '#4F52B2', name: teamsName, time: '14:11', msg: isDe ? 'Sarah Klein: Super, ich habe die Agenda ergänzt.' : 'Hannah Meyer: Updated tomorrow’s agenda.' },
+          { skin: 'chart', av: 'ETF', bg: '#1E5C7B', name: 'VRN Global Core · XETRA', time: '14:05', msg: '140,00 € · +0,84 %' },
+          { skin: 'feed', av: 'NA', bg: '#5D4037', name: 'nordic.architecture', time: '2h', msg: isDe ? 'Neuer Beitrag im Architektur-Feed' : 'New post in Architecture Feed' },
+          { skin: 'reader', av: 'J14', bg: '#2E7D6F', name: isDe ? 'Journal · Ausgabe 14' : 'Journal · Issue 14', time: '4 Min.', msg: isDe ? 'Stille Materialien in modernen Arbeitsräumen' : 'Quiet Materials in Modern Workspaces' }
+        ];
+        listEl.innerHTML =
+          '<div class="fake-list-search">' + (isDe ? '🔍 Suchen oder Chat wechseln…' : '🔍 Search or switch view…') + '</div>' +
+          rows.map((r) =>
+            '<div class="fake-list-row" data-pick-skin="' + r.skin + '">' +
+              '<div class="fake-list-av" style="background:' + r.bg + ';">' + r.av + '</div>' +
+              '<div class="fake-list-body">' +
+                '<div class="fake-list-top"><span class="fake-list-name">' + r.name + '</span><span class="fake-list-time">' + r.time + '</span></div>' +
+                '<div class="fake-list-msg">' + r.msg + '</div>' +
+              '</div>' +
+            '</div>'
+          ).join('');
+        listEl.querySelectorAll('[data-pick-skin]').forEach((row) => {
+          row.addEventListener('click', () => {
+            appState.stealthSkin = row.dataset.pickSkin;
+            saveState();
+            listEl.classList.add('hidden');
+            renderStealthSkinLayout();
+            updateStealthMetaThemeColor();
+          });
+        });
+        listEl.classList.remove('hidden');
+      }
+
       function enterStealthMode() {
         stealthActive = true;
+        const fl = document.getElementById('stealth-fake-list');
+        if (fl) fl.classList.add('hidden');
+        const eb = document.getElementById('stealth-effort-bar');
+        if (eb) eb.classList.add('hidden');
         renderStealthSkinLayout();
         updateStealthMetaThemeColor();
         document.getElementById('stealth-overlay').classList.remove('hidden');
@@ -7957,9 +8375,14 @@
           const prefix = skin === 'messenger' ? 'wa' : 'teams';
           const bars = document.querySelectorAll('#' + prefix + '-wave-bars .chat-wave-bar');
           const litCount = lvl <= 0.04 ? 0 : Math.min(bars.length, Math.max(1, Math.round(lvl * bars.length)));
+          const phaseWave = Math.sin(elapsedTotalMs / 170) * 0.12;
           bars.forEach((b, idx) => {
-            b.classList.toggle('lit', idx < litCount);
-            b.style.backgroundColor = idx < litCount ? color : '';
+            const isLit = idx < litCount;
+            const bh = Number(b.dataset.baseH) || 12;
+            const scale = isLit ? Math.min(1.28, Math.max(0.55, 0.58 + lvl * 0.65 + (idx % 2 === 0 ? phaseWave : -phaseWave))) : 0.42;
+            b.style.height = Math.max(5, Math.min(24, Math.round(bh * scale))) + 'px';
+            b.classList.toggle('lit', isLit);
+            b.style.backgroundColor = isLit ? color : '';
           });
           const vb = document.getElementById(prefix + '-voice-btn');
           if (vb) vb.classList.toggle('pulse-hit', step.type === 'pulse');
@@ -7998,11 +8421,14 @@
           document.getElementById('stealth-topbar-pill').textContent = 'Live · ' + remainingSec + 's';
           document.getElementById('feed-timestamp').textContent = 'Aarhus · ' + remainingSec + 's';
           const litCount = lvl <= 0.04 ? 0 : Math.min(5, Math.max(1, Math.round(lvl * 5)));
-          const badgeEl = document.getElementById('feed-carousel-badge');
-          if (badgeEl) badgeEl.textContent = Math.max(1, litCount) + '/5';
-          document.querySelectorAll('#feed-dots .feed-dot').forEach((dot, idx) => {
-            dot.classList.toggle('lit', idx < litCount);
-            dot.style.backgroundColor = idx < litCount ? color : '';
+          document.querySelectorAll('.feed-carousel-pill').forEach((badgeEl) => {
+            badgeEl.textContent = Math.max(1, litCount) + '/5';
+          });
+          document.querySelectorAll('.feed-dots').forEach((dotsRow) => {
+            dotsRow.querySelectorAll('.feed-dot').forEach((dot, idx) => {
+              dot.classList.toggle('lit', idx < litCount);
+              dot.style.backgroundColor = idx < litCount ? color : '';
+            });
           });
           document.querySelectorAll('#feed-story-bars .feed-story-seg').forEach((seg, idx) => {
             seg.classList.toggle('lit', idx < litCount);
@@ -8042,8 +8468,17 @@
         document.getElementById('reader-footer-right').textContent = isDe ? 'Gelesen ✓' : 'Read ✓';
         ['wa-voice-pct', 'teams-voice-pct'].forEach((id) => {
           const el = document.getElementById(id);
-          if (el) el.textContent = '100 % · ✓✓';
+          if (el) el.textContent = '100 %';
         });
+        const eb = document.getElementById('stealth-effort-bar');
+        if (eb) {
+          document.getElementById('stealth-effort-lbl').textContent = isDe ? 'Gespeichert ✓' : 'Saved ✓';
+          document.getElementById('seff-easy').textContent = isDe ? 'Leicht' : 'Easy';
+          document.getElementById('seff-good').textContent = isDe ? 'Passt' : 'Good';
+          document.getElementById('seff-hard').textContent = isDe ? 'Intensiv' : 'Hard';
+          eb.querySelectorAll('.stealth-eff-btn').forEach((b) => b.classList.remove('selected'));
+          eb.classList.remove('hidden');
+        }
       }
 
       function toggleDiscreetMode() {
@@ -8071,16 +8506,20 @@
         demoTimers.push(setTimeout(() => {
           updateEdgeRails('contract', 1.0, false);
           triggerVibrate([70]);
-        }, 880));
+        }, 900));
+
+        demoTimers.push(setTimeout(() => {
+          updateEdgeRails('brake', 0.5, false);
+        }, 1400));
 
         demoTimers.push(setTimeout(() => {
           updateEdgeRails('rest', 0, false);
-        }, 1450));
+        }, 1900));
 
         demoTimers.push(setTimeout(() => {
           hideEdgeRails();
           appState.lightMode = prevMode;
-        }, 2100));
+        }, 2550));
       }
 
       function bindEvents() {
@@ -8096,11 +8535,38 @@
         document.getElementById('btn-discreet').addEventListener('click', toggleDiscreetMode);
         document.getElementById('btn-player-discreet').addEventListener('click', toggleDiscreetMode);
 
+        let quickUndoTimer = null;
         document.getElementById('btn-quick-log').addEventListener('click', () => {
           unlockAudio();
           playTone('soft', 0.5);
           triggerVibrate([50]);
           recordCompletedSession();
+          const uBanner = document.getElementById('quick-undo-banner');
+          if (uBanner) {
+            const isDe = getLang() === 'de';
+            document.getElementById('quick-undo-title').textContent = isDe ? '+1 Einheit eingetragen' : '+1 Session logged';
+            document.getElementById('quick-undo-sub').textContent = isDe ? 'Tippe auf Rückgängig zum Korrigieren' : 'Tap Undo to revert';
+            document.getElementById('btn-quick-undo').textContent = isDe ? 'Rückgängig' : 'Undo';
+            uBanner.classList.remove('hidden');
+            if (quickUndoTimer) clearTimeout(quickUndoTimer);
+            quickUndoTimer = setTimeout(() => uBanner.classList.add('hidden'), 6000);
+          }
+        });
+
+        document.getElementById('btn-quick-undo').addEventListener('click', () => {
+          const todayKey = getTodayKey();
+          if ((appState.history[todayKey] || 0) > 0) {
+            appState.history[todayKey] -= 1;
+            if (appState.history[todayKey] <= 0) delete appState.history[todayKey];
+            appState.totalSessions = Math.max(0, (appState.totalSessions || 1) - 1);
+            const activeKey = appState.selectedMode === 'custom' ? 'custom' : (appState.selectedMode === 'maintenance' ? 'maintenance' : String(appState.selectedLevelId));
+            if ((appState.levelCompletions[activeKey] || 0) > 0) {
+              appState.levelCompletions[activeKey] -= 1;
+            }
+            saveState();
+            updateDashboard();
+          }
+          document.getElementById('quick-undo-banner').classList.add('hidden');
         });
 
         document.getElementById('btn-level-up').addEventListener('click', () => {
@@ -8167,7 +8633,7 @@
         });
 
         const switchLevelTab = (tabName) => {
-          ['levels', 'maintenance', 'custom'].forEach((t) => {
+          ['levels', 'maintenance', 'release', 'custom'].forEach((t) => {
             document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
             document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
           });
@@ -8176,7 +8642,16 @@
         };
         document.getElementById('tab-levels').addEventListener('click', () => switchLevelTab('levels'));
         document.getElementById('tab-maintenance').addEventListener('click', () => switchLevelTab('maintenance'));
+        document.getElementById('tab-release').addEventListener('click', () => switchLevelTab('release'));
         document.getElementById('tab-custom').addEventListener('click', () => switchLevelTab('custom'));
+
+        document.getElementById('btn-start-release').addEventListener('click', () => {
+          appState.selectedMode = 'release';
+          saveState();
+          updateDashboard();
+          closeSheet('sheet-levels');
+          startWorkout();
+        });
 
         document.getElementById('chk-maintenance-mode').addEventListener('change', (e) => {
           appState.selectedMode = e.target.checked ? 'maintenance' : 'level';
@@ -8332,9 +8807,116 @@
           });
         });
 
-        document.getElementById('btn-stealth-exit').addEventListener('click', exitStealthMode);
+        document.getElementById('btn-stealth-exit').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const fl = document.getElementById('stealth-fake-list');
+          if (fl && !fl.classList.contains('hidden')) {
+            fl.classList.add('hidden');
+          } else {
+            openStealthFakeList();
+          }
+        });
+
+        // Unified Top-Right Master Play/Pause (Tap) + Long-Press Reset (Hold 700ms) across ALL 5 skins
+        (function initMasterPlayButton() {
+          const btn = document.getElementById('btn-stealth-master-play');
+          if (!btn) return;
+          let holdTimer = null;
+          let didHold = false;
+          const startHold = () => {
+            didHold = false;
+            holdTimer = setTimeout(() => {
+              didHold = true;
+              if (isWorkoutRunning()) {
+                stopWorkout();
+                initStealthChartBaseline();
+                updateStealthIdleUI();
+              }
+            }, 700);
+          };
+          const cancelHold = () => {
+            if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+          };
+          btn.addEventListener('touchstart', startHold, { passive: true });
+          btn.addEventListener('touchend', cancelHold);
+          btn.addEventListener('touchcancel', cancelHold);
+          btn.addEventListener('mousedown', startHold);
+          btn.addEventListener('mouseup', cancelHold);
+          btn.addEventListener('mouseleave', cancelHold);
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (didHold) { didHold = false; return; }
+            const eb = document.getElementById('stealth-effort-bar');
+            if (eb) eb.classList.add('hidden');
+            toggleStealthWorkout();
+          });
+        })();
+
+        document.querySelectorAll('[data-stealth-effort]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const eff = btn.dataset.stealthEffort;
+            handleEffortFeedback(eff);
+            document.querySelectorAll('[data-stealth-effort]').forEach((b) => b.classList.toggle('selected', b === btn));
+            setTimeout(() => {
+              const eb = document.getElementById('stealth-effort-bar');
+              if (eb) eb.classList.add('hidden');
+            }, 900);
+          });
+        });
+
+        document.getElementById('inp-stealth-wa-name').addEventListener('input', (e) => {
+          appState.stealthWaName = e.target.value;
+          saveState();
+        });
+        document.getElementById('inp-stealth-teams-name').addEventListener('input', (e) => {
+          appState.stealthTeamsName = e.target.value;
+          saveState();
+        });
+
+        document.getElementById('btn-export-ics').addEventListener('click', () => {
+          const isDe = getLang() === 'de';
+          const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+          const d = new Date();
+          const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+          const slots = ['090000', '140000', '190000'];
+          const summary = isDe ? 'Fokus-Pause (2 Min.)' : 'Focus Break (2 min)';
+          const events = slots.map((tStr, idx) =>
+            'BEGIN:VEVENT
+' +
+            'UID:vorn-reminder-' + idx + '-' + ymd + '@vorn.app
+' +
+            'DTSTAMP:' + dtStamp + '
+' +
+            'DTSTART:' + ymd + 'T' + tStr + '
+' +
+            'DURATION:PT5M
+' +
+            'RRULE:FREQ=DAILY
+' +
+            'SUMMARY:' + summary + '
+' +
+            'END:VEVENT
+'
+          ).join('');
+          const ics = 'BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Vorn//Focus//EN
+' + events + 'END:VCALENDAR
+';
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'vorn-reminders.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        });
+
         let lastTopbarTap = 0;
-        document.getElementById('stealth-topbar').addEventListener('click', () => {
+        document.getElementById('stealth-topbar').addEventListener('click', (e) => {
+          if (e.target && e.target.closest && e.target.closest('button')) return;
           const now = Date.now();
           if (now - lastTopbarTap < 360) exitStealthMode();
           lastTopbarTap = now;
