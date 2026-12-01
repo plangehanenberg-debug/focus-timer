@@ -3188,7 +3188,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v31</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v32</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3778,7 +3778,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v31 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v32 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -4518,7 +4518,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v31',
+          updateTitle: 'Updated to v32',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -4869,7 +4869,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v31 aktualisiert',
+          updateTitle: 'Auf v32 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5227,7 +5227,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 31;
+      const APP_VERSION = 32;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -6509,6 +6509,12 @@
           } else {
             lvlBanner.classList.add('hidden');
           }
+        } else if (appState.selectedMode === 'release') {
+          modeChip.textContent = lang === 'de' ? 'Lösen · Downtraining' : 'Release · Downtraining';
+          modeChip.className = 'program-kicker maintenance';
+          progWrap.classList.add('hidden');
+          lvlBanner.classList.add('hidden');
+          document.getElementById('dash-workout-sub').textContent = doneInLevel + '× · ~' + durText;
         } else {
           modeChip.textContent = t('customPhase');
           modeChip.className = 'program-kicker';
@@ -8880,29 +8886,22 @@
           const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
           const slots = ['090000', '140000', '190000'];
           const summary = isDe ? 'Fokus-Pause (2 Min.)' : 'Focus Break (2 min)';
-          const events = slots.map((tStr, idx) =>
-            'BEGIN:VEVENT
-' +
-            'UID:vorn-reminder-' + idx + '-' + ymd + '@vorn.app
-' +
-            'DTSTAMP:' + dtStamp + '
-' +
-            'DTSTART:' + ymd + 'T' + tStr + '
-' +
-            'DURATION:PT5M
-' +
-            'RRULE:FREQ=DAILY
-' +
-            'SUMMARY:' + summary + '
-' +
-            'END:VEVENT
-'
-          ).join('');
-          const ics = 'BEGIN:VCALENDAR
-VERSION:2.0
-PRODID:-//Vorn//Focus//EN
-' + events + 'END:VCALENDAR
-';
+          const crlf = String.fromCharCode(13, 10);
+          const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vorn//Focus//EN'];
+          slots.forEach((tStr, idx) => {
+            lines.push(
+              'BEGIN:VEVENT',
+              'UID:vorn-reminder-' + idx + '-' + ymd + '@vorn.app',
+              'DTSTAMP:' + dtStamp,
+              'DTSTART:' + ymd + 'T' + tStr,
+              'DURATION:PT5M',
+              'RRULE:FREQ=DAILY',
+              'SUMMARY:' + summary,
+              'END:VEVENT'
+            );
+          });
+          lines.push('END:VCALENDAR', '');
+          const ics = lines.join(crlf);
           const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
