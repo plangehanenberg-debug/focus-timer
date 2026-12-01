@@ -1662,24 +1662,34 @@
     }
 
   
-    /* v22: Upgraded Authentic Camouflage Stealth Overlay (Brokerage / Editorial Feed / Longform Reader) */
+    /* v25: Authentic Light-Standard Camouflage Skins + Auto iOS Dark Mode */
     #stealth-overlay {
       position: fixed;
       inset: 0;
       z-index: 120;
-      background-color: var(--bg);
-      color: var(--text-main);
+      background-color: #FFFFFF;
+      color: #111315;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      --mkt-grid: rgba(0, 0, 0, 0.08);
+      --mkt-base-grid: rgba(0, 0, 0, 0.16);
+      --mkt-axis: #6B7280;
+      --mkt-dot-stroke: #FFFFFF;
     }
+
+    #stealth-overlay.skin-messenger { background-color: #EFEAE2; color: #111B21; }
+    #stealth-overlay.skin-teams { background-color: #F5F5F5; color: #242424; }
+    #stealth-overlay.skin-chart { background-color: #FFFFFF; color: #111315; }
+    #stealth-overlay.skin-feed { background-color: #FFFFFF; color: #0F1419; }
+    #stealth-overlay.skin-reader { background-color: #FFFFFF; color: #1A1A1A; }
 
     .stealth-progress-hairline {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: 2.5px;
+      height: 2px;
       background: transparent;
       z-index: 130;
       pointer-events: none;
@@ -1689,10 +1699,11 @@
       height: 100%;
       width: 0%;
       background-color: var(--primary);
-      opacity: 0.78;
+      opacity: 0.72;
       transition: width 0.25s linear;
     }
 
+    /* Adaptive Native Top Bar (Light Standard) */
     .stealth-topbar {
       display: flex;
       align-items: center;
@@ -1700,45 +1711,121 @@
       max-width: 480px;
       width: 100%;
       margin: 0 auto;
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-      border-bottom: 1px solid var(--border);
-      background-color: var(--bg);
+      padding: calc(10px + env(safe-area-inset-top)) 12px 10px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      background-color: #FFFFFF;
+      color: inherit;
       user-select: none;
       flex-shrink: 0;
       z-index: 122;
     }
 
+    .skin-messenger .stealth-topbar { background-color: #F6F6F6; border-bottom-color: rgba(0,0,0,0.08); }
+    .skin-teams .stealth-topbar { background-color: #FFFFFF; border-bottom-color: #E5E5E5; }
+    .skin-chart .stealth-topbar { background-color: #FFFFFF; border-bottom-color: rgba(0,0,0,0.08); }
+    .skin-feed .stealth-topbar { background-color: #FFFFFF; border-bottom-color: #EFEFEF; }
+    .skin-reader .stealth-topbar { background-color: #FFFFFF; border-bottom-color: #E5E5E5; }
+
     .stealth-topbar-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .stealth-back-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: inherit;
+      opacity: 0.85;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .skin-feed .stealth-back-btn { display: none; }
+
+    .stealth-top-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .stealth-presence-dot {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #6BB700;
+      border: 2px solid #FFFFFF;
+    }
+
+    .stealth-title-stack {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .stealth-brand {
-      font-size: 17px;
-      font-weight: 850;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .stealth-sub-pill {
-      font-size: 11px;
-      font-weight: 750;
-      color: var(--text-muted);
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 999px;
+    .skin-feed .stealth-brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 22px;
+      letter-spacing: -0.03em;
     }
 
-    .stealth-exit-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      opacity: 0.55;
+    .skin-reader .stealth-brand {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 0.14em;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .stealth-sub-line {
+      font-size: 11.5px;
+      font-weight: 500;
+      opacity: 0.65;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .stealth-topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .stealth-chrome-icon {
+      border: none;
+      background: transparent;
+      color: inherit;
+      opacity: 0.82;
+      padding: 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1761,7 +1848,7 @@
       flex-direction: column;
     }
 
-    /* Native-feeling Bottom Tab Bar for Chart & Feed */
+    /* Native-feeling Bottom Tab Bar (Light Standard) */
     .stealth-bottom-nav {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1769,8 +1856,8 @@
       width: 100%;
       margin: 0 auto;
       padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--border);
-      background-color: var(--bg);
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      background-color: #FFFFFF;
       flex-shrink: 0;
     }
 
@@ -1781,270 +1868,194 @@
       gap: 3px;
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: #6B7280;
       font-size: 10px;
-      font-weight: 650;
+      font-weight: 600;
       padding: 2px 0;
       cursor: pointer;
     }
 
-    .stealth-nav-item.active {
-      color: var(--text-main);
-    }
+    .stealth-nav-item.active { color: #111315; }
 
-    /* ================= SKIN 1: BROKERAGE / MARKET CHART ================= */
+    /* ================= SKIN 1: BROKERAGE / MARKET CHART (LIGHT) ================= */
     .mkt-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .mkt-isin {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .mkt-name {
-      font-size: 17px;
-      font-weight: 800;
-      margin-top: 2px;
-      letter-spacing: -0.01em;
-    }
-
-    .mkt-price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .mkt-price {
-      font-size: 29px;
-      font-weight: 850;
-      letter-spacing: -0.025em;
-      line-height: 1.05;
-    }
-
-    .mkt-delta {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #2FA67E;
-    }
+    .mkt-isin { font-size: 11px; font-weight: 650; color: #6B7280; letter-spacing: 0.03em; }
+    .mkt-name { font-size: 18px; font-weight: 800; margin-top: 2px; letter-spacing: -0.015em; }
+    .mkt-price-row { display: flex; align-items: baseline; gap: 9px; margin-top: 4px; }
+    .mkt-price { font-size: 31px; font-weight: 850; letter-spacing: -0.03em; line-height: 1.05; }
+    .mkt-delta { font-size: 14px; font-weight: 750; color: #00A844; }
 
     .mkt-live-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text-main);
-      font-size: 12px;
+      border: 1px solid #E5E7EB;
+      background-color: #F3F4F6;
+      color: #111315;
+      font-size: 11.5px;
       font-weight: 800;
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .mkt-live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--text-muted);
-    }
+    .mkt-live-dot { width: 7px; height: 7px; border-radius: 50%; background-color: #9CA3AF; }
+    .mkt-live-pill.running { border-color: rgba(0, 168, 68, 0.45); background-color: rgba(0, 168, 68, 0.10); }
+    .mkt-live-pill.running .mkt-live-dot { background-color: #00A844; box-shadow: 0 0 8px rgba(0, 168, 68, 0.7); }
 
-    .mkt-live-pill.running {
-      border-color: rgba(47, 166, 126, 0.5);
-      background-color: rgba(47, 166, 126, 0.12);
-    }
-
-    .mkt-live-pill.running .mkt-live-dot {
-      background-color: #2FA67E;
-      box-shadow: 0 0 8px rgba(47, 166, 126, 0.85);
-    }
-
-    .mkt-chart-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 10px 8px;
-      margin-bottom: 10px;
-    }
+    .mkt-chart-card { background-color: transparent; padding: 6px 0 4px; margin-bottom: 8px; }
 
     .mkt-tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #ECEEF2;
     }
 
     .mkt-tab {
-      border: 1px solid transparent;
-      background-color: var(--surface);
-      color: var(--text-muted);
-      font-size: 12px;
+      border: none;
+      background: transparent;
+      color: #6B7280;
+      font-size: 12.5px;
       font-weight: 750;
-      padding: 7px 0;
-      border-radius: 10px;
+      padding: 6px 0;
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    .mkt-tab.active {
-      background-color: var(--primary-tint);
-      color: var(--primary);
-      border-color: rgba(255,255,255,0.06);
+    .mkt-tab.active { background-color: #F3F4F6; color: #111315; }
+
+    .mkt-trade-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+
+    .mkt-trade-btn {
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .mkt-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .mkt-trade-buy { background-color: #111315; color: #FFFFFF; }
+    .mkt-trade-sell { background-color: #F3F4F6; color: #111315; border: 1px solid #E5E7EB; }
+
+    .mkt-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
 
     .mkt-stat-box {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 13px;
+      background-color: #F8F9FA;
+      border: 1px solid #ECEEF2;
+      border-radius: 12px;
       padding: 9px 10px;
     }
 
-    .mkt-stat-lbl {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      font-weight: 650;
-    }
-
-    .mkt-stat-val {
-      font-size: 13.5px;
-      font-weight: 800;
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .mkt-stat-lbl { font-size: 10.5px; color: #6B7280; font-weight: 600; }
+    .mkt-stat-val { font-size: 13.5px; font-weight: 750; margin-top: 3px; color: #111315; }
 
     .mkt-section-lbl {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 750;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: #6B7280;
       margin: 0 2px 8px;
     }
 
-    .mkt-watchlist {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .mkt-watchlist { display: flex; flex-direction: column; gap: 6px; }
 
     .mkt-wl-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 12px;
-      border-radius: 14px;
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 12px;
+      background-color: #F8F9FA;
+      border: 1px solid #ECEEF2;
+      color: #111315;
       cursor: pointer;
       text-align: left;
     }
 
-    .mkt-wl-row.active {
-      border-color: var(--primary);
-    }
+    .mkt-wl-row.active { border-color: #111315; background-color: #FFFFFF; }
+    .mkt-wl-sym { font-size: 13.5px; font-weight: 750; }
+    .mkt-wl-sub { font-size: 11px; color: #6B7280; margin-top: 1px; }
+    .mkt-wl-right { text-align: right; min-width: 64px; }
+    .mkt-wl-price { font-size: 13.5px; font-weight: 750; }
+    .mkt-wl-chg { font-size: 11px; font-weight: 700; color: #00A844; margin-top: 1px; }
+    .mkt-wl-chg.neg { color: #E03E1A; }
 
-    .mkt-wl-sym { font-size: 13.5px; font-weight: 800; }
-    .mkt-wl-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 1px; }
-    .mkt-wl-right { text-align: right; }
-    .mkt-wl-price { font-size: 13.5px; font-weight: 800; }
-    .mkt-wl-chg { font-size: 11.5px; font-weight: 700; color: #2FA67E; margin-top: 1px; }
-    .mkt-wl-chg.neg { color: #E07A3A; }
+    /* ================= SKIN 2: INSTAGRAM-STYLE SOCIAL FEED (LIGHT) ================= */
+    #stealth-skin-feed { padding: 0 0 24px !important; }
 
-    /* ================= SKIN 2: EDITORIAL SOCIAL FEED ================= */
     .feed-sticky-hud {
       position: sticky;
       top: 0;
       z-index: 15;
-      background-color: var(--bg);
-      padding: 8px 16px 10px;
-      border-bottom: 1px solid var(--border);
+      background-color: #FFFFFF;
+      padding: 8px 12px 8px;
+      border-bottom: 1px solid #EFEFEF;
       max-width: 480px;
       width: 100%;
       margin: 0 auto;
     }
 
-    .feed-story-bars {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-      margin-bottom: 9px;
-    }
+    .feed-story-bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 10px; }
+    .feed-story-seg { height: 2.5px; border-radius: 999px; background-color: rgba(0,0,0,0.14); transition: background-color 0.2s ease; }
+    .feed-story-seg.lit { background-color: #111315; }
 
-    .feed-story-seg {
-      height: 3.5px;
-      border-radius: 999px;
-      background-color: var(--surface-soft);
-      transition: background-color 0.2s ease, opacity 0.2s ease;
-    }
+    .feed-stories-tray { display: flex; gap: 14px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .feed-stories-tray::-webkit-scrollbar { display: none; }
 
-    .feed-story-seg.lit {
-      background-color: var(--primary);
-    }
+    .feed-story-item { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
 
-    .feed-chips {
+    .feed-story-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%);
       display: flex;
-      gap: 7px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .feed-chips::-webkit-scrollbar { display: none; }
-
-    .feed-chip {
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-      cursor: pointer;
+      align-items: center;
+      justify-content: center;
     }
 
-    .feed-chip.active {
-      background-color: var(--text-main);
-      color: var(--bg);
-      border-color: var(--text-main);
+    .feed-story-ring.seen { background: #DBDBDB; }
+
+    .feed-story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2.5px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #FFFFFF;
     }
 
-    .feed-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+    .feed-story-own { background: #EFEFEF; color: #262626 !important; }
+
+    .feed-story-lbl {
+      font-size: 10.5px;
+      color: #262626;
+      max-width: 58px;
       overflow: hidden;
-      margin-bottom: 14px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .feed-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 13px;
-    }
-
-    .feed-author {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
+    .feed-card { background-color: #FFFFFF; border-bottom: 1px solid #EFEFEF; margin-bottom: 6px; }
+    .feed-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; }
+    .feed-author { display: flex; align-items: center; gap: 9px; }
 
     .feed-avatar {
       width: 32px;
@@ -2053,70 +2064,31 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 12px;
-      font-weight: 850;
+      font-size: 11.5px;
+      font-weight: 800;
       color: #FFFFFF;
       flex-shrink: 0;
     }
 
-    .feed-name { font-size: 13.5px; font-weight: 800; }
-    .feed-time { font-size: 11.5px; color: var(--text-muted); font-weight: 650; }
+    .feed-name { font-size: 13px; font-weight: 750; color: #0F1419; }
+    .feed-time { font-size: 11px; color: #737373; }
+    .feed-more-dots { color: #737373; font-weight: 800; }
 
-    .feed-media {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      position: relative;
-      overflow: hidden;
-      display: block;
-    }
+    .feed-media { width: 100%; aspect-ratio: 4 / 3.4; position: relative; overflow: hidden; display: block; }
+    .feed-media svg { width: 100%; height: 100%; display: block; }
 
-    .feed-media svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .feed-dots { display: flex; justify-content: center; align-items: center; gap: 5px; padding: 9px 0 0; }
+    .feed-dot { width: 6px; height: 6px; border-radius: 50%; background-color: rgba(0,0,0,0.20); transition: transform 0.2s ease, background-color 0.2s ease; }
+    .feed-dot.lit { background-color: #0095F6; transform: scale(1.25); }
 
-    .feed-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 0 2px;
-    }
-
-    .feed-dot {
-      width: 6.5px;
-      height: 6.5px;
-      border-radius: 50%;
-      background-color: var(--text-muted);
-      opacity: 0.25;
-      transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
-    }
-
-    .feed-dot.lit {
-      background-color: var(--primary);
-      opacity: 1;
-      transform: scale(1.28);
-    }
-
-    .feed-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 6px 12px 6px;
-    }
-
-    .feed-actions-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+    .feed-actions { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px 4px; }
+    .feed-actions-left { display: flex; align-items: center; gap: 15px; }
 
     .feed-icon-btn {
       border: none;
       background: transparent;
-      color: var(--text-main);
-      padding: 4px;
+      color: #0F1419;
+      padding: 2px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -2126,49 +2098,20 @@
       transition: transform 0.14s ease, color 0.18s ease;
     }
 
-    .feed-icon-btn.pulse-hit {
-      color: var(--phase-pulse);
-      transform: scale(1.22);
-    }
+    .feed-icon-btn.pulse-hit { color: #FF3040; transform: scale(1.24); }
+    .feed-icon-btn.liked { color: #FF3040; }
+    .feed-icon-btn.bookmarked { color: #0095F6; }
 
-    .feed-icon-btn.liked {
-      color: #E85D5D;
-    }
+    .feed-likes-line { padding: 2px 12px 3px; font-size: 12.5px; font-weight: 750; color: #0F1419; }
+    .feed-caption { padding: 0 12px 4px; font-size: 13px; color: #262626; line-height: 1.42; }
+    .feed-caption strong { color: #0F1419; font-weight: 750; }
+    .feed-comments-link { padding: 2px 12px 12px; font-size: 12px; color: #737373; }
 
-    .feed-icon-btn.bookmarked {
-      color: var(--primary);
-    }
-
-    .feed-caption {
-      padding: 2px 13px 13px;
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.48;
-    }
-
-    .feed-caption strong { color: var(--text-main); }
-
-    /* ================= SKIN 3: LONGFORM ARTICLE READER ================= */
-    .reader-rail {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      width: 4.5px;
-      pointer-events: none;
-      z-index: 124;
-      overflow: hidden;
-    }
+    /* ================= SKIN 3: EDITORIAL ARTICLE READER (LIGHT) ================= */
+    .reader-rail { position: fixed; top: 0; bottom: 0; width: 4px; pointer-events: none; z-index: 124; overflow: hidden; }
     .reader-rail-left { left: 0; }
     .reader-rail-right { right: 0; }
-
-    .reader-rail-tick {
-      position: absolute;
-      width: 4.5px;
-      height: 1.5px;
-      background-color: var(--text-muted);
-      opacity: 0.28;
-      z-index: 2;
-    }
+    .reader-rail-tick { position: absolute; width: 4px; height: 1.5px; background-color: rgba(0,0,0,0.18); z-index: 2; }
 
     .reader-rail-fill {
       position: absolute;
@@ -2179,99 +2122,79 @@
       will-change: transform;
     }
 
-    .reader-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .reader-topic-pills {
-      display: flex;
-      gap: 6px;
-    }
+    .reader-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .reader-topic-pills { display: flex; gap: 6px; }
 
     .reader-topic-btn {
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text-muted);
+      border: 1px solid #E4E4E7;
+      background-color: #F4F4F5;
+      color: #52525B;
       font-size: 11px;
-      font-weight: 750;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
     }
 
-    .reader-topic-btn.active {
-      background-color: var(--primary-tint);
-      color: var(--primary);
-      border-color: transparent;
-    }
+    .reader-topic-btn.active { background-color: #111111; color: #FFFFFF; border-color: #111111; }
 
     .reader-trigger {
-      border: 1px solid var(--border);
-      background-color: var(--surface);
-      color: var(--text-main);
+      border: 1px solid #E4E4E7;
+      background-color: #F4F4F5;
+      color: #111111;
       font-size: 12px;
-      font-weight: 750;
+      font-weight: 700;
       padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
     }
 
-    .reader-trigger.running {
-      border-color: var(--primary);
-      color: var(--primary);
-      background-color: var(--primary-tint);
-    }
+    .reader-trigger.running { border-color: #00A844; color: #00A844; background-color: rgba(0,168,68,0.10); }
 
-    .reader-article {
-      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
-      padding: 4px 4px 18px;
-    }
-
-    .reader-article.large-text p {
-      font-size: 17.5px;
-      line-height: 1.72;
-    }
+    .reader-article { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; padding: 2px 4px 18px; }
+    .reader-article.large-text p { font-size: 17.5px; line-height: 1.74; }
 
     .reader-kicker {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
       font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--primary);
-      margin-bottom: 6px;
+      color: #9A7418;
+      margin-bottom: 8px;
     }
 
-    .reader-article h2 {
-      font-size: 24px;
-      line-height: 1.22;
-      margin: 0 0 10px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
+    .reader-article h2 { font-size: 26px; line-height: 1.18; margin: 0 0 12px; font-weight: 700; letter-spacing: -0.015em; color: #111111; }
 
     .reader-byline {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
       font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
+      color: #6B7280;
+      margin-bottom: 18px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #E5E5E5;
     }
 
-    .reader-article p {
-      font-size: 15.5px;
-      line-height: 1.7;
-      color: var(--text-main);
-      opacity: 0.88;
-      margin: 0 0 14px;
+    .reader-article p { font-size: 16px; line-height: 1.72; color: rgba(26, 26, 26, 0.90); margin: 0 0 15px; }
+
+    .reader-article p.dropcap::first-letter {
+      float: left;
+      font-size: 46px;
+      line-height: 0.85;
+      padding-right: 8px;
+      padding-top: 4px;
+      font-weight: 700;
+      color: #111111;
+    }
+
+    .reader-quote {
+      border-left: 2.5px solid #9A7418;
+      padding: 4px 0 4px 14px;
+      margin: 18px 0;
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.5;
+      color: #111111;
     }
 
     .reader-bottom-bar {
@@ -2283,15 +2206,15 @@
       width: 100%;
       margin: 0 auto;
       padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--border);
-      background-color: var(--bg);
+      border-top: 1px solid #E5E5E5;
+      background-color: #FFFFFF;
       flex-shrink: 0;
     }
 
     .reader-aa-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-main);
+      border: 1px solid #E4E4E7;
+      background: #F4F4F5;
+      color: #111111;
       font-family: Georgia, serif;
       font-size: 13px;
       font-weight: 700;
@@ -2300,41 +2223,301 @@
       cursor: pointer;
     }
 
-    .reader-pace-dots {
+    .reader-pace-dots { display: inline-flex; align-items: center; gap: 5px; }
+    .reader-pace-dot { width: 7px; height: 7px; border-radius: 50%; background-color: rgba(0,0,0,0.14); transition: background-color 0.2s ease, transform 0.2s ease; }
+    .reader-pace-dot.lit { background-color: #00A844; transform: scale(1.18); }
+    .reader-bar-center { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #6B7280; }
+    .reader-pct-badge { color: #111111; font-weight: 800; }
+
+    /* ================= SKIN 4 & 5: CHAT (WHATSAPP & MS TEAMS LIGHT) ================= */
+    .chat-skin { padding: 0 !important; flex: 1; display: flex; flex-direction: column; min-height: 100%; }
+
+    .chat-skin.theme-wa {
+      background-color: #EFEAE2;
+      background-image: radial-gradient(rgba(11, 20, 26, 0.045) 1px, transparent 1px),
+                        radial-gradient(rgba(11, 20, 26, 0.03) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+      color: #111B21;
+    }
+
+    .chat-skin.theme-teams { background-color: #F5F5F5; color: #242424; }
+
+    .chat-messages { flex: 1; padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 8px; }
+
+    .chat-date-pill {
+      align-self: center;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+      color: #54656F;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.06);
+      margin: 2px 0 6px;
+    }
+
+    .theme-teams .chat-date-pill { background-color: transparent; box-shadow: none; color: #616161; font-size: 11.5px; }
+
+    .chat-bubble {
+      max-width: 82%;
+      padding: 7px 10px 6px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.38;
+      position: relative;
+      box-shadow: 0 1px 1px rgba(11,20,26,0.10);
+    }
+
+    .chat-bubble.in { align-self: flex-start; border-top-left-radius: 2px; }
+    .chat-bubble.out { align-self: flex-end; border-top-right-radius: 2px; }
+    .theme-wa .chat-bubble.in { background-color: #FFFFFF; color: #111B21; }
+    .theme-wa .chat-bubble.out { background-color: #D9FDD3; color: #111B21; }
+
+    .teams-row { display: flex; align-items: flex-start; gap: 9px; max-width: 90%; }
+    .teams-row.out { align-self: flex-end; justify-content: flex-end; }
+
+    .teams-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    .reader-pace-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--surface-soft);
-      border: 1px solid var(--border);
-      transition: background-color 0.2s ease, transform 0.2s ease;
+    .teams-bubble {
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      line-height: 1.42;
+      background-color: #FFFFFF;
+      border: 1px solid #E8E8E8;
+      color: #242424;
     }
 
-    .reader-pace-dot.lit {
-      background-color: var(--primary);
-      border-color: transparent;
-      transform: scale(1.18);
-    }
+    .teams-row.out .teams-bubble { background-color: #E8EBFA; border-color: #D5DAF5; color: #242424; }
+    .teams-msg-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
+    .teams-sender { font-size: 12px; font-weight: 750; color: #242424; }
+    .teams-time { font-size: 10.5px; color: #616161; }
 
-    .reader-bar-center {
-      display: flex;
+    .teams-react {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 750;
-      color: var(--text-muted);
+      gap: 4px;
+      margin-top: 5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      font-size: 11px;
+      color: #242424;
     }
 
-    .reader-pct-badge {
-      color: var(--text-main);
+    .chat-meta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; font-size: 10.5px; color: #667781; margin-top: 2px; }
+    .wa-check { color: #53BDEB; font-weight: 800; letter-spacing: -2px; margin-right: 2px; }
+
+    .chat-voice-bubble {
+      width: 86%;
+      max-width: 318px;
+      padding: 9px 11px 7px;
+      border-radius: 10px;
+      align-self: flex-end;
+      border-top-right-radius: 2px;
+      margin-top: 2px;
+      box-shadow: 0 1px 1px rgba(11,20,26,0.10);
+    }
+
+    .theme-wa .chat-voice-bubble { background-color: #D9FDD3; color: #111B21; }
+    .theme-teams .chat-voice-bubble { background-color: #E8EBFA; border: 1px solid #D5DAF5; border-radius: 8px; color: #242424; }
+
+    .chat-voice-row { display: flex; align-items: center; gap: 9px; }
+
+    .chat-voice-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(17, 27, 33, 0.10);
+      color: #111B21;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 13px;
       font-weight: 800;
     }
 
+    .theme-teams .chat-voice-play { background-color: rgba(91, 95, 199, 0.16); color: #5B5FC7; }
+    .chat-voice-play.pulse-hit { background-color: #E86A42 !important; color: #FFFFFF !important; transform: scale(1.1); }
+
+    .chat-wave-bars { flex: 1; height: 28px; display: flex; align-items: center; gap: 2.5px; }
+    .chat-wave-bar { flex: 1; border-radius: 999px; background-color: rgba(17, 27, 33, 0.22); transition: background-color 0.16s ease; }
+    .chat-wave-bar.lit { background-color: #00A884; }
+    .theme-teams .chat-wave-bar.lit { background-color: #5B5FC7; }
+
+    .chat-speed-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background-color: rgba(17, 27, 33, 0.10);
+      color: #111B21;
+      flex-shrink: 0;
+    }
+
+    .chat-voice-foot { display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin-top: 5px; color: #54656F; }
+
+    .chat-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 7px 10px calc(9px + env(safe-area-inset-bottom));
+      flex-shrink: 0;
+    }
+
+    .chat-input-bar.theme-wa { background-color: #F0F2F5; border-top: 1px solid rgba(0,0,0,0.06); }
+    .chat-input-bar.theme-teams { background-color: #FFFFFF; border-top: 1px solid #E5E5E5; }
+
+    .chat-input-fake {
+      flex: 1;
+      height: 42px;
+      border-radius: 21px;
+      padding: 0 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      color: #667781;
+      background-color: #FFFFFF;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .chat-input-bar.theme-teams .chat-input-fake { background-color: #F5F5F5; border-radius: 8px; border-color: #E5E5E5; }
+    .chat-input-left { display: flex; align-items: center; gap: 9px; }
+    .chat-input-right { display: flex; align-items: center; gap: 11px; opacity: 0.78; }
+
+    .chat-mic-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background-color: #00A884;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background-color 0.2s ease;
+    }
+
+    .chat-input-bar.theme-teams .chat-mic-btn { background-color: #5B5FC7; border-radius: 8px; }
+    .chat-mic-btn.running { background-color: #E86A42 !important; transform: scale(1.06); }
+
+    #stealth-skin-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    /* ================= AUTOMATIC iOS DARK MODE FOR ALL 5 STEALTH SKINS ================= */
+    @media (prefers-color-scheme: dark) {
+      #stealth-overlay {
+        --mkt-grid: rgba(255, 255, 255, 0.07);
+        --mkt-base-grid: rgba(255, 255, 255, 0.14);
+        --mkt-axis: #8A94A6;
+        --mkt-dot-stroke: #0B0D10;
+      }
+
+      #stealth-overlay.skin-messenger { background-color: #0B141A; color: #E9EDEF; }
+      #stealth-overlay.skin-teams { background-color: #1F1F23; color: #F3F4F6; }
+      #stealth-overlay.skin-chart { background-color: #0B0D10; color: #F4F6F8; }
+      #stealth-overlay.skin-feed { background-color: #000000; color: #F5F5F5; }
+      #stealth-overlay.skin-reader { background-color: #121212; color: #EAEAEA; }
+
+      .skin-messenger .stealth-topbar { background-color: #1F2C34; border-bottom-color: rgba(255,255,255,0.06); }
+      .skin-teams .stealth-topbar { background-color: #29292E; border-bottom-color: rgba(255,255,255,0.07); }
+      .skin-chart .stealth-topbar { background-color: #0B0D10; border-bottom-color: rgba(255,255,255,0.06); }
+      .skin-feed .stealth-topbar { background-color: #000000; border-bottom-color: rgba(255,255,255,0.08); }
+      .skin-reader .stealth-topbar { background-color: #121212; border-bottom-color: rgba(255,255,255,0.08); }
+      .stealth-presence-dot { border-color: #29292E; }
+
+      .stealth-bottom-nav { background-color: inherit; border-top-color: rgba(255,255,255,0.08); }
+      .stealth-nav-item { color: rgba(255,255,255,0.5); }
+      .stealth-nav-item.active { color: #FFFFFF; }
+
+      /* Chart Dark */
+      .mkt-isin, .mkt-tab, .mkt-stat-lbl, .mkt-section-lbl, .mkt-wl-sub { color: #8A94A6; }
+      .mkt-delta, .mkt-wl-chg { color: #00C805; }
+      .mkt-wl-chg.neg { color: #FF5000; }
+      .mkt-live-pill { background-color: #16191F; border-color: rgba(255,255,255,0.12); color: #F4F6F8; }
+      .mkt-tabs { border-bottom-color: rgba(255,255,255,0.08); }
+      .mkt-tab.active { background-color: rgba(255,255,255,0.1); color: #FFFFFF; }
+      .mkt-trade-buy { background-color: #FFFFFF; color: #0B0D10; }
+      .mkt-trade-sell { background-color: #1A1E26; color: #FFFFFF; border-color: rgba(255,255,255,0.12); }
+      .mkt-stat-box, .mkt-wl-row { background-color: #14171D; border-color: rgba(255,255,255,0.06); color: #F4F6F8; }
+      .mkt-stat-val { color: #F4F6F8; }
+      .mkt-wl-row.active { border-color: rgba(255,255,255,0.28); background-color: #14171D; }
+
+      /* Feed Dark */
+      .feed-sticky-hud, .feed-card { background-color: #000000; border-bottom-color: rgba(255,255,255,0.09); }
+      .feed-story-seg { background-color: rgba(255,255,255,0.18); }
+      .feed-story-seg.lit { background-color: #FFFFFF; }
+      .feed-story-ring.seen { background: rgba(255,255,255,0.22); }
+      .feed-story-inner { border-color: #000000; }
+      .feed-story-own { background: #262626; color: #FFFFFF !important; }
+      .feed-story-lbl { color: rgba(255,255,255,0.82); }
+      .feed-name, .feed-icon-btn, .feed-likes-line, .feed-caption strong { color: #FFFFFF; }
+      .feed-caption { color: rgba(255,255,255,0.88); }
+      .feed-time, .feed-comments-link, .feed-more-dots { color: rgba(255,255,255,0.55); }
+      .feed-dot { background-color: rgba(255,255,255,0.28); }
+
+      /* Reader Dark */
+      .reader-rail-tick { background-color: rgba(255,255,255,0.22); }
+      .reader-topic-btn, .reader-trigger, .reader-aa-btn { background-color: #1B1B1D; border-color: rgba(255,255,255,0.14); color: #EAEAEA; }
+      .reader-topic-btn.active { background-color: #EAEAEA; color: #121212; border-color: #EAEAEA; }
+      .reader-kicker { color: #D4AF37; }
+      .reader-article h2, .reader-article p.dropcap::first-letter, .reader-quote, .reader-pct-badge { color: #FFFFFF; }
+      .reader-quote { border-left-color: #D4AF37; }
+      .reader-byline, .reader-bar-center { color: #9A9AA2; border-bottom-color: rgba(255,255,255,0.1); }
+      .reader-article p { color: rgba(238,238,240,0.9); }
+      .reader-bottom-bar { background-color: #121212; border-top-color: rgba(255,255,255,0.08); }
+      .reader-pace-dot { background-color: rgba(255,255,255,0.14); }
+
+      /* Messenger & Teams Dark */
+      .chat-skin.theme-wa {
+        background-color: #0B141A;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+                          radial-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        color: #E9EDEF;
+      }
+      .chat-skin.theme-teams { background-color: #1F1F23; color: #F3F4F6; }
+      .chat-date-pill { background-color: #182229; color: #8696A0; box-shadow: none; }
+      .theme-teams .chat-date-pill { color: #9CA3AF; }
+      .theme-wa .chat-bubble.in { background-color: #1F2C34; color: #E9EDEF; }
+      .theme-wa .chat-bubble.out, .theme-wa .chat-voice-bubble { background-color: #005C4B; color: #E9EDEF; }
+      .teams-bubble { background-color: #29292E; border-color: rgba(255,255,255,0.06); color: #F3F4F6; }
+      .teams-row.out .teams-bubble, .theme-teams .chat-voice-bubble { background-color: #3D4070; border-color: transparent; color: #FFFFFF; }
+      .teams-sender { color: #D1D5DB; }
+      .teams-time { color: #8A8F98; }
+      .teams-react { background-color: rgba(255,255,255,0.08); border-color: transparent; color: #F3F4F6; }
+      .chat-meta, .chat-voice-foot { color: rgba(233, 237, 239, 0.68); }
+      .chat-voice-play, .chat-speed-pill { background-color: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+      .theme-teams .chat-voice-play { background-color: rgba(255,255,255,0.16); color: #FFFFFF; }
+      .chat-wave-bar { background-color: rgba(255, 255, 255, 0.28); }
+      .chat-input-bar.theme-wa { background-color: #0B141A; border-top-color: transparent; }
+      .chat-input-bar.theme-teams { background-color: #1F1F23; border-top-color: rgba(255,255,255,0.07); }
+      .chat-input-fake { background-color: #1F2C34; border-color: transparent; color: #8696A0; }
+      .chat-input-bar.theme-teams .chat-input-fake { background-color: #29292E; border-color: transparent; }
+      .chat-input-bar.theme-teams .chat-mic-btn { background-color: #6264A7; }
+    }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -2403,7 +2586,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v22</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v25</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -2848,6 +3031,8 @@
         <div class="setting-section">
           <div class="setting-heading" data-i18n="setStealthHead">Stealth Camouflage (Eye Icon)</div>
           <div class="pill-group" id="stealth-skin-group">
+            <button class="pill-opt" data-skin="messenger" data-i18n="skinMessenger">Messenger</button>
+            <button class="pill-opt" data-skin="teams" data-i18n="skinTeams">Team-Chat</button>
             <button class="pill-opt" data-skin="chart" data-i18n="skinChart">Market Chart</button>
             <button class="pill-opt" data-skin="feed" data-i18n="skinFeed">Social Feed</button>
             <button class="pill-opt" data-skin="reader" data-i18n="skinReader">Reader</button>
@@ -2952,7 +3137,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v22 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v25 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -2969,28 +3154,38 @@
     </div>
   </div>
 
-  <!-- Camouflage Stealth Overlay (v22: Authentic Brokerage / Editorial Feed / Longform Reader) -->
-  <div id="stealth-overlay" class="hidden">
+  <!-- Camouflage Stealth Overlay (v24: Native-Look Messenger / Teams / Brokerage / Feed / Reader) -->
+  <div id="stealth-overlay" class="hidden skin-messenger">
     <div class="stealth-progress-hairline">
       <div class="stealth-progress-hairline-fill" id="stealth-progress-fill"></div>
     </div>
 
-    <!-- Top App Chrome (Double-tap anywhere here to exit Stealth) -->
+    <!-- Adaptive Native Top Bar (Double-tap header or tap back chevron to exit Stealth) -->
     <div class="stealth-topbar" id="stealth-topbar" title="Double-tap to exit Stealth">
       <div class="stealth-topbar-left">
-        <span class="stealth-brand" id="stealth-topbar-title">Markets</span>
-        <span class="stealth-sub-pill tabular" id="stealth-topbar-pill">XETRA · Live</span>
+        <button class="stealth-back-btn" id="btn-stealth-exit" aria-label="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="stealth-top-avatar hidden" id="stealth-top-avatar" style="background:linear-gradient(135deg,#2B5876,#4E4376);">
+          <span id="stealth-avatar-initials">AM</span>
+          <span class="stealth-presence-dot hidden" id="stealth-presence-dot"></span>
+        </div>
+        <div class="stealth-title-stack">
+          <span class="stealth-brand" id="stealth-topbar-title">Alex M.</span>
+          <span class="stealth-sub-line tabular" id="stealth-topbar-pill">online</span>
+        </div>
       </div>
-      <button class="stealth-exit-btn" id="btn-stealth-exit" aria-label="Exit Stealth">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-          <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-          <line x1="1" y1="1" x2="23" y2="23"/>
-        </svg>
-      </button>
+      <div class="stealth-topbar-right" id="stealth-topbar-right">
+        <button class="stealth-chrome-icon" id="btn-stealth-right-1" aria-label="Action">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        </button>
+        <button class="stealth-chrome-icon" id="btn-stealth-right-2" aria-label="More">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </button>
+      </div>
     </div>
 
-    <!-- Pinned HUD for Social Feed (always visible even while scrolling posts) -->
+    <!-- Pinned HUD for Social Feed (Stories Tray + 5-bar progress) -->
     <div class="feed-sticky-hud hidden" id="feed-sticky-hud">
       <div class="feed-story-bars" id="feed-story-bars">
         <span class="feed-story-seg"></span>
@@ -2999,12 +3194,27 @@
         <span class="feed-story-seg"></span>
         <span class="feed-story-seg"></span>
       </div>
-      <div class="feed-chips" id="feed-chips">
-        <button class="feed-chip active">For You</button>
-        <button class="feed-chip">Architecture</button>
-        <button class="feed-chip">Nordic</button>
-        <button class="feed-chip">Light</button>
-        <button class="feed-chip">Minimal</button>
+      <div class="feed-stories-tray">
+        <div class="feed-story-item">
+          <div class="feed-story-ring seen"><div class="feed-story-inner feed-story-own">+</div></div>
+          <span class="feed-story-lbl">Story</span>
+        </div>
+        <div class="feed-story-item">
+          <div class="feed-story-ring"><div class="feed-story-inner" style="background:linear-gradient(135deg,#2E4A5B,#5B869C);">NA</div></div>
+          <span class="feed-story-lbl">nordic.arch</span>
+        </div>
+        <div class="feed-story-item">
+          <div class="feed-story-ring"><div class="feed-story-inner" style="background:linear-gradient(135deg,#5D4037,#A1887F);">BK</div></div>
+          <span class="feed-story-lbl">bauhaus</span>
+        </div>
+        <div class="feed-story-item">
+          <div class="feed-story-ring"><div class="feed-story-inner" style="background:linear-gradient(135deg,#24473A,#4A8B74);">KL</div></div>
+          <span class="feed-story-lbl">kyoto.sp</span>
+        </div>
+        <div class="feed-story-item">
+          <div class="feed-story-ring seen"><div class="feed-story-inner" style="background:linear-gradient(135deg,#3A3D4D,#6B7280);">MD</div></div>
+          <span class="feed-story-lbl">minimal.de</span>
+        </div>
       </div>
     </div>
 
@@ -3032,41 +3242,46 @@
           <svg width="100%" height="162" viewBox="0 0 320 162" preserveAspectRatio="none">
             <defs>
               <linearGradient id="mkt-area-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" id="mkt-grad-top" stop-color="#2FA67E" stop-opacity="0.26"/>
-                <stop offset="100%" stop-color="#2FA67E" stop-opacity="0.0"/>
+                <stop offset="0%" id="mkt-grad-top" stop-color="#00C805" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#00C805" stop-opacity="0.0"/>
               </linearGradient>
             </defs>
-            <line x1="0" y1="22" x2="282" y2="22" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="0" y1="80" x2="282" y2="80" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
-            <line x1="0" y1="138" x2="282" y2="138" stroke="var(--border)" stroke-width="1"/>
-            <text x="286" y="25" font-size="9" font-weight="700" fill="var(--text-muted)" id="mkt-axis-top">144.0</text>
-            <text x="286" y="83" font-size="9" font-weight="700" fill="var(--text-muted)" id="mkt-axis-mid">142.0</text>
-            <text x="286" y="141" font-size="9" font-weight="700" fill="var(--text-muted)" id="mkt-axis-bot">140.0</text>
+            <line x1="0" y1="22" x2="282" y2="22" stroke="var(--mkt-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="0" y1="80" x2="282" y2="80" stroke="var(--mkt-grid)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="0" y1="138" x2="282" y2="138" stroke="var(--mkt-base-grid)" stroke-width="1" stroke-dasharray="2 3"/>
+            <text x="286" y="25" font-size="9" font-weight="650" fill="var(--mkt-axis)" id="mkt-axis-top">144.0</text>
+            <text x="286" y="83" font-size="9" font-weight="650" fill="var(--mkt-axis)" id="mkt-axis-mid">142.0</text>
+            <text x="286" y="141" font-size="9" font-weight="650" fill="var(--mkt-axis)" id="mkt-axis-bot">140.0</text>
             <path id="mkt-chart-area" d="" fill="url(#mkt-area-grad)"/>
-            <path id="mkt-chart-line" d="" fill="none" stroke="#2FA67E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle id="mkt-chart-dot" cx="276" cy="138" r="4.5" fill="#2FA67E" stroke="#FFFFFF" stroke-width="1.6"/>
+            <path id="mkt-chart-line" d="" fill="none" stroke="#00C805" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle id="mkt-chart-dot" cx="276" cy="138" r="4.2" fill="#00C805" stroke="var(--mkt-dot-stroke)" stroke-width="1.6"/>
           </svg>
         </div>
 
         <div class="mkt-tabs">
-          <button class="mkt-tab active" id="btn-mkt-1d">1D</button>
+          <button class="mkt-tab active" id="btn-mkt-1d">1T</button>
           <button class="mkt-tab">1W</button>
           <button class="mkt-tab">1M</button>
-          <button class="mkt-tab">1Y</button>
+          <button class="mkt-tab">1J</button>
           <button class="mkt-tab" id="btn-mkt-max">MAX</button>
+        </div>
+
+        <div class="mkt-trade-row">
+          <button class="mkt-trade-btn mkt-trade-buy" id="btn-mkt-buy">Kaufen</button>
+          <button class="mkt-trade-btn mkt-trade-sell" id="btn-mkt-sell">Sparplan</button>
         </div>
 
         <div class="mkt-stats">
           <div class="mkt-stat-box">
-            <div class="mkt-stat-lbl" id="mkt-lbl-tick">Next Tick</div>
-            <div class="mkt-stat-val tabular" id="mkt-sync-val">Tap LIVE</div>
+            <div class="mkt-stat-lbl" id="mkt-lbl-tick">Nächster Tick</div>
+            <div class="mkt-stat-val tabular" id="mkt-sync-val">Tippe LIVE</div>
           </div>
           <div class="mkt-stat-box">
-            <div class="mkt-stat-lbl" id="mkt-lbl-next">Next Bid</div>
+            <div class="mkt-stat-lbl" id="mkt-lbl-next">Nächstes Gebot</div>
             <div class="mkt-stat-val tabular" id="mkt-next-val">+0.25%</div>
           </div>
           <div class="mkt-stat-box">
-            <div class="mkt-stat-lbl" id="mkt-lbl-vol">Volume</div>
+            <div class="mkt-stat-lbl" id="mkt-lbl-vol">Volumen</div>
             <div class="mkt-stat-val tabular" id="mkt-vol-val">1.42M</div>
           </div>
         </div>
@@ -3078,6 +3293,7 @@
               <div class="mkt-wl-sym">VRN Global Core</div>
               <div class="mkt-wl-sub">IE00B4L5Y983 · XETRA</div>
             </div>
+            <svg width="46" height="20" viewBox="0 0 46 20" fill="none"><polyline points="2,16 10,13 18,15 26,8 34,10 44,4" stroke="#00C805" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div class="mkt-wl-right tabular">
               <div class="mkt-wl-price">140.00 €</div>
               <div class="mkt-wl-chg">+0.84%</div>
@@ -3088,6 +3304,7 @@
               <div class="mkt-wl-sym">MSCI World Tech</div>
               <div class="mkt-wl-sub">IE00BM67HT60 · XETRA</div>
             </div>
+            <svg width="46" height="20" viewBox="0 0 46 20" fill="none"><polyline points="2,15 12,11 20,12 28,6 36,7 44,3" stroke="#00C805" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div class="mkt-wl-right tabular">
               <div class="mkt-wl-price">96.40 €</div>
               <div class="mkt-wl-chg">+1.12%</div>
@@ -3098,6 +3315,7 @@
               <div class="mkt-wl-sym">Euro Stoxx 50</div>
               <div class="mkt-wl-sub">DE0005933956 · XETRA</div>
             </div>
+            <svg width="46" height="20" viewBox="0 0 46 20" fill="none"><polyline points="2,6 10,8 18,7 26,13 35,11 44,16" stroke="#FF5000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div class="mkt-wl-right tabular">
               <div class="mkt-wl-price">52.80 €</div>
               <div class="mkt-wl-chg neg">-0.18%</div>
@@ -3106,9 +3324,8 @@
         </div>
       </div>
 
-      <!-- ============ SKIN 2: EDITORIAL SOCIAL FEED ============ -->
+      <!-- ============ SKIN 2: INSTAGRAM-STYLE SOCIAL FEED ============ -->
       <div class="stealth-skin hidden" id="stealth-skin-feed">
-        <!-- Post 1 (Primary active card with carousel dots & live timestamp) -->
         <article class="feed-card">
           <div class="feed-head">
             <div class="feed-author">
@@ -3118,31 +3335,31 @@
                 <div class="feed-time tabular" id="feed-timestamp">Aarhus · 2h</div>
               </div>
             </div>
-            <span style="color:var(--text-muted);font-weight:800;">···</span>
+            <span class="feed-more-dots">···</span>
           </div>
 
           <div class="feed-media">
-            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+            <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <linearGradient id="fp1-sky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1A2634"/>
-                  <stop offset="60%" stop-color="#354B5E"/>
-                  <stop offset="100%" stop-color="#C88D63"/>
+                  <stop offset="0%" stop-color="#131E2A"/>
+                  <stop offset="55%" stop-color="#2C4256"/>
+                  <stop offset="100%" stop-color="#D4956A"/>
                 </linearGradient>
                 <linearGradient id="fp1-water" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#2B3D4D"/>
-                  <stop offset="100%" stop-color="#111820"/>
+                  <stop offset="0%" stop-color="#223240"/>
+                  <stop offset="100%" stop-color="#0C1218"/>
                 </linearGradient>
               </defs>
-              <rect width="400" height="300" fill="url(#fp1-sky)"/>
-              <circle cx="305" cy="148" r="32" fill="#F2C99D" opacity="0.85"/>
-              <path d="M0 190 L95 128 L190 178 L278 135 L400 185 L400 205 L0 205 Z" fill="#1F2D3A"/>
-              <rect x="0" y="200" width="400" height="100" fill="url(#fp1-water)"/>
-              <rect x="64" y="138" width="128" height="62" fill="#E6E1D6"/>
-              <rect x="78" y="150" width="44" height="36" fill="#233240"/>
-              <rect x="132" y="150" width="46" height="50" fill="#D99B66" opacity="0.85"/>
-              <line x1="60" y1="138" x2="196" y2="138" stroke="#18222B" stroke-width="4"/>
-              <rect x="132" y="205" width="46" height="40" fill="#D99B66" opacity="0.18"/>
+              <rect width="400" height="340" fill="url(#fp1-sky)"/>
+              <circle cx="305" cy="162" r="34" fill="#F6D1A8" opacity="0.88"/>
+              <path d="M0 210 L95 142 L190 194 L278 148 L400 202 L400 225 L0 225 Z" fill="#1A2632"/>
+              <rect x="0" y="218" width="400" height="122" fill="url(#fp1-water)"/>
+              <rect x="64" y="152" width="132" height="66" fill="#EBE5DA"/>
+              <rect x="78" y="165" width="46" height="38" fill="#1E2C38"/>
+              <rect x="134" y="165" width="48" height="53" fill="#E09D64" opacity="0.9"/>
+              <line x1="58" y1="152" x2="202" y2="152" stroke="#141D25" stroke-width="4.5"/>
+              <rect x="134" y="222" width="48" height="46" fill="#E09D64" opacity="0.16"/>
             </svg>
           </div>
 
@@ -3157,31 +3374,27 @@
           <div class="feed-actions">
             <div class="feed-actions-left">
               <button class="feed-icon-btn feed-like-btn" id="feed-heart-icon" aria-label="Like">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                </svg>
-                <span class="tabular">1,284</span>
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               </button>
               <button class="feed-icon-btn" aria-label="Comment">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                </svg>
-                <span class="tabular">42</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </button>
+              <button class="feed-icon-btn" aria-label="Share">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               </button>
             </div>
             <button class="feed-icon-btn feed-bm-trigger" id="btn-feed-bookmark" aria-label="Save">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-              </svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
             </button>
           </div>
 
+          <div class="feed-likes-line tabular">1.284 „Gefällt mir“-Angaben</div>
           <div class="feed-caption" id="feed-caption-1">
-            <strong>nordic.architecture</strong> Coastal timber pavilion facing the afternoon sun. Clean horizontal lines over dark slate water. <span id="feed-status-tag" style="color:var(--primary);font-weight:750;"></span>
+            <strong>nordic.architecture</strong> Coastal timber pavilion facing the afternoon sun. Clean horizontal lines over dark slate water. <span id="feed-status-tag" style="color:#3897F0;font-weight:750;"></span>
           </div>
+          <div class="feed-comments-link">Alle 42 Kommentare ansehen</div>
         </article>
 
-        <!-- Post 2 (Scrollable content for genuine realism) -->
         <article class="feed-card">
           <div class="feed-head">
             <div class="feed-author">
@@ -3191,104 +3404,54 @@
                 <div class="feed-time">Dessau · 5h</div>
               </div>
             </div>
-            <span style="color:var(--text-muted);font-weight:800;">···</span>
+            <span class="feed-more-dots">···</span>
           </div>
 
           <div class="feed-media">
-            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-              <rect width="400" height="300" fill="#23272D"/>
-              <polygon points="0,300 0,80 185,42 185,300" fill="#D8D2C5"/>
-              <polygon points="185,42 400,98 400,300 185,300" fill="#B5AFA2"/>
-              <rect x="34" y="102" width="118" height="16" fill="#20262D"/>
-              <rect x="34" y="138" width="118" height="16" fill="#20262D"/>
-              <rect x="34" y="174" width="118" height="16" fill="#20262D"/>
-              <rect x="218" y="110" width="136" height="92" fill="#2D3A46"/>
-              <line x1="264" y1="110" x2="264" y2="202" stroke="#D8D2C5" stroke-width="3"/>
-              <line x1="310" y1="110" x2="310" y2="202" stroke="#D8D2C5" stroke-width="3"/>
-              <circle cx="330" cy="48" r="18" fill="#E07A3A" opacity="0.9"/>
+            <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
+              <rect width="400" height="340" fill="#1F2328"/>
+              <polygon points="0,340 0,90 185,48 185,340" fill="#DCD6C9"/>
+              <polygon points="185,48 400,110 400,340 185,340" fill="#B5AFA2"/>
+              <rect x="34" y="114" width="118" height="18" fill="#1C2228"/>
+              <rect x="34" y="154" width="118" height="18" fill="#1C2228"/>
+              <rect x="34" y="194" width="118" height="18" fill="#1C2228"/>
+              <rect x="218" y="124" width="136" height="104" fill="#2A3642"/>
+              <line x1="264" y1="124" x2="264" y2="228" stroke="#DCD6C9" stroke-width="3"/>
+              <line x1="310" y1="124" x2="310" y2="228" stroke="#DCD6C9" stroke-width="3"/>
+              <circle cx="330" cy="54" r="20" fill="#E07A3A" opacity="0.9"/>
             </svg>
           </div>
 
           <div class="feed-actions">
             <div class="feed-actions-left">
               <button class="feed-icon-btn feed-like-btn" aria-label="Like">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                </svg>
-                <span class="tabular">892</span>
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
               </button>
               <button class="feed-icon-btn" aria-label="Comment">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                </svg>
-                <span class="tabular">19</span>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </button>
             </div>
             <button class="feed-icon-btn feed-bm-trigger" aria-label="Save">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-              </svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
             </button>
           </div>
 
+          <div class="feed-likes-line tabular">892 „Gefällt mir“-Angaben</div>
           <div class="feed-caption" id="feed-caption-2">
             <strong>bauhaus.archive</strong> Curtain-wall geometry and winter shadow lines on raw concrete.
           </div>
+          <div class="feed-comments-link">Alle 19 Kommentare ansehen</div>
         </article>
+      </div>
 
-        <!-- Post 3 -->
-        <article class="feed-card">
-          <div class="feed-head">
-            <div class="feed-author">
-              <div class="feed-avatar" style="background:linear-gradient(135deg,#24473A,#4A8B74);">KL</div>
-              <div>
-                <div class="feed-name">kyoto.spaces</div>
-                <div class="feed-time">Kyoto · 9h</div>
-              </div>
-            </div>
-            <span style="color:var(--text-muted);font-weight:800;">···</span>
-          </div>
+      <!-- ============ SKIN 4: MESSENGER CHAT (WhatsApp Dark Style) ============ -->
+      <div class="stealth-skin chat-skin theme-wa hidden" id="stealth-skin-messenger">
+        <div class="chat-messages" id="wa-messages"></div>
+      </div>
 
-          <div class="feed-media">
-            <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
-              <rect width="400" height="300" fill="#171E1B"/>
-              <rect x="46" y="34" width="308" height="200" fill="#2A3530"/>
-              <rect x="66" y="54" width="120" height="160" fill="#ECE6DA" opacity="0.88"/>
-              <line x1="106" y1="54" x2="106" y2="214" stroke="#8E8679" stroke-width="2"/>
-              <line x1="146" y1="54" x2="146" y2="214" stroke="#8E8679" stroke-width="2"/>
-              <line x1="66" y1="108" x2="186" y2="108" stroke="#8E8679" stroke-width="2"/>
-              <line x1="66" y1="162" x2="186" y2="162" stroke="#8E8679" stroke-width="2"/>
-              <ellipse cx="275" cy="184" rx="46" ry="22" fill="#3C594B"/>
-              <rect x="0" y="234" width="400" height="66" fill="#231D18"/>
-            </svg>
-          </div>
-
-          <div class="feed-actions">
-            <div class="feed-actions-left">
-              <button class="feed-icon-btn feed-like-btn" aria-label="Like">
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                </svg>
-                <span class="tabular">2,105</span>
-              </button>
-              <button class="feed-icon-btn" aria-label="Comment">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                </svg>
-                <span class="tabular">67</span>
-              </button>
-            </div>
-            <button class="feed-icon-btn feed-bm-trigger" aria-label="Save">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-              </svg>
-            </button>
-          </div>
-
-          <div class="feed-caption" id="feed-caption-3">
-            <strong>kyoto.spaces</strong> Diffused morning light through shoji paper overlooking a quiet moss courtyard.
-          </div>
-        </article>
+      <!-- ============ SKIN 5: TEAM CHAT (MS Teams Dark Style) ============ -->
+      <div class="stealth-skin chat-skin theme-teams hidden" id="stealth-skin-teams">
+        <div class="chat-messages" id="teams-messages"></div>
       </div>
 
       <!-- ============ SKIN 3: LONGFORM ARTICLE READER ============ -->
@@ -3311,7 +3474,7 @@
             <button class="reader-topic-btn active" data-article="0">Akustik</button>
             <button class="reader-topic-btn" data-article="1">Architektur</button>
           </div>
-          <button class="reader-trigger" id="btn-reader-toggle">▶ 4 min read</button>
+          <button class="reader-trigger" id="btn-reader-toggle">▶ 4 Min.</button>
         </div>
 
         <article class="reader-article" id="reader-article-body"></article>
@@ -3322,22 +3485,44 @@
     <!-- Bottom Bar for Chart & Feed -->
     <nav class="stealth-bottom-nav hidden" id="stealth-bottom-nav">
       <button class="stealth-nav-item active" id="stealth-nav-0">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span id="stealth-nav-lbl-0">Markets</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span id="stealth-nav-lbl-0">Märkte</span>
       </button>
       <button class="stealth-nav-item" id="stealth-nav-1">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <span id="stealth-nav-lbl-1">Search</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span id="stealth-nav-lbl-1">Suche</span>
       </button>
       <button class="stealth-nav-item" id="stealth-nav-2">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
         <span id="stealth-nav-lbl-2">Watchlist</span>
       </button>
       <button class="stealth-nav-item" id="stealth-nav-3">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span id="stealth-nav-lbl-3">Profile</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="stealth-nav-lbl-3">Depot</span>
       </button>
     </nav>
+
+    <!-- Sticky Chat Input Bar for Messenger & Teams -->
+    <div class="chat-input-bar hidden" id="chat-input-bar">
+      <div class="chat-input-fake">
+        <div class="chat-input-left">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          <span id="chat-input-placeholder">Nachricht</span>
+        </div>
+        <div class="chat-input-right">
+          <span class="tabular" id="chat-input-next" style="font-size:11.5px;font-weight:700;"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+        </div>
+      </div>
+      <button class="chat-mic-btn" id="btn-chat-toggle" aria-label="Start / Pause">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </button>
+    </div>
 
     <!-- Sticky Bottom Reader Bar for Skin 3 -->
     <div class="reader-bottom-bar hidden" id="reader-bottom-bar">
@@ -3354,9 +3539,7 @@
         <span id="reader-footer-right">§ —</span>
       </div>
       <button class="feed-icon-btn" id="btn-reader-bm" aria-label="Bookmark">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
-        </svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       </button>
     </div>
   </div>
@@ -3630,7 +3813,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v22',
+          updateTitle: 'Updated to v25',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -3792,6 +3975,8 @@
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Color Theme',
           setStealthHead: 'Stealth Camouflage (Eye Icon)',
+          skinMessenger: 'Messenger',
+          skinTeams: 'Team Chat',
           skinChart: 'Market Chart',
           skinFeed: 'Social Feed',
           skinReader: 'Reader',
@@ -3967,7 +4152,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v22 aktualisiert',
+          updateTitle: 'Auf v25 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -4129,6 +4314,8 @@
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Farbthema',
           setStealthHead: 'Stealth-Tarnung (Auge-Symbol)',
+          skinMessenger: 'Messenger',
+          skinTeams: 'Team-Chat',
           skinChart: 'Börsen-Chart',
           skinFeed: 'Social-Feed',
           skinReader: 'Artikel',
@@ -4311,7 +4498,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 22;
+      const APP_VERSION = 25;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -5820,16 +6007,25 @@
         const legEl = document.getElementById('stealth-skin-legend');
         if (legEl) {
           const isDe = getLang() === 'de';
+          const swipeHint = isDe
+            ? ' <strong>Wechseln:</strong> Links/Rechts wischen.'
+            : ' <strong>Switch:</strong> Swipe left/right.';
           const legends = {
-            chart: isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf <em>LIVE</em> oder <em>1D</em> (<em>MAX</em> stoppt bei Pause). <strong>Chiffre:</strong> Kurs-Delta = exakte Stufe (+0,25 % bis +1,00 %), Kurve = live Verlauf, <em>Nächster Tick</em> = Countdown, <em>Nächstes Gebot</em> = kommende Stufe. <strong>Beenden:</strong> Doppeltipp auf Kopfzeile.'
-              : '<strong>Start/Pause:</strong> Tap <em>LIVE</em> or <em>1D</em> (<em>MAX</em> resets when paused). <strong>Cipher:</strong> Delta = exact stage (+0.25% to +1.00%), line = live curve, <em>Next Tick</em> = countdown, <em>Next Bid</em> = upcoming tier. <strong>Exit:</strong> Double-tap header.',
-            feed: isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf ein <em>Lesezeichen</em>. <strong>Chiffre:</strong> 5 Story-Balken oben (bleiben beim Scrollen sichtbar) &amp; Karussell-Punkte = Stufe, Herz pulsiert bei schnellen Pulsen, Zeitstempel oben = Countdown. <strong>Beenden:</strong> Doppeltipp auf Kopfzeile.'
-              : '<strong>Start/Pause:</strong> Tap any <em>Bookmark</em> icon. <strong>Cipher:</strong> Pinned 5-bar story header (stays visible while scrolling) &amp; carousel dots = stage, heart pulses on fast pulses, top badge = countdown. <strong>Exit:</strong> Double-tap header.',
-            reader: isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf <em>▶ Lesezeit</em> oder das <em>Lesezeichen</em> unten rechts. <strong>Chiffre:</strong> Randbalken + 5 Punkte &amp; Prozentzahl unten = exakte Spannung (0–100 %), <em>§ X</em> = Countdown. <strong>Beenden:</strong> Doppeltipp auf Kopfzeile.'
-              : '<strong>Start/Pause:</strong> Tap <em>▶ read time</em> or bottom-right <em>Bookmark</em>. <strong>Cipher:</strong> Margin rails + 5 bottom dots &amp; percentage = exact tension (0–100%), <em>§ X</em> = countdown. <strong>Exit:</strong> Double-tap header.'
+            messenger: (isDe
+              ? '<strong>Start/Pause:</strong> Tippe auf das <em>Mikrofon</em> unten rechts oder den Play-Button der Sprachnachricht. <strong>Chiffre:</strong> Balken der Sprachnachricht = Spannung (0–100 %), Zeit = Countdown.'
+              : '<strong>Start/Pause:</strong> Tap the <em>Mic</em> button or voice-note Play button. <strong>Cipher:</strong> Voice-note waveform bars = tension (0–100%), timer = countdown.') + swipeHint,
+            teams: (isDe
+              ? '<strong>Start/Pause:</strong> Tippe auf das <em>Mikrofon</em> unten rechts oder den Play-Button der Audio-Notiz. <strong>Chiffre:</strong> Balken = Spannung (0–100 %), Status oben = Phase &amp; Countdown.'
+              : '<strong>Start/Pause:</strong> Tap the <em>Mic</em> button or audio-clip Play button. <strong>Cipher:</strong> Bars = tension (0–100%), top status = phase &amp; countdown.') + swipeHint,
+            chart: (isDe
+              ? '<strong>Start/Pause:</strong> Tippe auf <em>LIVE</em> oder <em>1D</em> (<em>MAX</em> stoppt bei Pause). <strong>Chiffre:</strong> Delta = Stufe (+0,25 % bis +1,00 %), <em>Nächster Tick</em> = Countdown.'
+              : '<strong>Start/Pause:</strong> Tap <em>LIVE</em> or <em>1D</em> (<em>MAX</em> resets when paused). <strong>Cipher:</strong> Delta = exact stage (+0.25% to +1.00%), <em>Next Tick</em> = countdown.') + swipeHint,
+            feed: (isDe
+              ? '<strong>Start/Pause:</strong> Tippe auf ein <em>Lesezeichen</em>. <strong>Chiffre:</strong> 5 Story-Balken oben &amp; Karussell-Punkte = Stufe, Herz = schnelle Pulse, Badge oben = Countdown.'
+              : '<strong>Start/Pause:</strong> Tap any <em>Bookmark</em> icon. <strong>Cipher:</strong> Pinned 5-bar story header &amp; carousel dots = stage, heart = fast pulses, top badge = countdown.') + swipeHint,
+            reader: (isDe
+              ? '<strong>Start/Pause:</strong> Tippe auf <em>▶ Lesezeit</em> oder <em>Lesezeichen</em> unten rechts. <strong>Chiffre:</strong> Randbalken + 5 Punkte &amp; % unten = Spannung, <em>§ X</em> = Countdown.'
+              : '<strong>Start/Pause:</strong> Tap <em>▶ read time</em> or bottom-right <em>Bookmark</em>. <strong>Cipher:</strong> Margin rails + 5 bottom dots &amp; % = tension, <em>§ X</em> = countdown.') + swipeHint
           };
           legEl.innerHTML = legends[curSkin] || legends.chart;
         }
@@ -6887,43 +7083,137 @@
         });
         const body = document.getElementById('reader-article-body');
         if (body) {
+          const quoteText = getLang() === 'de'
+            ? '„Gute Architektur reduziert Reize, bis nur noch Ruhe und Struktur bleiben.“'
+            : '“Good architecture strips away noise until only calm and structure remain.”';
           body.innerHTML =
             '<div class="reader-kicker">' + art.kicker + '</div>' +
             '<h2>' + art.title + '</h2>' +
             '<div class="reader-byline">' + art.byline + '</div>' +
-            art.paras.map((p) => '<p>' + p + '</p>').join('');
+            art.paras.map((p, idx) =>
+              '<p' + (idx === 0 ? ' class="dropcap"' : '') + '>' + p + '</p>' +
+              (idx === 1 ? '<blockquote class="reader-quote">' + quoteText + '</blockquote>' : '')
+            ).join('');
+        }
+      }
+
+      const STEALTH_SKIN_ORDER = ['messenger', 'teams', 'chart', 'feed', 'reader'];
+
+      function buildVoiceNoteHTML(prefix) {
+        const heights = [7, 13, 18, 11, 22, 15, 25, 19, 12, 24, 16, 20, 9, 17, 23, 14, 19, 11, 15, 8];
+        const bars = heights.map((h) => '<span class="chat-wave-bar" style="height:' + h + 'px;"></span>').join('');
+        return (
+          '<div class="chat-voice-bubble">' +
+            '<div class="chat-voice-row">' +
+              '<button class="chat-voice-play" id="' + prefix + '-voice-btn">▶</button>' +
+              '<div class="chat-wave-bars" id="' + prefix + '-wave-bars">' + bars + '</div>' +
+              '<span class="chat-speed-pill">1x</span>' +
+            '</div>' +
+            '<div class="chat-voice-foot tabular">' +
+              '<span id="' + prefix + '-voice-time">0:00</span>' +
+              '<span id="' + prefix + '-voice-pct">0 % · <span class="wa-check">✓✓</span></span>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderChatSkinMessages(skin) {
+        const isDe = getLang() === 'de';
+        if (skin === 'messenger') {
+          const box = document.getElementById('wa-messages');
+          if (!box) return;
+          box.innerHTML = isDe
+            ? '<div class="chat-date-pill">Heute</div>' +
+              '<div class="chat-bubble in">Moin! Bist du schon unterwegs oder noch im Büro?<div class="chat-meta">14:12</div></div>' +
+              '<div class="chat-bubble out">Bin gerade noch an den letzten Folien, komme in ca. 20 Minuten los.<div class="chat-meta">14:14 <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in">Alles klar, kein Stress. Sollen wir danach noch kurz einkaufen?<div class="chat-meta">14:15</div></div>' +
+              '<div class="chat-bubble out">Ja, passt perfekt. Ich schick dir gleich noch kurz eine Sprachnachricht.<div class="chat-meta">14:16 <span class="wa-check">✓✓</span></div></div>' +
+              buildVoiceNoteHTML('wa')
+            : '<div class="chat-date-pill">Today</div>' +
+              '<div class="chat-bubble in">Hey! Are you heading out soon or still at the desk?<div class="chat-meta">2:12 PM</div></div>' +
+              '<div class="chat-bubble out">Wrapping up the last slides now, leaving in about 20 min.<div class="chat-meta">2:14 PM <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in">Sounds good, no rush. Want to grab coffee on the way?<div class="chat-meta">2:15 PM</div></div>' +
+              '<div class="chat-bubble out">Sure thing — sending a quick voice note in a second.<div class="chat-meta">2:16 PM <span class="wa-check">✓✓</span></div></div>' +
+              buildVoiceNoteHTML('wa');
+          const vb = document.getElementById('wa-voice-btn');
+          if (vb) vb.addEventListener('click', toggleStealthWorkout);
+        } else if (skin === 'teams') {
+          const box = document.getElementById('teams-messages');
+          if (!box) return;
+          box.innerHTML = isDe
+            ? '<div class="chat-date-pill">Heute</div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">LW</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Lukas Weber</span><span class="teams-time">14:05</span></div>Kurzes Update: Die Q4-Zahlen liegen jetzt im SharePoint-Ordner.<div class="teams-react">👍 2</div></div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Danke Lukas! Ich schaue sie mir vor dem 15-Uhr-Call noch an.<div class="chat-meta">14:08 ✓</div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">SK</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Sarah Klein</span><span class="teams-time">14:11</span></div>Super, ich habe die Agenda für morgen ebenfalls ergänzt.</div></div>' +
+              buildVoiceNoteHTML('teams')
+            : '<div class="chat-date-pill">Today</div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">DB</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Daniel Brooks</span><span class="teams-time">2:05 PM</span></div>Quick update: Q4 metrics are uploaded to the shared folder.<div class="teams-react">👍 2</div></div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Thanks Daniel! I will review them ahead of the 3 PM call.<div class="chat-meta">2:08 PM ✓</div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">HM</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Hannah Meyer</span><span class="teams-time">2:11 PM</span></div>Great, I also updated tomorrow’s meeting agenda.</div></div>' +
+              buildVoiceNoteHTML('teams');
+          const vb = document.getElementById('teams-voice-btn');
+          if (vb) vb.addEventListener('click', toggleStealthWorkout);
         }
       }
 
       function renderStealthSkinLayout() {
-        const skin = appState.stealthSkin || 'chart';
+        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'messenger';
         const isDe = getLang() === 'de';
-        ['chart', 'feed', 'reader'].forEach((s) => {
-          document.getElementById('stealth-skin-' + s).classList.toggle('hidden', s !== skin);
+        const ov = document.getElementById('stealth-overlay');
+        STEALTH_SKIN_ORDER.forEach((s) => {
+          const el = document.getElementById('stealth-skin-' + s);
+          if (el) el.classList.toggle('hidden', s !== skin);
+          if (ov) ov.classList.toggle('skin-' + s, s === skin);
         });
 
+        const isChat = skin === 'messenger' || skin === 'teams';
         document.getElementById('feed-sticky-hud').classList.toggle('hidden', skin !== 'feed');
-        document.getElementById('stealth-bottom-nav').classList.toggle('hidden', skin === 'reader');
+        document.getElementById('stealth-bottom-nav').classList.toggle('hidden', skin === 'reader' || isChat);
         document.getElementById('reader-bottom-bar').classList.toggle('hidden', skin !== 'reader');
 
+        const chatBar = document.getElementById('chat-input-bar');
+        chatBar.classList.toggle('hidden', !isChat);
+        chatBar.classList.toggle('theme-wa', skin === 'messenger');
+        chatBar.classList.toggle('theme-teams', skin === 'teams');
+        document.getElementById('chat-input-placeholder').textContent = isDe ? 'Nachricht' : 'Message';
+
+        // Adaptive topbar avatar & presence dot
+        const avEl = document.getElementById('stealth-top-avatar');
+        const avTxt = document.getElementById('stealth-avatar-initials');
+        const presDot = document.getElementById('stealth-presence-dot');
+        if (avEl) avEl.classList.toggle('hidden', !isChat);
+        if (presDot) presDot.classList.toggle('hidden', skin !== 'teams');
+        if (avTxt) avTxt.textContent = skin === 'teams' ? 'PS' : 'AM';
+        if (avEl) avEl.style.background = skin === 'teams'
+          ? 'linear-gradient(135deg,#4F52B2,#6264A7)'
+          : 'linear-gradient(135deg,#2B5876,#4E4376)';
+
         const titles = {
+          messenger: 'Alex M.',
+          teams: isDe ? 'Projekt-Sync' : 'Project Sync',
           chart: isDe ? 'Märkte' : 'Markets',
           feed: 'Vorn.',
-          reader: 'Journal'
+          reader: 'JOURNAL'
         };
         const pills = {
+          messenger: 'online',
+          teams: isDe ? '3 Teilnehmer · Verfügbar' : '3 members · Available',
           chart: 'XETRA · Live',
-          feed: isDe ? 'Entdecken' : 'Discover',
+          feed: isDe ? 'Für dich' : 'For You',
           reader: isDe ? 'Ausgabe 14' : 'Issue 14'
         };
         document.getElementById('stealth-topbar-title').textContent = titles[skin] || 'Markets';
         document.getElementById('stealth-topbar-pill').textContent = pills[skin] || '';
 
-        if (skin === 'chart') {
+        if (isChat) {
+          renderChatSkinMessages(skin);
+        } else if (skin === 'chart') {
           document.getElementById('mkt-lbl-tick').textContent = isDe ? 'Nächster Tick' : 'Next Tick';
           document.getElementById('mkt-lbl-next').textContent = isDe ? 'Nächstes Gebot' : 'Next Bid';
           document.getElementById('mkt-lbl-vol').textContent = isDe ? 'Volumen' : 'Volume';
           document.getElementById('mkt-wl-heading').textContent = isDe ? 'Beobachtungsliste' : 'Watchlist';
+          document.getElementById('btn-mkt-buy').textContent = isDe ? 'Kaufen' : 'Buy';
+          document.getElementById('btn-mkt-sell').textContent = isDe ? 'Sparplan' : 'Recurring';
           document.getElementById('stealth-nav-lbl-0').textContent = isDe ? 'Märkte' : 'Markets';
           document.getElementById('stealth-nav-lbl-1').textContent = isDe ? 'Suche' : 'Search';
           document.getElementById('stealth-nav-lbl-2').textContent = 'Watchlist';
@@ -6931,14 +7221,27 @@
           renderStealthTickerMeta();
           if (!stealthChartHistory.length) initStealthChartBaseline();
         } else if (skin === 'feed') {
-          document.getElementById('stealth-nav-lbl-0').textContent = 'Feed';
-          document.getElementById('stealth-nav-lbl-1').textContent = isDe ? 'Suche' : 'Explore';
-          document.getElementById('stealth-nav-lbl-2').textContent = isDe ? 'Gespeichert' : 'Saved';
+          document.getElementById('stealth-nav-lbl-0').textContent = 'Home';
+          document.getElementById('stealth-nav-lbl-1').textContent = isDe ? 'Suche' : 'Search';
+          document.getElementById('stealth-nav-lbl-2').textContent = 'Reels';
           document.getElementById('stealth-nav-lbl-3').textContent = isDe ? 'Profil' : 'Profile';
         } else if (skin === 'reader') {
           renderStealthArticle();
         }
         updateStealthIdleUI();
+      }
+
+      function cycleStealthSkin(delta) {
+        const cur = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'messenger';
+        const idx = STEALTH_SKIN_ORDER.indexOf(cur);
+        const nextIdx = (idx + delta + STEALTH_SKIN_ORDER.length) % STEALTH_SKIN_ORDER.length;
+        appState.stealthSkin = STEALTH_SKIN_ORDER[nextIdx];
+        saveState();
+        renderStealthSkinLayout();
+        updateStealthMetaThemeColor();
+        if (isWorkoutRunning() && !isPaused) {
+          syncWorkoutFromWallClock();
+        }
       }
 
       function updateStealthIdleUI() {
@@ -6950,6 +7253,13 @@
         if (mktBtn) mktBtn.classList.toggle('running', running);
         const mktLbl = document.getElementById('mkt-live-lbl');
         if (mktLbl) mktLbl.textContent = running ? 'LIVE' : (paused ? (isDe ? 'PAUSE' : 'PAUSED') : 'LIVE');
+
+        const chatMic = document.getElementById('btn-chat-toggle');
+        if (chatMic) chatMic.classList.toggle('running', running);
+        ['wa-voice-btn', 'teams-voice-btn'].forEach((id) => {
+          const b = document.getElementById(id);
+          if (b) b.textContent = running ? '❚❚' : '▶';
+        });
 
         document.querySelectorAll('.feed-bm-trigger').forEach((b) => b.classList.toggle('bookmarked', running));
         const rBm = document.getElementById('btn-reader-bm');
@@ -6973,7 +7283,8 @@
           document.getElementById('mkt-next-val').textContent = '+0.25%';
           document.getElementById('feed-timestamp').textContent = 'Aarhus · 2h';
           document.getElementById('feed-status-tag').textContent = '';
-          document.querySelectorAll('#feed-dots .feed-dot, #feed-story-bars .feed-story-seg, #reader-pace-dots .reader-pace-dot').forEach((el) => {
+          document.getElementById('chat-input-next').textContent = '';
+          document.querySelectorAll('#feed-dots .feed-dot, #feed-story-bars .feed-story-seg, #reader-pace-dots .reader-pace-dot, .chat-wave-bar').forEach((el) => {
             el.classList.remove('lit');
             el.style.backgroundColor = '';
           });
@@ -6984,9 +7295,25 @@
         }
       }
 
+      function updateStealthMetaThemeColor() {
+        const metaEl = document.getElementById('meta-theme-color');
+        if (!metaEl) return;
+        if (!stealthActive) {
+          const valid = normalizeTheme(appState.theme);
+          metaEl.setAttribute('content', THEME_META[valid].bg);
+          return;
+        }
+        const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'messenger';
+        const lightMap = { messenger: '#F6F6F6', teams: '#FFFFFF', chart: '#FFFFFF', feed: '#FFFFFF', reader: '#FFFFFF' };
+        const darkMap = { messenger: '#1F2C34', teams: '#29292E', chart: '#0B0D10', feed: '#000000', reader: '#121212' };
+        metaEl.setAttribute('content', (isDark ? darkMap : lightMap)[skin] || '#FFFFFF');
+      }
+
       function enterStealthMode() {
         stealthActive = true;
         renderStealthSkinLayout();
+        updateStealthMetaThemeColor();
         document.getElementById('stealth-overlay').classList.remove('hidden');
         if (isWorkoutRunning()) {
           document.getElementById('player-overlay').classList.add('hidden');
@@ -6997,6 +7324,7 @@
 
       function exitStealthMode() {
         stealthActive = false;
+        updateStealthMetaThemeColor();
         document.getElementById('stealth-overlay').classList.add('hidden');
         if (isWorkoutRunning()) {
           document.getElementById('player-overlay').classList.remove('hidden');
@@ -7023,7 +7351,8 @@
 
       function updateStealthLiveFrame(elapsedTotalMs, step, stepElapsed, remainingSec, overallPct) {
         if (!stealthActive) return;
-        const skin = appState.stealthSkin || 'chart';
+        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'messenger';
+        const isDe = getLang() === 'de';
         const lvl = getInterpolatedLevel(step, stepElapsed);
         const pctInt = Math.round(lvl * 100);
         const color = getStealthPhaseColor(step.type);
@@ -7032,12 +7361,30 @@
 
         document.getElementById('stealth-progress-fill').style.width = overallPct.toFixed(1) + '%';
 
-        if (skin === 'chart') {
+        if (skin === 'messenger' || skin === 'teams') {
+          const prefix = skin === 'messenger' ? 'wa' : 'teams';
+          const bars = document.querySelectorAll('#' + prefix + '-wave-bars .chat-wave-bar');
+          const litCount = lvl <= 0.04 ? 0 : Math.min(bars.length, Math.max(1, Math.round(lvl * bars.length)));
+          bars.forEach((b, idx) => {
+            b.classList.toggle('lit', idx < litCount);
+            b.style.backgroundColor = idx < litCount ? color : '';
+          });
+          const vb = document.getElementById(prefix + '-voice-btn');
+          if (vb) vb.classList.toggle('pulse-hit', step.type === 'pulse');
+          const tEl = document.getElementById(prefix + '-voice-time');
+          if (tEl) tEl.textContent = '0:' + String(remainingSec).padStart(2, '0');
+          const pEl = document.getElementById(prefix + '-voice-pct');
+          if (pEl) pEl.textContent = pctInt + ' % · ✓✓';
+          const statusTxt = lvl > 0.04
+            ? (isDe ? 'schreibt… ' : 'typing… ') + remainingSec + 's'
+            : (isDe ? 'online · ' : 'online · ') + remainingSec + 's';
+          document.getElementById('stealth-topbar-pill').textContent = statusTxt;
+          document.getElementById('chat-input-next').textContent = Math.round(nextLvl * 100) + '%';
+        } else if (skin === 'chart') {
           const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
           const now = Date.now();
           if (now - lastStealthChartTick >= 160) {
             lastStealthChartTick = now;
-            // Subtle ±0.008 organic market micro-jitter so curve looks like a live exchange feed
             const jitter = lvl > 0.02 ? (Math.random() - 0.5) * 0.016 : (Math.random() * 0.008);
             const plotVal = Math.max(0, Math.min(1, lvl + jitter));
             stealthChartHistory.push(plotVal);
@@ -7045,10 +7392,9 @@
             renderStealthChartSVG(color, plotVal);
           }
           const fakePrice = (tk.base + lvl * tk.span).toFixed(2);
-          const deltaStr = '+' + lvl.toFixed(2) + '%';
           document.getElementById('mkt-price-val').textContent = fakePrice + ' €';
           const stLine = document.getElementById('mkt-status-line');
-          stLine.textContent = deltaStr;
+          stLine.textContent = '+' + lvl.toFixed(2) + '%';
           stLine.style.color = color;
           document.getElementById('mkt-sync-val').textContent = remainingSec + 's';
           document.getElementById('mkt-next-val').textContent = '+' + nextLvl.toFixed(2) + '%';
@@ -7097,6 +7443,10 @@
         document.getElementById('feed-status-tag').textContent = isDe ? '✓ Gespeichert' : '✓ Saved';
         document.getElementById('reader-pct-val').textContent = '100 % ✓';
         document.getElementById('reader-footer-right').textContent = isDe ? 'Gelesen ✓' : 'Read ✓';
+        ['wa-voice-pct', 'teams-voice-pct'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = '100 % · ✓✓';
+        });
       }
 
       function toggleDiscreetMode() {
@@ -7395,6 +7745,7 @@
 
         document.getElementById('btn-mkt-toggle').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-mkt-1d').addEventListener('click', toggleStealthWorkout);
+        document.getElementById('btn-mkt-buy').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-mkt-max').addEventListener('click', () => {
           if (isWorkoutRunning() && isPaused) {
             stopWorkout();
@@ -7424,6 +7775,28 @@
 
         document.getElementById('btn-reader-toggle').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-reader-bm').addEventListener('click', toggleStealthWorkout);
+        document.getElementById('btn-chat-toggle').addEventListener('click', toggleStealthWorkout);
+
+        // Swipe Left/Right inside Stealth Overlay to switch camouflage skins seamlessly
+        (function initStealthSwipe() {
+          const ov = document.getElementById('stealth-overlay');
+          if (!ov) return;
+          let sx = 0, sy = 0, ignore = false;
+          ov.addEventListener('touchstart', (e) => {
+            if (!e.touches || e.touches.length !== 1) return;
+            ignore = !!(e.target && e.target.closest && e.target.closest('.feed-stories-tray'));
+            sx = e.touches[0].clientX;
+            sy = e.touches[0].clientY;
+          }, { passive: true });
+          ov.addEventListener('touchend', (e) => {
+            if (ignore || !e.changedTouches || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - sx;
+            const dy = e.changedTouches[0].clientY - sy;
+            if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+              cycleStealthSkin(dx < 0 ? 1 : -1);
+            }
+          }, { passive: true });
+        })();
         document.getElementById('btn-reader-aa').addEventListener('click', () => {
           document.getElementById('reader-article-body').classList.toggle('large-text');
         });
@@ -7537,6 +7910,10 @@
           document.getElementById('input-import-file').click();
         });
 
+        if (window.matchMedia) {
+          const mq = window.matchMedia('(prefers-color-scheme: dark)');
+          if (mq.addEventListener) mq.addEventListener('change', updateStealthMetaThemeColor);
+        }
         window.addEventListener('online', renderPwaStatus);
         window.addEventListener('offline', renderPwaStatus);
         document.addEventListener('visibilitychange', handleAppResume);
