@@ -3188,7 +3188,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v32</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v33</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3778,7 +3778,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v32 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v33 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -4518,7 +4518,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v32',
+          updateTitle: 'Updated to v33',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -4869,7 +4869,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v32 aktualisiert',
+          updateTitle: 'Auf v33 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5227,7 +5227,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 32;
+      const APP_VERSION = 33;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -6816,8 +6816,8 @@
         if (legEl) {
           const isDe = getLang() === 'de';
           const swipeHint = isDe
-            ? ' <strong>Wechseln:</strong> Links/Rechts wischen.'
-            : ' <strong>Switch:</strong> Swipe left/right.';
+            ? ' <strong>Standardansicht:</strong> Nach rechts wischen (zurück in Stealth: nach links). <strong>Nächster Skin:</strong> Nach links wischen. <strong>Start/Pause:</strong> ▶ oben rechts (gedrückt halten = Abbruch).'
+            : ' <strong>Standard view:</strong> Swipe right (back to Stealth: swipe left). <strong>Next skin:</strong> Swipe left. <strong>Start/Pause:</strong> ▶ top-right (hold to reset).';
           const legends = {
             messenger: (isDe
               ? '<strong>Start/Pause:</strong> Tippe auf das <em>Mikrofon</em> unten rechts oder den Play-Button der Sprachnachricht. <strong>Chiffre:</strong> Balken der Sprachnachricht = Spannung (0–100 %), Zeit = Countdown.'
@@ -8340,10 +8340,18 @@
       function exitStealthMode() {
         stealthActive = false;
         updateStealthMetaThemeColor();
+        const fl = document.getElementById('stealth-fake-list');
+        if (fl) fl.classList.add('hidden');
         document.getElementById('stealth-overlay').classList.add('hidden');
+        document.getElementById('btn-discreet').classList.remove('active');
+        document.getElementById('btn-player-discreet').classList.remove('active');
         if (isWorkoutRunning()) {
           document.getElementById('player-overlay').classList.remove('hidden');
           applyStepUI();
+          if (!isPaused && playerSteps[currentStepIdx]) {
+            const st = playerSteps[currentStepIdx];
+            updateEdgeRails(st.type, getInterpolatedLevel(st, stepElapsedMs), !!st.ramp);
+          }
         }
         updateDockVisibility();
       }
@@ -8972,23 +8980,50 @@
         document.getElementById('btn-reader-bm').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-chat-toggle').addEventListener('click', toggleStealthWorkout);
 
-        // Swipe Left/Right inside Stealth Overlay to switch camouflage skins seamlessly
+        // Unified Horizontal Swipe Navigation:
+        // - In Stealth: Swipe Right -> Standard View | Swipe Left -> Next Stealth Skin
+        // - In Standard View (Player or Dashboard): Swipe Left -> Stealth Mode
         (function initStealthSwipe() {
           const ov = document.getElementById('stealth-overlay');
-          if (!ov) return;
-          let sx = 0, sy = 0, ignore = false;
-          ov.addEventListener('touchstart', (e) => {
-            if (!e.touches || e.touches.length !== 1) return;
-            ignore = !!(e.target && e.target.closest && e.target.closest('.feed-stories-tray'));
-            sx = e.touches[0].clientX;
-            sy = e.touches[0].clientY;
+          if (ov) {
+            let sx = 0, sy = 0, ignore = false;
+            ov.addEventListener('touchstart', (e) => {
+              if (!e.touches || e.touches.length !== 1) return;
+              ignore = !!(e.target && e.target.closest && e.target.closest('.feed-stories-tray'));
+              sx = e.touches[0].clientX;
+              sy = e.touches[0].clientY;
+            }, { passive: true });
+            ov.addEventListener('touchend', (e) => {
+              if (ignore || !e.changedTouches || !e.changedTouches.length) return;
+              const dx = e.changedTouches[0].clientX - sx;
+              const dy = e.changedTouches[0].clientY - sy;
+              if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+                if (dx > 0) {
+                  exitStealthMode();
+                } else {
+                  cycleStealthSkin(1);
+                }
+              }
+            }, { passive: true });
+          }
+
+          // Standard Player & Dashboard: Swipe Left to jump straight into Stealth Mode
+          let stdSx = 0, stdSy = 0, stdIgnore = false;
+          document.addEventListener('touchstart', (e) => {
+            if (stealthActive || !e.touches || e.touches.length !== 1) { stdIgnore = true; return; }
+            const anySheetOpen = document.querySelector('.sheet-backdrop.open') !== null;
+            const onbOpen = !document.getElementById('onboarding-overlay').classList.contains('hidden');
+            const onControl = !!(e.target && e.target.closest && e.target.closest('input, textarea, select'));
+            stdIgnore = anySheetOpen || onbOpen || onControl;
+            stdSx = e.touches[0].clientX;
+            stdSy = e.touches[0].clientY;
           }, { passive: true });
-          ov.addEventListener('touchend', (e) => {
-            if (ignore || !e.changedTouches || !e.changedTouches.length) return;
-            const dx = e.changedTouches[0].clientX - sx;
-            const dy = e.changedTouches[0].clientY - sy;
-            if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-              cycleStealthSkin(dx < 0 ? 1 : -1);
+          document.addEventListener('touchend', (e) => {
+            if (stdIgnore || stealthActive || !e.changedTouches || !e.changedTouches.length) return;
+            const dx = e.changedTouches[0].clientX - stdSx;
+            const dy = e.changedTouches[0].clientY - stdSy;
+            if (dx < -58 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+              enterStealthMode();
             }
           }, { passive: true });
         })();
