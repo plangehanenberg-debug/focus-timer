@@ -2518,6 +2518,411 @@
       .chat-input-bar.theme-teams .chat-input-fake { background-color: #29292E; border-color: transparent; }
       .chat-input-bar.theme-teams .chat-mic-btn { background-color: #6264A7; }
     }
+
+    /* v28: Real Photos in Stealth-Instagram & Native WhatsApp / MS Teams Polish */
+    .feed-story-inner img, .feed-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .feed-media {
+      background-color: #E5E7EB;
+      user-select: none;
+    }
+
+    .feed-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feed-dbl-heart {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.18s ease, transform 0.28s cubic-bezier(0.17, 0.89, 0.32, 1.28);
+      filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.45));
+    }
+
+    .feed-dbl-heart.show {
+      opacity: 0.95;
+      transform: scale(1.08);
+    }
+
+    .feed-carousel-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: rgba(17, 19, 21, 0.72);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    /* Teams Sub-Header Tabs (Chat | Files | More) */
+    .teams-subtabs {
+      display: flex;
+      gap: 18px;
+      padding: 0 16px;
+      background-color: #FFFFFF;
+      border-bottom: 1px solid #E5E5E5;
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      flex-shrink: 0;
+    }
+
+    .teams-subtab {
+      border: none;
+      background: transparent;
+      color: #616161;
+      font-size: 12.5px;
+      font-weight: 650;
+      padding: 8px 2px 7px;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+    }
+
+    .teams-subtab.active {
+      color: #5B5FC7;
+      border-bottom-color: #5B5FC7;
+      font-weight: 750;
+    }
+
+    /* WhatsApp Quoted Reply & Floating Inline Timestamp */
+    .wa-quote {
+      background-color: rgba(0, 0, 0, 0.05);
+      border-left: 3.5px solid #00A884;
+      border-radius: 6px;
+      padding: 5px 8px;
+      margin-bottom: 5px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .wa-quote-author {
+      font-weight: 750;
+      color: #008069;
+      margin-bottom: 1px;
+      font-size: 11.5px;
+    }
+
+    .wa-quote-txt {
+      color: #54656F;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wa-inline-meta {
+      float: right;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      color: #667781;
+      margin: 5px 0 -3px 10px;
+      line-height: 1;
+    }
+
+    .wa-tail-in::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -6px;
+      width: 0;
+      height: 0;
+      border-top: 8px solid #FFFFFF;
+      border-left: 7px solid transparent;
+    }
+
+    .wa-tail-out::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -6px;
+      width: 0;
+      height: 0;
+      border-top: 8px solid #D9FDD3;
+      border-right: 7px solid transparent;
+    }
+
+    /* WhatsApp Voice-Note Contact Avatar + Mic Badge */
+    .wa-voice-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #2B5876, #4E4376);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wa-voice-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .wa-voice-mic-badge {
+      position: absolute;
+      left: -3px;
+      bottom: -2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: #D9FDD3;
+      color: #00A884;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+    }
+
+    /* MS Teams File Attachment Card & Read Eye */
+    .teams-file-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background-color: #F8F9FA;
+      border: 1px solid #E1DFDD;
+    }
+
+    .teams-xlsx-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 5px;
+      background-color: #107C41;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 850;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .teams-file-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #242424;
+      line-height: 1.25;
+    }
+
+    .teams-file-size {
+      font-size: 10.5px;
+      color: #616161;
+    }
+
+    .teams-react-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .teams-read-eye {
+      font-size: 11px;
+      opacity: 0.72;
+      margin-left: 2px;
+    }
+
+    .chat-plus-btn {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: #007AFF;
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .theme-teams .chat-plus-btn {
+      color: #5B5FC7;
+      font-size: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .feed-media { background-color: #1A1A1A; }
+      .teams-subtabs { background-color: #29292E; border-bottom-color: rgba(255,255,255,0.08); }
+      .teams-subtab { color: #A0A0A8; }
+      .teams-subtab.active { color: #8B93F0; border-bottom-color: #8B93F0; }
+      .wa-quote { background-color: rgba(0, 0, 0, 0.24); border-left-color: #00A884; }
+      .wa-quote-author { color: #25D366; }
+      .wa-quote-txt, .wa-inline-meta { color: rgba(233, 237, 239, 0.65); }
+      .wa-tail-in::before { border-top-color: #1F2C34; }
+      .wa-tail-out::before { border-top-color: #005C4B; }
+      .wa-voice-mic-badge { background-color: #005C4B; color: #53BDEB; }
+      .teams-file-card { background-color: #202026; border-color: rgba(255,255,255,0.08); }
+      .teams-file-name { color: #F3F4F6; }
+      .teams-file-size { color: #9CA3AF; }
+      .chat-plus-btn { color: #00A884; }
+      .theme-teams .chat-plus-btn { color: #8B93F0; }
+    }
+
+
+    /* v29: Pinned Global Voice-Note Player Bar (Always visible when scrolling in WhatsApp & Teams) */
+    .chat-pinned-voice-bar {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 18;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .chat-pinned-voice-bar.theme-wa {
+      background-color: #FFFFFF;
+      color: #111B21;
+    }
+
+    .chat-pinned-voice-bar.theme-teams {
+      background-color: #F8F9FA;
+      border-bottom-color: #E5E5E5;
+      color: #242424;
+    }
+
+    .pinned-voice-play {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(0, 168, 132, 0.14);
+      color: #00A884;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      transition: transform 0.14s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .theme-teams .pinned-voice-play {
+      background-color: rgba(91, 95, 199, 0.15);
+      color: #5B5FC7;
+    }
+
+    .pinned-voice-play.pulse-hit {
+      background-color: #E86A42 !important;
+      color: #FFFFFF !important;
+      transform: scale(1.1);
+    }
+
+    .pinned-voice-center {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .pinned-voice-wave-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pinned-voice-wave-row .chat-wave-bars {
+      height: 22px;
+    }
+
+    .pinned-voice-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 650;
+      color: #667781;
+    }
+
+    .pinned-speed-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: none;
+      background-color: rgba(17, 27, 33, 0.08);
+      color: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .theme-teams .pinned-speed-pill {
+      background-color: rgba(91, 95, 199, 0.12);
+      color: #5B5FC7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .chat-pinned-voice-bar {
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      }
+      .chat-pinned-voice-bar.theme-wa {
+        background-color: #1F2C34;
+        color: #E9EDEF;
+      }
+      .chat-pinned-voice-bar.theme-teams {
+        background-color: #25252B;
+        border-bottom-color: rgba(255, 255, 255, 0.07);
+        color: #F3F4F6;
+      }
+      .pinned-voice-play {
+        background-color: rgba(0, 168, 132, 0.22);
+        color: #25D366;
+      }
+      .theme-teams .pinned-voice-play {
+        background-color: rgba(139, 147, 240, 0.22);
+        color: #8B93F0;
+      }
+      .pinned-voice-sub {
+        color: rgba(233, 237, 239, 0.65);
+      }
+      .pinned-speed-pill {
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #E9EDEF;
+      }
+      .theme-teams .pinned-speed-pill {
+        background-color: rgba(139, 147, 240, 0.2);
+        color: #8B93F0;
+      }
+    }
+
   </style>
 </head>
 <body data-theme="obsidian">
@@ -2586,7 +2991,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v26</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v29</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3137,7 +3542,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v26 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v29 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -3154,7 +3559,7 @@
     </div>
   </div>
 
-  <!-- Camouflage Stealth Overlay (v24: Native-Look Messenger / Teams / Brokerage / Feed / Reader) -->
+  <!-- Camouflage Stealth Overlay (v28: Real-Photo Instagram + Native WhatsApp / MS Teams / Brokerage / Reader) -->
   <div id="stealth-overlay" class="hidden skin-messenger">
     <div class="stealth-progress-hairline">
       <div class="stealth-progress-hairline-fill" id="stealth-progress-fill"></div>
@@ -3167,7 +3572,8 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <div class="stealth-top-avatar hidden" id="stealth-top-avatar" style="background:linear-gradient(135deg,#2B5876,#4E4376);">
-          <span id="stealth-avatar-initials">AM</span>
+          <img id="stealth-avatar-img" src="https://picsum.photos/id/64/120/120" alt="" onerror="this.style.display='none'" />
+          <span id="stealth-avatar-initials" style="display:none;">AM</span>
           <span class="stealth-presence-dot hidden" id="stealth-presence-dot"></span>
         </div>
         <div class="stealth-title-stack">
@@ -3185,7 +3591,17 @@
       </div>
     </div>
 
-    <!-- Pinned HUD for Social Feed (Stories Tray + 5-bar progress) -->
+    <!-- MS Teams Sub-Tabs (Chat | Files | More) -->
+    <div class="teams-subtabs hidden" id="teams-subtabs">
+      <button class="teams-subtab active" id="teams-tab-chat">Chat</button>
+      <button class="teams-subtab" id="teams-tab-files">Dateien</button>
+      <button class="teams-subtab" id="teams-tab-more">Mehr</button>
+    </div>
+
+    <!-- Pinned Global Voice-Note Player Bar (Always visible while scrolling in WhatsApp & MS Teams) -->
+    <div class="chat-pinned-voice-bar hidden" id="chat-pinned-voice-bar"></div>
+
+    <!-- Pinned HUD for Social Feed (Stories Tray with Real Photos + 5-bar progress) -->
     <div class="feed-sticky-hud hidden" id="feed-sticky-hud">
       <div class="feed-story-bars" id="feed-story-bars">
         <span class="feed-story-seg"></span>
@@ -3197,22 +3613,22 @@
       <div class="feed-stories-tray">
         <div class="feed-story-item">
           <div class="feed-story-ring seen"><div class="feed-story-inner feed-story-own">+</div></div>
-          <span class="feed-story-lbl">Story</span>
+          <span class="feed-story-lbl">Deine Story</span>
         </div>
         <div class="feed-story-item">
-          <div class="feed-story-ring"><div class="feed-story-inner" style="background:linear-gradient(135deg,#2E4A5B,#5B869C);">NA</div></div>
+          <div class="feed-story-ring"><div class="feed-story-inner"><img src="https://picsum.photos/id/64/120/120" alt="nordic.arch" onerror="window.fallbackStealthImg(this, 64)" /></div></div>
           <span class="feed-story-lbl">nordic.arch</span>
         </div>
         <div class="feed-story-item">
-          <div class="feed-story-ring"><div class="feed-story-inner" style="background:linear-gradient(135deg,#5D4037,#A1887F);">BK</div></div>
+          <div class="feed-story-ring"><div class="feed-story-inner"><img src="https://picsum.photos/id/91/120/120" alt="bauhaus" onerror="window.fallbackStealthImg(this, 91)" /></div></div>
           <span class="feed-story-lbl">bauhaus</span>
         </div>
         <div class="feed-story-item">
-          <div class="feed-story-ring"><div class="feed-story-inner" style="background:linear-gradient(135deg,#24473A,#4A8B74);">KL</div></div>
+          <div class="feed-story-ring"><div class="feed-story-inner"><img src="https://picsum.photos/id/177/120/120" alt="kyoto.sp" onerror="window.fallbackStealthImg(this, 177)" /></div></div>
           <span class="feed-story-lbl">kyoto.sp</span>
         </div>
         <div class="feed-story-item">
-          <div class="feed-story-ring seen"><div class="feed-story-inner" style="background:linear-gradient(135deg,#3A3D4D,#6B7280);">MD</div></div>
+          <div class="feed-story-ring seen"><div class="feed-story-inner"><img src="https://picsum.photos/id/338/120/120" alt="minimal.de" onerror="window.fallbackStealthImg(this, 338)" /></div></div>
           <span class="feed-story-lbl">minimal.de</span>
         </div>
       </div>
@@ -3324,12 +3740,13 @@
         </div>
       </div>
 
-      <!-- ============ SKIN 2: INSTAGRAM-STYLE SOCIAL FEED ============ -->
+      <!-- ============ SKIN 2: INSTAGRAM-STYLE SOCIAL FEED (REAL PHOTOS) ============ -->
       <div class="stealth-skin hidden" id="stealth-skin-feed">
+        <!-- Post 1 -->
         <article class="feed-card">
           <div class="feed-head">
             <div class="feed-author">
-              <div class="feed-avatar" style="background:linear-gradient(135deg,#2E4A5B,#5B869C);">NA</div>
+              <div class="feed-avatar"><img src="https://picsum.photos/id/64/120/120" alt="NA" onerror="window.fallbackStealthImg(this, 64)" /></div>
               <div>
                 <div class="feed-name">nordic.architecture</div>
                 <div class="feed-time tabular" id="feed-timestamp">Aarhus · 2h</div>
@@ -3338,29 +3755,12 @@
             <span class="feed-more-dots">···</span>
           </div>
 
-          <div class="feed-media">
-            <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <linearGradient id="fp1-sky" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#131E2A"/>
-                  <stop offset="55%" stop-color="#2C4256"/>
-                  <stop offset="100%" stop-color="#D4956A"/>
-                </linearGradient>
-                <linearGradient id="fp1-water" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#223240"/>
-                  <stop offset="100%" stop-color="#0C1218"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="340" fill="url(#fp1-sky)"/>
-              <circle cx="305" cy="162" r="34" fill="#F6D1A8" opacity="0.88"/>
-              <path d="M0 210 L95 142 L190 194 L278 148 L400 202 L400 225 L0 225 Z" fill="#1A2632"/>
-              <rect x="0" y="218" width="400" height="122" fill="url(#fp1-water)"/>
-              <rect x="64" y="152" width="132" height="66" fill="#EBE5DA"/>
-              <rect x="78" y="165" width="46" height="38" fill="#1E2C38"/>
-              <rect x="134" y="165" width="48" height="53" fill="#E09D64" opacity="0.9"/>
-              <line x1="58" y1="152" x2="202" y2="152" stroke="#141D25" stroke-width="4.5"/>
-              <rect x="134" y="222" width="48" height="46" fill="#E09D64" opacity="0.16"/>
-            </svg>
+          <div class="feed-media feed-photo-tap">
+            <img src="https://picsum.photos/id/1015/800/680" alt="Nordic coastal landscape" loading="eager" onerror="window.fallbackStealthImg(this, 1015)" />
+            <span class="feed-carousel-pill tabular" id="feed-carousel-badge">1/5</span>
+            <div class="feed-dbl-heart">
+              <svg width="74" height="74" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
           </div>
 
           <div class="feed-dots" id="feed-dots">
@@ -3390,36 +3790,29 @@
 
           <div class="feed-likes-line tabular">1.284 „Gefällt mir“-Angaben</div>
           <div class="feed-caption" id="feed-caption-1">
-            <strong>nordic.architecture</strong> Coastal timber pavilion facing the afternoon sun. Clean horizontal lines over dark slate water. <span id="feed-status-tag" style="color:#3897F0;font-weight:750;"></span>
+            <strong>nordic.architecture</strong> Morning light over the fjord valley. Quiet proportions and natural stone along the shoreline. <span id="feed-status-tag" style="color:#0095F6;font-weight:750;"></span>
           </div>
           <div class="feed-comments-link">Alle 42 Kommentare ansehen</div>
         </article>
 
+        <!-- Post 2 -->
         <article class="feed-card">
           <div class="feed-head">
             <div class="feed-author">
-              <div class="feed-avatar" style="background:linear-gradient(135deg,#5D4037,#A1887F);">BK</div>
+              <div class="feed-avatar"><img src="https://picsum.photos/id/91/120/120" alt="BK" onerror="window.fallbackStealthImg(this, 91)" /></div>
               <div>
                 <div class="feed-name">bauhaus.archive</div>
-                <div class="feed-time">Dessau · 5h</div>
+                <div class="feed-time">Hamburg · 5h</div>
               </div>
             </div>
             <span class="feed-more-dots">···</span>
           </div>
 
-          <div class="feed-media">
-            <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">
-              <rect width="400" height="340" fill="#1F2328"/>
-              <polygon points="0,340 0,90 185,48 185,340" fill="#DCD6C9"/>
-              <polygon points="185,48 400,110 400,340 185,340" fill="#B5AFA2"/>
-              <rect x="34" y="114" width="118" height="18" fill="#1C2228"/>
-              <rect x="34" y="154" width="118" height="18" fill="#1C2228"/>
-              <rect x="34" y="194" width="118" height="18" fill="#1C2228"/>
-              <rect x="218" y="124" width="136" height="104" fill="#2A3642"/>
-              <line x1="264" y1="124" x2="264" y2="228" stroke="#DCD6C9" stroke-width="3"/>
-              <line x1="310" y1="124" x2="310" y2="228" stroke="#DCD6C9" stroke-width="3"/>
-              <circle cx="330" cy="54" r="20" fill="#E07A3A" opacity="0.9"/>
-            </svg>
+          <div class="feed-media feed-photo-tap">
+            <img src="https://picsum.photos/id/1067/800/680" alt="Urban architecture at dusk" loading="lazy" onerror="window.fallbackStealthImg(this, 1067)" />
+            <div class="feed-dbl-heart">
+              <svg width="74" height="74" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
           </div>
 
           <div class="feed-actions">
@@ -3430,6 +3823,9 @@
               <button class="feed-icon-btn" aria-label="Comment">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
               </button>
+              <button class="feed-icon-btn" aria-label="Share">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
             </div>
             <button class="feed-icon-btn feed-bm-trigger" aria-label="Save">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -3438,18 +3834,62 @@
 
           <div class="feed-likes-line tabular">892 „Gefällt mir“-Angaben</div>
           <div class="feed-caption" id="feed-caption-2">
-            <strong>bauhaus.archive</strong> Curtain-wall geometry and winter shadow lines on raw concrete.
+            <strong>bauhaus.archive</strong> Evening reflections across glass facades and steel grid lines.
           </div>
           <div class="feed-comments-link">Alle 19 Kommentare ansehen</div>
         </article>
+
+        <!-- Post 3 -->
+        <article class="feed-card">
+          <div class="feed-head">
+            <div class="feed-author">
+              <div class="feed-avatar"><img src="https://picsum.photos/id/177/120/120" alt="KL" onerror="window.fallbackStealthImg(this, 177)" /></div>
+              <div>
+                <div class="feed-name">kyoto.spaces</div>
+                <div class="feed-time">Nagano · 9h</div>
+              </div>
+            </div>
+            <span class="feed-more-dots">···</span>
+          </div>
+
+          <div class="feed-media feed-photo-tap">
+            <img src="https://picsum.photos/id/1018/800/680" alt="Highland ridge in soft mist" loading="lazy" onerror="window.fallbackStealthImg(this, 1018)" />
+            <div class="feed-dbl-heart">
+              <svg width="74" height="74" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+          </div>
+
+          <div class="feed-actions">
+            <div class="feed-actions-left">
+              <button class="feed-icon-btn feed-like-btn" aria-label="Like">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              </button>
+              <button class="feed-icon-btn" aria-label="Comment">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </button>
+              <button class="feed-icon-btn" aria-label="Share">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+            <button class="feed-icon-btn feed-bm-trigger" aria-label="Save">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            </button>
+          </div>
+
+          <div class="feed-likes-line tabular">2.105 „Gefällt mir“-Angaben</div>
+          <div class="feed-caption" id="feed-caption-3">
+            <strong>kyoto.spaces</strong> Quiet ridge trail after morning rain.
+          </div>
+          <div class="feed-comments-link">Alle 67 Kommentare ansehen</div>
+        </article>
       </div>
 
-      <!-- ============ SKIN 4: MESSENGER CHAT (WhatsApp Dark Style) ============ -->
+      <!-- ============ SKIN 4: MESSENGER CHAT (WhatsApp Style) ============ -->
       <div class="stealth-skin chat-skin theme-wa hidden" id="stealth-skin-messenger">
         <div class="chat-messages" id="wa-messages"></div>
       </div>
 
-      <!-- ============ SKIN 5: TEAM CHAT (MS Teams Dark Style) ============ -->
+      <!-- ============ SKIN 5: TEAM CHAT (MS Teams Style) ============ -->
       <div class="stealth-skin chat-skin theme-teams hidden" id="stealth-skin-teams">
         <div class="chat-messages" id="teams-messages"></div>
       </div>
@@ -3485,28 +3925,28 @@
     <!-- Bottom Bar for Chart & Feed -->
     <nav class="stealth-bottom-nav hidden" id="stealth-bottom-nav">
       <button class="stealth-nav-item active" id="stealth-nav-0">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span id="stealth-nav-ico-0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
         <span id="stealth-nav-lbl-0">Märkte</span>
       </button>
       <button class="stealth-nav-item" id="stealth-nav-1">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <span id="stealth-nav-ico-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
         <span id="stealth-nav-lbl-1">Suche</span>
       </button>
       <button class="stealth-nav-item" id="stealth-nav-2">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span id="stealth-nav-ico-2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
         <span id="stealth-nav-lbl-2">Watchlist</span>
       </button>
       <button class="stealth-nav-item" id="stealth-nav-3">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span id="stealth-nav-ico-3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         <span id="stealth-nav-lbl-3">Depot</span>
       </button>
     </nav>
 
     <!-- Sticky Chat Input Bar for Messenger & Teams -->
     <div class="chat-input-bar hidden" id="chat-input-bar">
+      <button class="chat-plus-btn" id="btn-chat-plus" aria-label="Attach">+</button>
       <div class="chat-input-fake">
         <div class="chat-input-left">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
           <span id="chat-input-placeholder">Nachricht</span>
         </div>
         <div class="chat-input-right">
@@ -3813,7 +4253,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v26',
+          updateTitle: 'Updated to v29',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -4152,7 +4592,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v26 aktualisiert',
+          updateTitle: 'Auf v29 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -4498,7 +4938,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 26;
+      const APP_VERSION = 29;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -5151,7 +5591,7 @@
 
         if (w.pulses > 0) {
           steps.push({
-            type: 'setRest', level: 0, ramp: false,
+            type: 'pulsePrep', level: 0, ramp: false,
             coreBadge: t('pPulsePrepBadge'),
             label: t('pPulsePrepLbl'), stealthLabel: t('pRestStealth'),
             cue: t('pPulsePrepCue'),
@@ -5362,9 +5802,19 @@
           if ((levelFrac || 0) >= 0.75) {
             mixNoteIntoBuffer(buf, sr, startSec + 0.09, baseFreq * 1.25, 0.24, wave, 0.50);
           }
-        } else if (type === 'rest' || type === 'setRest') {
+        } else if (type === 'rest') {
           mixNoteIntoBuffer(buf, sr, startSec, isClear ? 440 : 392, 0.20, wave, 0.48);
           mixNoteIntoBuffer(buf, sr, startSec + 0.10, isClear ? 349.23 : 329.63, 0.28, wave, 0.48);
+        } else if (type === 'setRest') {
+          // Distinct warm 3-note descending cadence for set transitions
+          mixNoteIntoBuffer(buf, sr, startSec, isClear ? 587.33 : 523.25, 0.18, 'sine', 0.44);
+          mixNoteIntoBuffer(buf, sr, startSec + 0.13, isClear ? 440.0 : 392.0, 0.20, 'sine', 0.44);
+          mixNoteIntoBuffer(buf, sr, startSec + 0.26, isClear ? 349.23 : 329.63, 0.36, 'sine', 0.46);
+        } else if (type === 'pulsePrep') {
+          // Distinct crisp 3-pip ascending staccato signaling transition to fast pulses
+          mixNoteIntoBuffer(buf, sr, startSec, isClear ? 493.88 : 440.0, 0.075, wave, 0.48);
+          mixNoteIntoBuffer(buf, sr, startSec + 0.095, isClear ? 622.25 : 554.37, 0.075, wave, 0.50);
+          mixNoteIntoBuffer(buf, sr, startSec + 0.19, isClear ? 739.99 : 659.25, 0.11, wave, 0.54);
         } else if (type === 'pulse') {
           mixNoteIntoBuffer(buf, sr, startSec, isClear ? 740 : 587.33, 0.12, wave, 0.54);
         } else if (type === 'complete') {
@@ -5609,6 +6059,7 @@
         if (step.type === 'contract') triggerVibrate([90]);
         else if (step.type === 'soft') triggerVibrate([50]);
         else if (step.type === 'pulse') triggerVibrate([35]);
+        else if (step.type === 'pulsePrep') triggerVibrate([35, 40, 35, 40, 50]);
         else if (step.type === 'rest' || step.type === 'setRest') triggerVibrate([40, 50, 40]);
         updateEdgeRails(step.type, step.level, !!step.ramp);
       }
@@ -6403,6 +6854,7 @@
       function getPhaseColor(type) {
         if (type === 'soft') return 'var(--phase-soft)';
         if (type === 'contract') return 'var(--phase-contract)';
+        if (type === 'pulsePrep') return 'var(--phase-pulse)';
         if (type === 'rest' || type === 'setRest') return 'var(--phase-rest)';
         if (type === 'pulse') return 'var(--phase-pulse)';
         return 'var(--phase-prep)';
@@ -6411,6 +6863,7 @@
       function getAmbientBgColor(type) {
         if (type === 'soft') return 'var(--phase-soft-bg)';
         if (type === 'contract') return 'var(--phase-contract-bg)';
+        if (type === 'pulsePrep') return 'var(--phase-pulse-bg)';
         if (type === 'rest' || type === 'setRest') return 'var(--phase-rest-bg)';
         if (type === 'pulse') return 'var(--phase-pulse-bg)';
         return 'var(--phase-prep-bg)';
@@ -6446,7 +6899,7 @@
         if (overlay) overlay.style.setProperty('--ambient-tint', getAmbientBgColor(step.type));
 
         const core = document.getElementById('organic-core');
-        const coreClass = (step.type === 'setRest' || step.type === 'prep') ? 'rest' : step.type;
+        const coreClass = (step.type === 'setRest' || step.type === 'prep' || step.type === 'pulsePrep') ? 'rest' : step.type;
         core.className = 'organic-core phase-' + coreClass;
         const sc1 = document.getElementById('sculp-ring-1');
         const sc2 = document.getElementById('sculp-ring-2');
@@ -7107,92 +7560,155 @@
 
       const STEALTH_SKIN_ORDER = ['messenger', 'teams', 'chart', 'feed', 'reader'];
 
-      function buildVoiceNoteHTML(prefix) {
-        const heights = [7, 13, 18, 11, 22, 15, 25, 19, 12, 24, 16, 20, 9, 17, 23, 14, 19, 11, 15, 8];
+      window.fallbackStealthImg = function (imgEl, seed) {
+        if (!imgEl || imgEl.dataset.fbDone) return;
+        imgEl.dataset.fbDone = '1';
+        try {
+          const c = document.createElement('canvas');
+          c.width = 400;
+          c.height = 340;
+          const ctx = c.getContext('2d');
+          const palettes = [
+            ['#1E3A5F', '#4A7C9B', '#D9A773'],
+            ['#2C3E50', '#6C7A89', '#BDC3C7'],
+            ['#1D4338', '#3B7A65', '#A8CABA'],
+            ['#3A3D4D', '#6B7280', '#D1D5DB']
+          ];
+          const p = palettes[(Number(seed) || 0) % palettes.length];
+          const g = ctx.createLinearGradient(0, 0, 400, 340);
+          g.addColorStop(0, p[0]);
+          g.addColorStop(0.55, p[1]);
+          g.addColorStop(1, p[2]);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 400, 340);
+          imgEl.src = c.toDataURL('image/jpeg', 0.85);
+        } catch (e) {}
+      };
+
+      let stealthVoiceSpeedIdx = 0;
+      const STEALTH_VOICE_SPEEDS = ['1x', '1.5x', '2x'];
+
+      function buildPinnedVoiceBarHTML(prefix) {
+        const isDe = getLang() === 'de';
+        const heights = [7, 13, 18, 11, 22, 15, 23, 19, 12, 22, 16, 20, 9, 17, 21, 14, 19, 11, 15, 8, 13, 9];
         const bars = heights.map((h) => '<span class="chat-wave-bar" style="height:' + h + 'px;"></span>').join('');
+        const senderLabel = prefix === 'wa'
+          ? (isDe ? 'Sprachnachricht · Alex M.' : 'Voice message · Alex M.')
+          : (isDe ? 'Audio-Notiz · Lukas Weber' : 'Audio clip · Daniel Brooks');
+        const speedLabel = STEALTH_VOICE_SPEEDS[stealthVoiceSpeedIdx % STEALTH_VOICE_SPEEDS.length];
         return (
-          '<div class="chat-voice-bubble">' +
-            '<div class="chat-voice-row">' +
-              '<button class="chat-voice-play" id="' + prefix + '-voice-btn">▶</button>' +
+          '<button class="pinned-voice-play" id="' + prefix + '-voice-btn" aria-label="Play / Pause">▶</button>' +
+          '<div class="pinned-voice-center">' +
+            '<div class="pinned-voice-wave-row">' +
               '<div class="chat-wave-bars" id="' + prefix + '-wave-bars">' + bars + '</div>' +
-              '<span class="chat-speed-pill">1x</span>' +
             '</div>' +
-            '<div class="chat-voice-foot tabular">' +
-              '<span id="' + prefix + '-voice-time">0:00</span>' +
-              '<span id="' + prefix + '-voice-pct">0 % · <span class="wa-check">✓✓</span></span>' +
+            '<div class="pinned-voice-sub tabular">' +
+              '<span>' + senderLabel + '</span>' +
+              '<span><span id="' + prefix + '-voice-time">0:00</span> · <span id="' + prefix + '-voice-pct">0 %</span></span>' +
             '</div>' +
-          '</div>'
+          '</div>' +
+          '<button class="pinned-speed-pill" id="' + prefix + '-speed-btn" type="button">' + speedLabel + '</button>'
         );
+      }
+
+      function renderPinnedVoiceBar(skin) {
+        const bar = document.getElementById('chat-pinned-voice-bar');
+        if (!bar) return;
+        const isChat = skin === 'messenger' || skin === 'teams';
+        bar.classList.toggle('hidden', !isChat);
+        if (!isChat) {
+          bar.innerHTML = '';
+          return;
+        }
+        const prefix = skin === 'messenger' ? 'wa' : 'teams';
+        bar.classList.toggle('theme-wa', skin === 'messenger');
+        bar.classList.toggle('theme-teams', skin === 'teams');
+        bar.innerHTML = buildPinnedVoiceBarHTML(prefix);
+
+        const vb = document.getElementById(prefix + '-voice-btn');
+        if (vb) vb.addEventListener('click', toggleStealthWorkout);
+        const sb = document.getElementById(prefix + '-speed-btn');
+        if (sb) {
+          sb.addEventListener('click', () => {
+            stealthVoiceSpeedIdx = (stealthVoiceSpeedIdx + 1) % STEALTH_VOICE_SPEEDS.length;
+            sb.textContent = STEALTH_VOICE_SPEEDS[stealthVoiceSpeedIdx];
+          });
+        }
       }
 
       function renderChatSkinMessages(skin) {
         const isDe = getLang() === 'de';
+        renderPinnedVoiceBar(skin);
         if (skin === 'messenger') {
           const box = document.getElementById('wa-messages');
           if (!box) return;
           box.innerHTML = isDe
             ? '<div class="chat-date-pill">Gestern</div>' +
-              '<div class="chat-bubble in">Hey, wie lief euer Termin gestern noch? Alles gut geklappt?<div class="chat-meta">18:42</div></div>' +
-              '<div class="chat-bubble out">Ja, lief super! Hat nur ein bisschen länger gedauert als gedacht.<div class="chat-meta">18:49 <span class="wa-check">✓✓</span></div></div>' +
-              '<div class="chat-bubble in">Klassiker 😅 Habt ihr für das Wochenende schon was geplant?<div class="chat-meta">19:03</div></div>' +
-              '<div class="chat-bubble out">Samstag Vormittag noch nichts Festes, nachmittags wollten wir kurz raus an die Elbe.<div class="chat-meta">19:11 <span class="wa-check">✓✓</span></div></div>' +
-              '<div class="chat-bubble in">Klingt entspannt! Wenn das Wetter mitspielt, kommen wir vielleicht auf einen Kaffee rum.<div class="chat-meta">19:14</div></div>' +
-              '<div class="chat-bubble out">Sehr gerne, meldet euch einfach kurz vorher.<div class="chat-meta">19:20 <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in wa-tail-in">Hey, wie lief euer Termin gestern noch? Alles gut geklappt?<span class="wa-inline-meta">18:42</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Ja, lief super! Hat nur ein bisschen länger gedauert als gedacht.<span class="wa-inline-meta">18:49 <span class="wa-check">✓✓</span></span></div>' +
+              '<div class="chat-bubble in wa-tail-in">Klassiker 😅 Habt ihr für das Wochenende schon was geplant?<span class="wa-inline-meta">19:03</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Samstag Vormittag noch nichts Festes, nachmittags wollten wir kurz raus an die Elbe.<span class="wa-inline-meta">19:11 <span class="wa-check">✓✓</span></span></div>' +
+              '<div class="chat-bubble in wa-tail-in">Klingt entspannt! Wenn das Wetter mitspielt, kommen wir vielleicht auf einen Kaffee rum.<span class="wa-inline-meta">19:14</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Sehr gerne, meldet euch einfach kurz vorher.<span class="wa-inline-meta">19:20 <span class="wa-check">✓✓</span></span></div>' +
               '<div class="chat-date-pill">Heute</div>' +
-              '<div class="chat-bubble in">Moin! Bist du schon unterwegs oder noch im Büro?<div class="chat-meta">14:12</div></div>' +
-              '<div class="chat-bubble out">Bin gerade noch an den letzten Folien, komme in ca. 20 Minuten los.<div class="chat-meta">14:14 <span class="wa-check">✓✓</span></div></div>' +
-              '<div class="chat-bubble in">Alles klar, kein Stress. Sollen wir danach noch kurz einkaufen?<div class="chat-meta">14:15</div></div>' +
-              '<div class="chat-bubble out">Ja, passt perfekt. Brauchen wir noch Kaffeebohnen oder Hafermilch?<div class="chat-meta">14:16 <span class="wa-check">✓✓</span></div></div>' +
-              '<div class="chat-bubble in">Kaffeebohnen wären super, der Rest ist noch da.<div class="chat-meta">14:17</div></div>' +
-              '<div class="chat-bubble out">Top, bringe ich mit. Ich schick dir gleich noch kurz eine Sprachnachricht.<div class="chat-meta">14:18 <span class="wa-check">✓✓</span></div></div>' +
-              buildVoiceNoteHTML('wa')
+              '<div class="chat-bubble in wa-tail-in">Moin! Bist du schon unterwegs oder noch im Büro?<span class="wa-inline-meta">14:12</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Bin gerade noch an den letzten Folien, komme in ca. 20 Minuten los.<span class="wa-inline-meta">14:14 <span class="wa-check">✓✓</span></span></div>' +
+              '<div class="chat-bubble in wa-tail-in">Alles klar, kein Stress. Sollen wir danach noch kurz einkaufen?<span class="wa-inline-meta">14:15</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">' +
+                '<div class="wa-quote"><div class="wa-quote-author">Alex M.</div><div class="wa-quote-txt">Sollen wir danach noch kurz einkaufen?</div></div>' +
+                'Ja, passt perfekt. Brauchen wir noch Kaffeebohnen oder Hafermilch?<span class="wa-inline-meta">14:16 <span class="wa-check">✓✓</span></span>' +
+              '</div>' +
+              '<div class="chat-bubble in wa-tail-in">Kaffeebohnen wären super, der Rest ist noch da.<span class="wa-inline-meta">14:17</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Top, bringe ich mit. Bis gleich!<span class="wa-inline-meta">14:18 <span class="wa-check">✓✓</span></span></div>'
             : '<div class="chat-date-pill">Yesterday</div>' +
-              '<div class="chat-bubble in">Hey, how did the meeting go yesterday? All smooth?<div class="chat-meta">6:42 PM</div></div>' +
-              '<div class="chat-bubble out">Yeah, went really well! Just ran a little longer than planned.<div class="chat-meta">6:49 PM <span class="wa-check">✓✓</span></div></div>' +
-              '<div class="chat-bubble in">Classic 😅 Any plans for the weekend yet?<div class="chat-meta">7:03 PM</div></div>' +
-              '<div class="chat-bubble out">Nothing fixed Saturday morning, thinking of heading out for a walk in the afternoon.<div class="chat-meta">7:11 PM <span class="wa-check">✓✓</span></div></div>' +
-              '<div class="chat-bubble in">Sounds great! If the weather holds, we might swing by for coffee.<div class="chat-meta">7:14 PM</div></div>' +
-              '<div class="chat-bubble out">Sounds good, just text before you head over.<div class="chat-meta">7:20 PM <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in wa-tail-in">Hey, how did the meeting go yesterday? All smooth?<span class="wa-inline-meta">6:42 PM</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Yeah, went really well! Just ran a little longer than planned.<span class="wa-inline-meta">6:49 PM <span class="wa-check">✓✓</span></span></div>' +
+              '<div class="chat-bubble in wa-tail-in">Classic 😅 Any plans for the weekend yet?<span class="wa-inline-meta">7:03 PM</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Nothing fixed Saturday morning, thinking of heading out for a walk in the afternoon.<span class="wa-inline-meta">7:11 PM <span class="wa-check">✓✓</span></span></div>' +
+              '<div class="chat-bubble in wa-tail-in">Sounds great! If the weather holds, we might swing by for coffee.<span class="wa-inline-meta">7:14 PM</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Sounds good, just text before you head over.<span class="wa-inline-meta">7:20 PM <span class="wa-check">✓✓</span></span></div>' +
               '<div class="chat-date-pill">Today</div>' +
-              '<div class="chat-bubble in">Hey! Are you heading out soon or still at the desk?<div class="chat-meta">2:12 PM</div></div>' +
-              '<div class="chat-bubble out">Wrapping up the last slides now, leaving in about 20 min.<div class="chat-meta">2:14 PM <span class="wa-check">✓✓</span></div></div>' +
-              '<div class="chat-bubble in">Sounds good, no rush. Want to grab coffee on the way?<div class="chat-meta">2:15 PM</div></div>' +
-              '<div class="chat-bubble out">Sure thing — do we need anything else from the store?<div class="chat-meta">2:16 PM <span class="wa-check">✓✓</span></div></div>' +
-              '<div class="chat-bubble in">Just coffee beans, we are good on everything else.<div class="chat-meta">2:17 PM</div></div>' +
-              '<div class="chat-bubble out">Got it — sending a quick voice note in a second.<div class="chat-meta">2:18 PM <span class="wa-check">✓✓</span></div></div>' +
-              buildVoiceNoteHTML('wa');
-          const vb = document.getElementById('wa-voice-btn');
-          if (vb) vb.addEventListener('click', toggleStealthWorkout);
+              '<div class="chat-bubble in wa-tail-in">Hey! Are you heading out soon or still at the desk?<span class="wa-inline-meta">2:12 PM</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Wrapping up the last slides now, leaving in about 20 min.<span class="wa-inline-meta">2:14 PM <span class="wa-check">✓✓</span></span></div>' +
+              '<div class="chat-bubble in wa-tail-in">Sounds good, no rush. Want to grab coffee on the way?<span class="wa-inline-meta">2:15 PM</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">' +
+                '<div class="wa-quote"><div class="wa-quote-author">Alex M.</div><div class="wa-quote-txt">Want to grab coffee on the way?</div></div>' +
+                'Sure thing — do we need anything else from the store?<span class="wa-inline-meta">2:16 PM <span class="wa-check">✓✓</span></span>' +
+              '</div>' +
+              '<div class="chat-bubble in wa-tail-in">Just coffee beans, we are good on everything else.<span class="wa-inline-meta">2:17 PM</span></div>' +
+              '<div class="chat-bubble out wa-tail-out">Got it — see you shortly!<span class="wa-inline-meta">2:18 PM <span class="wa-check">✓✓</span></span></div>';
         } else if (skin === 'teams') {
           const box = document.getElementById('teams-messages');
           if (!box) return;
           box.innerHTML = isDe
             ? '<div class="chat-date-pill">Gestern</div>' +
               '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">SK</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Sarah Klein</span><span class="teams-time">16:20</span></div>Hat jemand schon Rückmeldung vom Kunden zur finalen Spezifikation bekommen?</div></div>' +
-              '<div class="teams-row out"><div class="teams-bubble">Ja, die Freigabe kam vorhin per Mail. Nur Punkt 3.2 müssen wir noch kurz abstimmen.<div class="chat-meta">16:26 ✓</div></div></div>' +
-              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">LW</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Lukas Weber</span><span class="teams-time">16:34</span></div>Perfekt, dann ziehe ich die aktualisierten Messdaten morgen früh direkt mit rein.<div class="teams-react">👍 3</div></div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Ja, die Freigabe kam vorhin per Mail. Nur Punkt 3.2 müssen wir noch kurz abstimmen.<div class="chat-meta">16:26 <span class="teams-read-eye">👁</span></div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">LW</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Lukas Weber</span><span class="teams-time">16:34</span></div>Perfekt, dann ziehe ich die aktualisierten Messdaten morgen früh direkt mit rein.<div class="teams-react-row"><span class="teams-react">👍 3</span><span class="teams-react">❤️ 1</span></div></div></div>' +
               '<div class="chat-date-pill">Heute</div>' +
               '<div class="teams-row"><div class="teams-avatar" style="background:#8E44AD;">MR</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Markus Richter</span><span class="teams-time">09:45</span></div>Guten Morgen zusammen – bleibt es heute bei 15:00 Uhr für den Review-Call?</div></div>' +
-              '<div class="teams-row out"><div class="teams-bubble">Von meiner Seite ja, passt perfekt.<div class="chat-meta">09:48 ✓</div></div></div>' +
-              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">LW</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Lukas Weber</span><span class="teams-time">14:05</span></div>Kurzes Update: Die Q4-Zahlen und der Vergleich liegen jetzt im SharePoint-Ordner.<div class="teams-react">👍 2</div></div></div>' +
-              '<div class="teams-row out"><div class="teams-bubble">Danke Lukas! Ich schaue sie mir vor dem 15-Uhr-Call noch in Ruhe an.<div class="chat-meta">14:08 ✓</div></div></div>' +
-              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">SK</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Sarah Klein</span><span class="teams-time">14:11</span></div>Super, ich habe die Agenda für morgen ebenfalls ergänzt und die offenen Punkte markiert.</div></div>' +
-              buildVoiceNoteHTML('teams')
+              '<div class="teams-row out"><div class="teams-bubble">Von meiner Seite ja, passt perfekt.<div class="chat-meta">09:48 <span class="teams-read-eye">👁</span></div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">LW</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Lukas Weber</span><span class="teams-time">14:05</span></div>Kurzes Update: Die Q4-Zahlen und der Vergleich liegen jetzt im SharePoint-Ordner.' +
+                '<div class="teams-file-card"><div class="teams-xlsx-badge">X</div><div><div class="teams-file-name">Q4_Kennzahlen_Vergleich_v3.xlsx</div><div class="teams-file-size">248 KB · SharePoint</div></div></div>' +
+                '<div class="teams-react-row"><span class="teams-react">👍 2</span></div>' +
+              '</div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Danke Lukas! Ich schaue sie mir vor dem 15-Uhr-Call noch in Ruhe an.<div class="chat-meta">14:08 <span class="teams-read-eye">👁</span></div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">SK</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Sarah Klein</span><span class="teams-time">14:11</span></div>Super, ich habe die Agenda für morgen ebenfalls ergänzt und die offenen Punkte markiert.</div></div>'
             : '<div class="chat-date-pill">Yesterday</div>' +
               '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">HM</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Hannah Meyer</span><span class="teams-time">4:20 PM</span></div>Did anyone get confirmation from the client on the final spec?</div></div>' +
-              '<div class="teams-row out"><div class="teams-bubble">Yes, sign-off came in by email. Only section 3.2 needs a quick alignment.<div class="chat-meta">4:26 PM ✓</div></div></div>' +
-              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">DB</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Daniel Brooks</span><span class="teams-time">4:34 PM</span></div>Great, I will pull the updated dataset into the deck first thing tomorrow.<div class="teams-react">👍 3</div></div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Yes, sign-off came in by email. Only section 3.2 needs a quick alignment.<div class="chat-meta">4:26 PM <span class="teams-read-eye">👁</span></div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">DB</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Daniel Brooks</span><span class="teams-time">4:34 PM</span></div>Great, I will pull the updated dataset into the deck first thing tomorrow.<div class="teams-react-row"><span class="teams-react">👍 3</span><span class="teams-react">❤️ 1</span></div></div></div>' +
               '<div class="chat-date-pill">Today</div>' +
               '<div class="teams-row"><div class="teams-avatar" style="background:#8E44AD;">MR</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Mark Reid</span><span class="teams-time">9:45 AM</span></div>Morning everyone — are we still on for 3:00 PM for the review call?</div></div>' +
-              '<div class="teams-row out"><div class="teams-bubble">Works for me, see you then.<div class="chat-meta">9:48 AM ✓</div></div></div>' +
-              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">DB</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Daniel Brooks</span><span class="teams-time">2:05 PM</span></div>Quick update: Q4 metrics are uploaded to the shared folder.<div class="teams-react">👍 2</div></div></div>' +
-              '<div class="teams-row out"><div class="teams-bubble">Thanks Daniel! I will review them ahead of the 3 PM call.<div class="chat-meta">2:08 PM ✓</div></div></div>' +
-              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">HM</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Hannah Meyer</span><span class="teams-time">2:11 PM</span></div>Great, I also updated tomorrow’s meeting agenda and flagged open items.</div></div>' +
-              buildVoiceNoteHTML('teams');
-          const vb = document.getElementById('teams-voice-btn');
-          if (vb) vb.addEventListener('click', toggleStealthWorkout);
+              '<div class="teams-row out"><div class="teams-bubble">Works for me, see you then.<div class="chat-meta">9:48 AM <span class="teams-read-eye">👁</span></div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">DB</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Daniel Brooks</span><span class="teams-time">2:05 PM</span></div>Quick update: Q4 metrics are uploaded to the shared folder.' +
+                '<div class="teams-file-card"><div class="teams-xlsx-badge">X</div><div><div class="teams-file-name">Q4_Metrics_Comparison_v3.xlsx</div><div class="teams-file-size">248 KB · SharePoint</div></div></div>' +
+                '<div class="teams-react-row"><span class="teams-react">👍 2</span></div>' +
+              '</div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Thanks Daniel! I will review them ahead of the 3 PM call.<div class="chat-meta">2:08 PM <span class="teams-read-eye">👁</span></div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">HM</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Hannah Meyer</span><span class="teams-time">2:11 PM</span></div>Great, I also updated tomorrow’s meeting agenda and flagged open items.</div></div>';
         }
-        // Auto-scroll to bottom so the latest messages + voice-note cipher are immediately visible
+        // Auto-scroll to bottom so the latest messages are immediately visible
         const scrollArea = document.getElementById('stealth-scroll-area');
         if (scrollArea) {
           requestAnimationFrame(() => { scrollArea.scrollTop = scrollArea.scrollHeight; });
@@ -7210,6 +7726,8 @@
         });
 
         const isChat = skin === 'messenger' || skin === 'teams';
+        document.getElementById('teams-subtabs').classList.toggle('hidden', skin !== 'teams');
+        document.getElementById('chat-pinned-voice-bar').classList.toggle('hidden', !isChat);
         document.getElementById('feed-sticky-hud').classList.toggle('hidden', skin !== 'feed');
         document.getElementById('stealth-bottom-nav').classList.toggle('hidden', skin === 'reader' || isChat);
         document.getElementById('reader-bottom-bar').classList.toggle('hidden', skin !== 'reader');
@@ -7218,18 +7736,32 @@
         chatBar.classList.toggle('hidden', !isChat);
         chatBar.classList.toggle('theme-wa', skin === 'messenger');
         chatBar.classList.toggle('theme-teams', skin === 'teams');
-        document.getElementById('chat-input-placeholder').textContent = isDe ? 'Nachricht' : 'Message';
+        document.getElementById('chat-input-placeholder').textContent = skin === 'teams'
+          ? (isDe ? 'Nachricht eingeben' : 'Type a message')
+          : (isDe ? 'Nachricht' : 'Message');
+        document.getElementById('btn-chat-plus').textContent = skin === 'teams' ? 'A✎' : '+';
 
         // Adaptive topbar avatar & presence dot
         const avEl = document.getElementById('stealth-top-avatar');
+        const avImg = document.getElementById('stealth-avatar-img');
         const avTxt = document.getElementById('stealth-avatar-initials');
         const presDot = document.getElementById('stealth-presence-dot');
         if (avEl) avEl.classList.toggle('hidden', !isChat);
         if (presDot) presDot.classList.toggle('hidden', skin !== 'teams');
-        if (avTxt) avTxt.textContent = skin === 'teams' ? 'PS' : 'AM';
-        if (avEl) avEl.style.background = skin === 'teams'
-          ? 'linear-gradient(135deg,#4F52B2,#6264A7)'
-          : 'linear-gradient(135deg,#2B5876,#4E4376)';
+        if (skin === 'teams') {
+          if (avImg) avImg.style.display = 'none';
+          if (avTxt) { avTxt.style.display = 'inline'; avTxt.textContent = 'PS'; }
+          if (avEl) avEl.style.background = 'linear-gradient(135deg,#4F52B2,#6264A7)';
+        } else {
+          if (avImg) avImg.style.display = 'block';
+          if (avTxt) { avTxt.style.display = 'none'; avTxt.textContent = 'AM'; }
+          if (avEl) avEl.style.background = 'linear-gradient(135deg,#2B5876,#4E4376)';
+        }
+
+        if (skin === 'teams') {
+          document.getElementById('teams-tab-files').textContent = isDe ? 'Dateien' : 'Files';
+          document.getElementById('teams-tab-more').textContent = isDe ? 'Mehr' : 'More';
+        }
 
         const titles = {
           messenger: 'Alex M.',
@@ -7257,6 +7789,10 @@
           document.getElementById('mkt-wl-heading').textContent = isDe ? 'Beobachtungsliste' : 'Watchlist';
           document.getElementById('btn-mkt-buy').textContent = isDe ? 'Kaufen' : 'Buy';
           document.getElementById('btn-mkt-sell').textContent = isDe ? 'Sparplan' : 'Recurring';
+          document.getElementById('stealth-nav-ico-0').innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>';
+          document.getElementById('stealth-nav-ico-1').innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
+          document.getElementById('stealth-nav-ico-2').innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>';
+          document.getElementById('stealth-nav-ico-3').innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
           document.getElementById('stealth-nav-lbl-0').textContent = isDe ? 'Märkte' : 'Markets';
           document.getElementById('stealth-nav-lbl-1').textContent = isDe ? 'Suche' : 'Search';
           document.getElementById('stealth-nav-lbl-2').textContent = 'Watchlist';
@@ -7264,6 +7800,10 @@
           renderStealthTickerMeta();
           if (!stealthChartHistory.length) initStealthChartBaseline();
         } else if (skin === 'feed') {
+          document.getElementById('stealth-nav-ico-0').innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V21h-6v-6H9v6H3V10.5L12 3z"/></svg>';
+          document.getElementById('stealth-nav-ico-1').innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
+          document.getElementById('stealth-nav-ico-2').innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/></svg>';
+          document.getElementById('stealth-nav-ico-3').innerHTML = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
           document.getElementById('stealth-nav-lbl-0').textContent = 'Home';
           document.getElementById('stealth-nav-lbl-1').textContent = isDe ? 'Suche' : 'Search';
           document.getElementById('stealth-nav-lbl-2').textContent = 'Reels';
@@ -7331,6 +7871,14 @@
             el.classList.remove('lit');
             el.style.backgroundColor = '';
           });
+          ['wa-voice-pct', 'teams-voice-pct'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '0 %';
+          });
+          ['wa-voice-time', 'teams-voice-time'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '0:00';
+          });
           document.getElementById('reader-pct-val').textContent = '0 %';
           document.getElementById('reader-footer-right').textContent = '§ —';
           document.getElementById('reader-rail-l').style.transform = 'translate3d(0, 100%, 0)';
@@ -7388,6 +7936,7 @@
 
       function getStealthPhaseColor(type) {
         if (type === 'pulse') return '#E86A42';
+        if (type === 'pulsePrep') return '#E86A42';
         if (type === 'rest' || type === 'setRest' || type === 'prep') return '#5E839E';
         return '#2FA67E';
       }
@@ -7417,7 +7966,7 @@
           const tEl = document.getElementById(prefix + '-voice-time');
           if (tEl) tEl.textContent = '0:' + String(remainingSec).padStart(2, '0');
           const pEl = document.getElementById(prefix + '-voice-pct');
-          if (pEl) pEl.textContent = pctInt + ' % · ✓✓';
+          if (pEl) pEl.textContent = pctInt + ' %';
           const statusTxt = lvl > 0.04
             ? (isDe ? 'schreibt… ' : 'typing… ') + remainingSec + 's'
             : (isDe ? 'online · ' : 'online · ') + remainingSec + 's';
@@ -7449,6 +7998,8 @@
           document.getElementById('stealth-topbar-pill').textContent = 'Live · ' + remainingSec + 's';
           document.getElementById('feed-timestamp').textContent = 'Aarhus · ' + remainingSec + 's';
           const litCount = lvl <= 0.04 ? 0 : Math.min(5, Math.max(1, Math.round(lvl * 5)));
+          const badgeEl = document.getElementById('feed-carousel-badge');
+          if (badgeEl) badgeEl.textContent = Math.max(1, litCount) + '/5';
           document.querySelectorAll('#feed-dots .feed-dot').forEach((dot, idx) => {
             dot.classList.toggle('lit', idx < litCount);
             dot.style.backgroundColor = idx < litCount ? color : '';
@@ -7811,6 +8362,23 @@
         });
         document.querySelectorAll('.feed-like-btn').forEach((btn) => {
           btn.addEventListener('click', () => btn.classList.toggle('liked'));
+        });
+        document.querySelectorAll('.feed-photo-tap').forEach((media) => {
+          let lastTap = 0;
+          media.addEventListener('click', () => {
+            const now = Date.now();
+            if (now - lastTap < 320) {
+              const heart = media.querySelector('.feed-dbl-heart');
+              if (heart) {
+                heart.classList.add('show');
+                setTimeout(() => heart.classList.remove('show'), 650);
+              }
+              const card = media.closest('.feed-card');
+              const likeBtn = card && card.querySelector('.feed-like-btn');
+              if (likeBtn) likeBtn.classList.add('liked');
+            }
+            lastTap = now;
+          });
         });
         document.querySelectorAll('#feed-chips .feed-chip').forEach((chip) => {
           chip.addEventListener('click', () => {
