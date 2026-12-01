@@ -2586,7 +2586,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v25</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v26</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3137,7 +3137,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v25 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v26 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -3813,7 +3813,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v25',
+          updateTitle: 'Updated to v26',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -4152,7 +4152,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v25 aktualisiert',
+          updateTitle: 'Auf v26 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -4498,7 +4498,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 25;
+      const APP_VERSION = 26;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -7019,13 +7019,20 @@
         return rafId !== null && playerSteps.length > 0;
       }
 
+      let stealthChartNoise = 0;
+      const STEALTH_CHART_POINTS = 64;
+
       function initStealthChartBaseline() {
         stealthChartHistory = [];
-        // Subtle organic intraday baseline around 0.04..0.10 so idle chart looks 100% real
-        let val = 0.05;
-        for (let i = 0; i < 48; i++) {
-          val += (Math.sin(i * 0.35) * 0.012) + (Math.cos(i * 0.7) * 0.008);
-          val = Math.max(0.01, Math.min(0.14, val));
+        stealthChartNoise = 0;
+        let val = 0.08 + Math.random() * 0.05;
+        for (let i = 0; i < STEALTH_CHART_POINTS; i++) {
+          const step = (Math.random() - 0.49) * 0.045;
+          const micro = (Math.random() - 0.5) * 0.025;
+          val += step + micro;
+          // Gentle mean reversion so idle chart stays in realistic intraday range
+          val += (0.09 - val) * 0.08;
+          val = Math.max(0.01, Math.min(0.22, val));
           stealthChartHistory.push(val);
         }
         renderStealthChartSVG('#2FA67E', stealthChartHistory[stealthChartHistory.length - 1]);
@@ -7034,13 +7041,14 @@
       function renderStealthChartSVG(color, curLvl) {
         const n = stealthChartHistory.length;
         if (!n) return;
+        const maxIdx = Math.max(1, STEALTH_CHART_POINTS - 1);
         let lineD = '';
         for (let i = 0; i < n; i++) {
-          const x = (i / Math.max(1, 47)) * 276;
+          const x = (i / maxIdx) * 276;
           const y = 138 - Math.max(0, Math.min(1, stealthChartHistory[i])) * 116;
           lineD += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1) + ' ';
         }
-        const lastX = ((n - 1) / Math.max(1, 47)) * 276;
+        const lastX = ((n - 1) / maxIdx) * 276;
         const lastY = 138 - Math.max(0, Math.min(1, curLvl)) * 116;
         const areaD = lineD + 'L' + lastX.toFixed(1) + ' 138 L0 138 Z';
 
@@ -7123,17 +7131,35 @@
           const box = document.getElementById('wa-messages');
           if (!box) return;
           box.innerHTML = isDe
-            ? '<div class="chat-date-pill">Heute</div>' +
+            ? '<div class="chat-date-pill">Gestern</div>' +
+              '<div class="chat-bubble in">Hey, wie lief euer Termin gestern noch? Alles gut geklappt?<div class="chat-meta">18:42</div></div>' +
+              '<div class="chat-bubble out">Ja, lief super! Hat nur ein bisschen länger gedauert als gedacht.<div class="chat-meta">18:49 <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in">Klassiker 😅 Habt ihr für das Wochenende schon was geplant?<div class="chat-meta">19:03</div></div>' +
+              '<div class="chat-bubble out">Samstag Vormittag noch nichts Festes, nachmittags wollten wir kurz raus an die Elbe.<div class="chat-meta">19:11 <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in">Klingt entspannt! Wenn das Wetter mitspielt, kommen wir vielleicht auf einen Kaffee rum.<div class="chat-meta">19:14</div></div>' +
+              '<div class="chat-bubble out">Sehr gerne, meldet euch einfach kurz vorher.<div class="chat-meta">19:20 <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-date-pill">Heute</div>' +
               '<div class="chat-bubble in">Moin! Bist du schon unterwegs oder noch im Büro?<div class="chat-meta">14:12</div></div>' +
               '<div class="chat-bubble out">Bin gerade noch an den letzten Folien, komme in ca. 20 Minuten los.<div class="chat-meta">14:14 <span class="wa-check">✓✓</span></div></div>' +
               '<div class="chat-bubble in">Alles klar, kein Stress. Sollen wir danach noch kurz einkaufen?<div class="chat-meta">14:15</div></div>' +
-              '<div class="chat-bubble out">Ja, passt perfekt. Ich schick dir gleich noch kurz eine Sprachnachricht.<div class="chat-meta">14:16 <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble out">Ja, passt perfekt. Brauchen wir noch Kaffeebohnen oder Hafermilch?<div class="chat-meta">14:16 <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in">Kaffeebohnen wären super, der Rest ist noch da.<div class="chat-meta">14:17</div></div>' +
+              '<div class="chat-bubble out">Top, bringe ich mit. Ich schick dir gleich noch kurz eine Sprachnachricht.<div class="chat-meta">14:18 <span class="wa-check">✓✓</span></div></div>' +
               buildVoiceNoteHTML('wa')
-            : '<div class="chat-date-pill">Today</div>' +
+            : '<div class="chat-date-pill">Yesterday</div>' +
+              '<div class="chat-bubble in">Hey, how did the meeting go yesterday? All smooth?<div class="chat-meta">6:42 PM</div></div>' +
+              '<div class="chat-bubble out">Yeah, went really well! Just ran a little longer than planned.<div class="chat-meta">6:49 PM <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in">Classic 😅 Any plans for the weekend yet?<div class="chat-meta">7:03 PM</div></div>' +
+              '<div class="chat-bubble out">Nothing fixed Saturday morning, thinking of heading out for a walk in the afternoon.<div class="chat-meta">7:11 PM <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in">Sounds great! If the weather holds, we might swing by for coffee.<div class="chat-meta">7:14 PM</div></div>' +
+              '<div class="chat-bubble out">Sounds good, just text before you head over.<div class="chat-meta">7:20 PM <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-date-pill">Today</div>' +
               '<div class="chat-bubble in">Hey! Are you heading out soon or still at the desk?<div class="chat-meta">2:12 PM</div></div>' +
               '<div class="chat-bubble out">Wrapping up the last slides now, leaving in about 20 min.<div class="chat-meta">2:14 PM <span class="wa-check">✓✓</span></div></div>' +
               '<div class="chat-bubble in">Sounds good, no rush. Want to grab coffee on the way?<div class="chat-meta">2:15 PM</div></div>' +
-              '<div class="chat-bubble out">Sure thing — sending a quick voice note in a second.<div class="chat-meta">2:16 PM <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble out">Sure thing — do we need anything else from the store?<div class="chat-meta">2:16 PM <span class="wa-check">✓✓</span></div></div>' +
+              '<div class="chat-bubble in">Just coffee beans, we are good on everything else.<div class="chat-meta">2:17 PM</div></div>' +
+              '<div class="chat-bubble out">Got it — sending a quick voice note in a second.<div class="chat-meta">2:18 PM <span class="wa-check">✓✓</span></div></div>' +
               buildVoiceNoteHTML('wa');
           const vb = document.getElementById('wa-voice-btn');
           if (vb) vb.addEventListener('click', toggleStealthWorkout);
@@ -7141,18 +7167,35 @@
           const box = document.getElementById('teams-messages');
           if (!box) return;
           box.innerHTML = isDe
-            ? '<div class="chat-date-pill">Heute</div>' +
-              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">LW</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Lukas Weber</span><span class="teams-time">14:05</span></div>Kurzes Update: Die Q4-Zahlen liegen jetzt im SharePoint-Ordner.<div class="teams-react">👍 2</div></div></div>' +
-              '<div class="teams-row out"><div class="teams-bubble">Danke Lukas! Ich schaue sie mir vor dem 15-Uhr-Call noch an.<div class="chat-meta">14:08 ✓</div></div></div>' +
-              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">SK</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Sarah Klein</span><span class="teams-time">14:11</span></div>Super, ich habe die Agenda für morgen ebenfalls ergänzt.</div></div>' +
+            ? '<div class="chat-date-pill">Gestern</div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">SK</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Sarah Klein</span><span class="teams-time">16:20</span></div>Hat jemand schon Rückmeldung vom Kunden zur finalen Spezifikation bekommen?</div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Ja, die Freigabe kam vorhin per Mail. Nur Punkt 3.2 müssen wir noch kurz abstimmen.<div class="chat-meta">16:26 ✓</div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">LW</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Lukas Weber</span><span class="teams-time">16:34</span></div>Perfekt, dann ziehe ich die aktualisierten Messdaten morgen früh direkt mit rein.<div class="teams-react">👍 3</div></div></div>' +
+              '<div class="chat-date-pill">Heute</div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#8E44AD;">MR</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Markus Richter</span><span class="teams-time">09:45</span></div>Guten Morgen zusammen – bleibt es heute bei 15:00 Uhr für den Review-Call?</div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Von meiner Seite ja, passt perfekt.<div class="chat-meta">09:48 ✓</div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">LW</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Lukas Weber</span><span class="teams-time">14:05</span></div>Kurzes Update: Die Q4-Zahlen und der Vergleich liegen jetzt im SharePoint-Ordner.<div class="teams-react">👍 2</div></div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Danke Lukas! Ich schaue sie mir vor dem 15-Uhr-Call noch in Ruhe an.<div class="chat-meta">14:08 ✓</div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">SK</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Sarah Klein</span><span class="teams-time">14:11</span></div>Super, ich habe die Agenda für morgen ebenfalls ergänzt und die offenen Punkte markiert.</div></div>' +
               buildVoiceNoteHTML('teams')
-            : '<div class="chat-date-pill">Today</div>' +
+            : '<div class="chat-date-pill">Yesterday</div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">HM</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Hannah Meyer</span><span class="teams-time">4:20 PM</span></div>Did anyone get confirmation from the client on the final spec?</div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Yes, sign-off came in by email. Only section 3.2 needs a quick alignment.<div class="chat-meta">4:26 PM ✓</div></div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">DB</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Daniel Brooks</span><span class="teams-time">4:34 PM</span></div>Great, I will pull the updated dataset into the deck first thing tomorrow.<div class="teams-react">👍 3</div></div></div>' +
+              '<div class="chat-date-pill">Today</div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#8E44AD;">MR</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Mark Reid</span><span class="teams-time">9:45 AM</span></div>Morning everyone — are we still on for 3:00 PM for the review call?</div></div>' +
+              '<div class="teams-row out"><div class="teams-bubble">Works for me, see you then.<div class="chat-meta">9:48 AM ✓</div></div></div>' +
               '<div class="teams-row"><div class="teams-avatar" style="background:#4F52B2;">DB</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Daniel Brooks</span><span class="teams-time">2:05 PM</span></div>Quick update: Q4 metrics are uploaded to the shared folder.<div class="teams-react">👍 2</div></div></div>' +
               '<div class="teams-row out"><div class="teams-bubble">Thanks Daniel! I will review them ahead of the 3 PM call.<div class="chat-meta">2:08 PM ✓</div></div></div>' +
-              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">HM</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Hannah Meyer</span><span class="teams-time">2:11 PM</span></div>Great, I also updated tomorrow’s meeting agenda.</div></div>' +
+              '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">HM</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Hannah Meyer</span><span class="teams-time">2:11 PM</span></div>Great, I also updated tomorrow’s meeting agenda and flagged open items.</div></div>' +
               buildVoiceNoteHTML('teams');
           const vb = document.getElementById('teams-voice-btn');
           if (vb) vb.addEventListener('click', toggleStealthWorkout);
+        }
+        // Auto-scroll to bottom so the latest messages + voice-note cipher are immediately visible
+        const scrollArea = document.getElementById('stealth-scroll-area');
+        if (scrollArea) {
+          requestAnimationFrame(() => { scrollArea.scrollTop = scrollArea.scrollHeight; });
         }
       }
 
@@ -7383,15 +7426,18 @@
         } else if (skin === 'chart') {
           const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
           const now = Date.now();
-          if (now - lastStealthChartTick >= 160) {
+          if (now - lastStealthChartTick >= 140) {
             lastStealthChartTick = now;
-            const jitter = lvl > 0.02 ? (Math.random() - 0.5) * 0.016 : (Math.random() * 0.008);
-            const plotVal = Math.max(0, Math.min(1, lvl + jitter));
+            // Mean-reverting Ornstein-Uhlenbeck style market noise so plateaus look like real exchange ticks
+            const spread = lvl > 0.04 ? 0.055 : 0.028;
+            stealthChartNoise = stealthChartNoise * 0.62 + (Math.random() - 0.5) * spread;
+            const spike = Math.random() < 0.14 ? (Math.random() - 0.5) * 0.035 : 0;
+            const plotVal = Math.max(0.005, Math.min(0.995, lvl + stealthChartNoise + spike));
             stealthChartHistory.push(plotVal);
-            if (stealthChartHistory.length > 48) stealthChartHistory.shift();
+            if (stealthChartHistory.length > STEALTH_CHART_POINTS) stealthChartHistory.shift();
             renderStealthChartSVG(color, plotVal);
           }
-          const fakePrice = (tk.base + lvl * tk.span).toFixed(2);
+          const fakePrice = (tk.base + (lvl + stealthChartNoise * 0.4) * tk.span).toFixed(2);
           document.getElementById('mkt-price-val').textContent = fakePrice + ' €';
           const stLine = document.getElementById('mkt-status-line');
           stLine.textContent = '+' + lvl.toFixed(2) + '%';
