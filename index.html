@@ -848,7 +848,7 @@
     .organic-core.phase-soft { transform: scale(0.93); }
     .organic-core.phase-contract { transform: scale(0.83); }
     .organic-core.phase-rest { transform: scale(1.00); }
-    .organic-core.phase-inhale { transform: scale(1.13); transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease; }
+    .organic-core.phase-release-final { transform: scale(1.05); background-color: var(--phase-rest-bg); transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease; }
     .organic-core.phase-pulse { transform: scale(0.87); background-color: var(--phase-pulse-bg); }
     .organic-core.phase-pulse-rest { transform: scale(1.01); background-color: var(--phase-rest-bg); }
 
@@ -3330,7 +3330,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v39</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v40</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3913,7 +3913,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v39 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v40 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -4694,7 +4694,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v39',
+          updateTitle: 'Updated to v40',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -4869,25 +4869,36 @@
           setStealthLaunchLbl: 'Start Directly in Stealth',
           setStealthLaunchSub: 'Opens the camouflage view immediately on app launch',
           setSignalsHead: 'Audio & Light Elevator',
-          releaseStartBtn: '🌿 Optional: 2-Min Release (Downtraining)',
-          releaseTitle: '2-Min Release & Downtraining',
-          releaseTagline: '6× (6s belly inhale + 4s hold open + 10s slow exhale)',
-          relInhaleLbl: 'Inhale & Open',
-          relInhaleBadge: 'Belly Breath',
-          relInhaleCue: 'Breathe deep into belly — let pelvic floor soften & drop',
-          relHoldLbl: 'Hold Open',
-          relHoldBadge: 'Feel Depth',
-          relHoldCue: 'Keep pelvis wide & heavy with zero tension',
-          relExhaleLbl: 'Slow Exhale',
-          relExhaleBadge: 'Let Go',
-          relExhaleCue: 'Melt jaw, shoulders, abs & glutes completely',
+          releaseStartBtn: '🌿 Optional: 2-Min Contrast Release (Downtraining)',
+          releaseTitle: '2-Min Contrast Release',
+          releaseTagline: 'Descending contrast: 40% → 25% → 15% → 24s deep settle',
+          relTapBadge: 'Contrast',
+          relDropLbl: 'Release',
+          relDropBadge: 'Deep Drop',
+          relFinalLbl: 'Settle',
+          relFinalBadge: 'Rest Tone',
+          relStage1Meta: 'Coarse Contrast · {i}/2',
+          relStage2Meta: 'Fine Contrast · {i}/2',
+          relStage3Meta: 'Micro Contrast · {i}/2',
+          relFinalMeta: 'Final Settle',
+          relTapCue40: 'Brief, gentle 40% engagement — feel the contrast',
+          relTapCue25: 'Soft 25% tap — keep abs & glutes loose',
+          relTapCue15: 'Whisper-light 15% touch — barely engage',
+          relCue1: 'Drop completely — let jaw & shoulders fall heavy',
+          relCue2: 'Release deeper — soften jaw, neck & shoulders',
+          relCue3: 'Soften your belly — breathe calmly and low',
+          relCue4: 'With every exhale, sink a little deeper',
+          relCue5: 'Unload glutes & thighs — let the pelvis settle',
+          relCue6: 'Let pelvic floor soften downward — zero pushing',
+          relFinalCue: 'Feel the quiet resting tone — zero residual tension',
+          graphSettleBadge: 'SETTLE',
           relOfferGoalTitle: 'Daily goal reached — optional release?',
           relOfferHardTitle: 'Intense session — optional release?',
-          relOfferSub: '2 min of guided belly breathing & release prevents tightness — or skip anytime.',
+          relOfferSub: '2 min of descending contrast release (40 → 25 → 15 → 0%) melts residual tension — or skip anytime.',
           relOfferTimerBtn: '▶ 2-Min Timer',
           relOfferNoTimerBtn: '✓ Done without timer',
           relLoggedBadge: '✓ Logged as released for today',
-          relDoneSub: '2-min pelvic floor release complete — resting tone restored.',
+          relDoneSub: '2-min contrast release complete — resting tone restored.',
           heroRelPill: '🌿 2-Min Release',
           heroRelDone: '🌿 Released ✓',
           setWaNameLbl: 'Messenger Contact',
@@ -5067,7 +5078,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v39 aktualisiert',
+          updateTitle: 'Auf v40 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5242,25 +5253,36 @@
           setStealthLaunchLbl: 'Direkt im Stealth-Modus starten',
           setStealthLaunchSub: 'Öffnet beim App-Start sofort die gewählte Tarn-Ansicht',
           setSignalsHead: 'Signale & Licht-Fahrstuhl',
-          releaseStartBtn: '🌿 Optional: 2-Min.-Entspannung (Downtraining)',
-          releaseTitle: '2-Min. Lösen & Entspannung',
-          releaseTagline: '6× (6s Bauchatmung + 4s Weite halten + 10s Ausatmen)',
-          relInhaleLbl: 'Einatmen & Weiten',
-          relInhaleBadge: 'Bauchatmung',
-          relInhaleCue: 'Tief in den Bauch atmen – Beckenboden sanft nach unten sinken lassen',
-          relHoldLbl: 'Tiefe halten',
-          relHoldBadge: 'Weite spüren',
-          relHoldCue: 'Weite und Schwere im Becken ohne Gegenspannung halten',
-          relExhaleLbl: 'Langsam ausatmen',
-          relExhaleBadge: 'Loslassen',
-          relExhaleCue: 'Kiefer, Schultern, Bauch & Gesäß vollständig weich werden lassen',
+          releaseStartBtn: '🌿 Optional: 2-Min.-Kontrast-Lösen (Downtraining)',
+          releaseTitle: '2-Min. Kontrast-Lösen',
+          releaseTagline: 'Absteigend: 40 % → 25 % → 15 % → 24s Ausklang',
+          relTapBadge: 'Kontrast',
+          relDropLbl: 'Tief lösen',
+          relDropBadge: 'Loslassen',
+          relFinalLbl: 'Ausklang',
+          relFinalBadge: 'Ruhetonus',
+          relStage1Meta: 'Grober Kontrast · {i}/2',
+          relStage2Meta: 'Feiner Kontrast · {i}/2',
+          relStage3Meta: 'Mikro-Kontrast · {i}/2',
+          relFinalMeta: 'Ausklang',
+          relTapCue40: 'Kurz & sanft auf 40 % antippen – Kontrast spüren',
+          relTapCue25: 'Leicht auf 25 % antippen – Bauch & Po locker',
+          relTapCue15: 'Hauchfein auf 15 % antippen – minimal spannen',
+          relCue1: 'Sofort fallen lassen – Kiefer & Schultern schwer',
+          relCue2: 'Tiefer nachgeben – Nacken & Schultern lösen',
+          relCue3: 'Bauch weich machen – ruhig in den Bauch atmen',
+          relCue4: 'Mit jedem Ausatmen weicher werden',
+          relCue5: 'Gesäß & Oberschenkel entlasten – Becken sinkt',
+          relCue6: 'Beckenboden schwer sinken lassen – kein Pressen',
+          relFinalCue: 'Ruhetonus ohne Gegenspannung nachspüren',
+          graphSettleBadge: 'AUSKLANG',
           relOfferGoalTitle: 'Tagesziel erreicht – optionales Lösen?',
           relOfferHardTitle: 'Intensive Einheit – optionales Lösen?',
-          relOfferSub: '2 Min. Bauchatmung & bewusstes Loslassen beugen Verspannungen vor – oder einfach überspringen.',
+          relOfferSub: '2 Min. absteigendes Kontrast-Lösen (40 → 25 → 15 → 0 %) baut Restspannung gezielt ab – oder einfach überspringen.',
           relOfferTimerBtn: '▶ 2 Min. mit Timer',
           relOfferNoTimerBtn: '✓ Ohne Timer erledigt',
           relLoggedBadge: '✓ Für heute als gelöst vermerkt',
-          relDoneSub: '2-Min.-Entspannung abgeschlossen – Beckenboden & Atmung sind wieder auf Ruhetonus.',
+          relDoneSub: '2-Min.-Kontrast-Lösen abgeschlossen – der Beckenboden ist wieder auf Ruhetonus.',
           heroRelPill: '🌿 2 Min. Lösen',
           heroRelDone: '🌿 Gelöst ✓',
           setWaNameLbl: 'Messenger-Kontakt',
@@ -5456,7 +5478,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 39;
+      const APP_VERSION = 40;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -5834,8 +5856,8 @@
             tagline: t('releaseTagline'),
             pattern: 'soft',
             downSec: 0,
-            contractSec: 10,
-            restSec: 10,
+            contractSec: 2,
+            restSec: 14,
             reps: 6,
             sets: 1,
             setRestSec: 0,
@@ -5930,6 +5952,62 @@
 
         const pattern = w.pattern || 'standard';
 
+        if (w.isPureRelease) {
+          // Descending Contrast-Release (Post-Isometric Relaxation):
+          // 2x (40% 2s -> 0% 12s) + 2x (25% 2s -> 0% 14s) + 2x (15% 2s -> 0% 16s) + 1x (0% 24s) = 120s (2:00)
+          const contrastPlan = [
+            { pct: 40, restSec: 12, metaKey: 'relStage1Meta', idx: 1, tapCue: 'relTapCue40', dropCue: 'relCue1' },
+            { pct: 40, restSec: 12, metaKey: 'relStage1Meta', idx: 2, tapCue: 'relTapCue40', dropCue: 'relCue2' },
+            { pct: 25, restSec: 14, metaKey: 'relStage2Meta', idx: 1, tapCue: 'relTapCue25', dropCue: 'relCue3' },
+            { pct: 25, restSec: 14, metaKey: 'relStage2Meta', idx: 2, tapCue: 'relTapCue25', dropCue: 'relCue4' },
+            { pct: 15, restSec: 16, metaKey: 'relStage3Meta', idx: 1, tapCue: 'relTapCue15', dropCue: 'relCue5' },
+            { pct: 15, restSec: 16, metaKey: 'relStage3Meta', idx: 2, tapCue: 'relTapCue15', dropCue: 'relCue6' }
+          ];
+          contrastPlan.forEach((c) => {
+            const cMeta = t(c.metaKey, { i: c.idx });
+            steps.push({
+              type: 'releaseTap',
+              level: c.pct / 100,
+              ramp: false,
+              noTicks: true,
+              coreBadge: t('relTapBadge'),
+              label: c.pct + ' %',
+              stealthLabel: c.pct + ' %',
+              cue: t(c.tapCue),
+              stealthCue: t('pSoftStealthCue'),
+              durationMs: 2000,
+              meta: cMeta
+            });
+            steps.push({
+              type: 'releaseRest',
+              level: 0,
+              ramp: false,
+              noTicks: true,
+              coreBadge: t('relDropBadge'),
+              label: t('relDropLbl'),
+              stealthLabel: t('pRestStealth'),
+              cue: t(c.dropCue),
+              stealthCue: t('pRestStealthCue'),
+              durationMs: c.restSec * 1000,
+              meta: cMeta
+            });
+          });
+          steps.push({
+            type: 'releaseFinal',
+            level: 0,
+            ramp: false,
+            noTicks: true,
+            coreBadge: t('relFinalBadge'),
+            label: t('relFinalLbl'),
+            stealthLabel: t('pRestStealth'),
+            cue: t('relFinalCue'),
+            stealthCue: t('pRestStealthCue'),
+            durationMs: 24000,
+            meta: t('relFinalMeta')
+          });
+          return steps;
+        }
+
         for (let s = 1; s <= w.sets; s++) {
           for (let r = 1; r <= w.reps; r++) {
             const meta = w.sets > 1
@@ -5937,33 +6015,7 @@
               : t('pRepMeta', { r: r, reps: w.reps });
             const totalHoldMs = w.contractSec * 1000;
 
-            if (w.isPureRelease) {
-              // 3-phase guided diaphragmatic release cycle (6s inhale & drop + 4s hold open + 10s slow exhale = 20s)
-              steps.push({
-                type: 'releaseInhale', level: 0, ramp: false,
-                coreBadge: t('relInhaleBadge'),
-                label: t('relInhaleLbl'), stealthLabel: t('pArriveStealth'),
-                cue: t('relInhaleCue'),
-                stealthCue: t('pArriveStealthCue'),
-                durationMs: 6000, meta: meta
-              });
-              steps.push({
-                type: 'releaseHold', level: 0, ramp: false,
-                coreBadge: t('relHoldBadge'),
-                label: t('relHoldLbl'), stealthLabel: t('pArriveStealth'),
-                cue: t('relHoldCue'),
-                stealthCue: t('pArriveStealthCue'),
-                durationMs: 4000, meta: meta
-              });
-              steps.push({
-                type: 'rest', level: 0, ramp: false,
-                coreBadge: t('relExhaleBadge'),
-                label: t('relExhaleLbl'), stealthLabel: t('pRestStealth'),
-                cue: t('relExhaleCue'),
-                stealthCue: t('pRestStealthCue'),
-                durationMs: 10000, meta: meta
-              });
-            } else if (pattern === 'soft') {
+            if (pattern === 'soft') {
               steps.push({
                 type: 'soft', level: 0.5, ramp: false,
                 coreBadge: t('pSoftBadge'),
@@ -6434,11 +6486,18 @@
           const loFreq = isWarm ? 392.00 : 415.30;
           playNote(startSec, hiFreq, 0.14, 0.46);
           playNote(startSec + 0.10, loFreq, 0.24, 0.48);
-        } else if (type === 'releaseInhale') {
-          playNote(startSec, 329.63, 0.26, 0.40);
-          playNote(startSec + 0.14, 392.00, 0.34, 0.42);
-        } else if (type === 'releaseHold') {
-          playNote(startSec, 392.00, 0.28, 0.34);
+        } else if (type === 'releaseTap') {
+          // Ultra-soft descending-pitch contrast cue (40% -> 25% -> 15%)
+          const tapFreq = 293.66 + (levelFrac || 0.25) * 240;
+          mixWarmBellNote(buf, sr, startSec, tapFreq, 0.26, 0.36);
+        } else if (type === 'releaseRest') {
+          // Warm low release drop cue
+          mixWarmBellNote(buf, sr, startSec, 349.23, 0.22, 0.34);
+          mixWarmBellNote(buf, sr, startSec + 0.12, 293.66, 0.34, 0.36);
+        } else if (type === 'releaseFinal') {
+          // Deep settling cadence for the 24s final Ausklang
+          mixWarmBellNote(buf, sr, startSec, 329.63, 0.26, 0.32);
+          mixWarmBellNote(buf, sr, startSec + 0.16, 261.63, 0.48, 0.34);
         } else if (type === 'rest') {
           playNote(startSec, isClear ? 440 : 392, 0.20, 0.46);
           playNote(startSec + 0.10, isClear ? 349.23 : 329.63, 0.28, 0.46);
@@ -6478,9 +6537,11 @@
 
           if (i > 0) {
             mixCueIntoBuffer(buf, sr, accSec, st.type, st.level, profile);
+          } else if (st.type === 'releaseTap') {
+            mixCueIntoBuffer(buf, sr, 0.04, st.type, st.level, profile);
           }
 
-          if (ticksOn && st.type !== 'pulse' && st.durationMs >= 4000) {
+          if (ticksOn && !st.noTicks && st.type !== 'pulse' && st.durationMs >= 4000) {
             [3, 2, 1].forEach((secLeft) => {
               const tickSec = endSec - secLeft;
               if (tickSec > accSec + 0.2) {
@@ -6693,9 +6754,10 @@
         if (!step) return;
         if (step.type === 'contract') triggerVibrate([90]);
         else if (step.type === 'soft') triggerVibrate([50]);
+        else if (step.type === 'releaseTap') triggerVibrate([35]);
         else if (step.type === 'pulse') triggerVibrate([35]);
         else if (step.type === 'pulsePrep') triggerVibrate([35, 40, 35, 40, 50]);
-        else if (step.type === 'rest' || step.type === 'setRest') triggerVibrate([40, 50, 40]);
+        else if (step.type === 'rest' || step.type === 'setRest' || step.type === 'releaseRest' || step.type === 'releaseFinal') triggerVibrate([35, 50, 35]);
         updateEdgeRails(step.type, step.level, !!step.ramp);
       }
 
@@ -7463,6 +7525,8 @@
         let pulseEndX = null;
         let pulsePrepStartX = null;
         let pulsePrepEndX = null;
+        let releaseFinalStartX = null;
+        let releaseFinalEndX = null;
         const setTransitions = [];
 
         playerSteps.forEach((st) => {
@@ -7477,6 +7541,10 @@
           }
           if (st.type === 'setRest') {
             setTransitions.push({ xStart: xStart, xEnd: xEnd, nextSet: st.nextSetIndex || 2 });
+          }
+          if (st.type === 'releaseFinal') {
+            releaseFinalStartX = xStart;
+            releaseFinalEndX = xEnd;
           }
 
           if (st.isPulseBlock) {
@@ -7564,6 +7632,13 @@
               '<rect x="' + tr.xStart.toFixed(1) + '" y="17" width="' + sw.toFixed(1) + '" height="49" rx="4" fill="var(--phase-rest)" fill-opacity="0.08" />';
             addTransitionMarker(tr.xStart, t('graphSetBadge', { n: tr.nextSet }), 'var(--phase-rest)');
           });
+
+          if (releaseFinalStartX !== null && releaseFinalEndX !== null) {
+            const rw = Math.max(4, releaseFinalEndX - releaseFinalStartX);
+            mHtml +=
+              '<rect x="' + releaseFinalStartX.toFixed(1) + '" y="17" width="' + rw.toFixed(1) + '" height="49" rx="4" fill="var(--phase-rest)" fill-opacity="0.09" />';
+            addTransitionMarker(releaseFinalStartX, t('graphSettleBadge'), 'var(--phase-rest)');
+          }
 
           markersTrack.innerHTML = mHtml;
           markersTrack.style.transform = 'translate3d(0px, 0px, 0px)';
@@ -7763,19 +7838,19 @@
       }
 
       function getPhaseColor(type) {
-        if (type === 'soft' || type === 'brake') return 'var(--phase-soft)';
+        if (type === 'soft' || type === 'brake' || type === 'releaseTap') return 'var(--phase-soft)';
         if (type === 'contract') return 'var(--phase-contract)';
         if (type === 'pulsePrep') return 'var(--phase-pulse)';
-        if (type === 'rest' || type === 'setRest' || type === 'releaseInhale' || type === 'releaseHold') return 'var(--phase-rest)';
+        if (type === 'rest' || type === 'setRest' || type === 'releaseRest' || type === 'releaseFinal') return 'var(--phase-rest)';
         if (type === 'pulse') return 'var(--phase-pulse)';
         return 'var(--phase-prep)';
       }
 
       function getAmbientBgColor(type) {
-        if (type === 'soft' || type === 'brake') return 'var(--phase-soft-bg)';
+        if (type === 'soft' || type === 'brake' || type === 'releaseTap') return 'var(--phase-soft-bg)';
         if (type === 'contract') return 'var(--phase-contract-bg)';
         if (type === 'pulsePrep') return 'var(--phase-pulse-bg)';
-        if (type === 'rest' || type === 'setRest' || type === 'releaseInhale' || type === 'releaseHold') return 'var(--phase-rest-bg)';
+        if (type === 'rest' || type === 'setRest' || type === 'releaseRest' || type === 'releaseFinal') return 'var(--phase-rest-bg)';
         if (type === 'pulse') return 'var(--phase-pulse-bg)';
         return 'var(--phase-prep-bg)';
       }
@@ -7832,7 +7907,11 @@
         const core = document.getElementById('organic-core');
         const coreClass = inPulseDial
           ? (step.type === 'pulse' ? 'pulse' : 'pulse-rest')
-          : ((step.type === 'releaseInhale' || step.type === 'releaseHold') ? 'inhale' : ((step.type === 'setRest' || step.type === 'prep' || step.type === 'pulsePrep') ? 'rest' : (step.type === 'brake' ? 'soft' : step.type)));
+          : (step.type === 'releaseFinal'
+            ? 'release-final'
+            : ((step.type === 'setRest' || step.type === 'prep' || step.type === 'pulsePrep' || step.type === 'releaseRest')
+              ? 'rest'
+              : ((step.type === 'brake' || step.type === 'releaseTap') ? 'soft' : step.type)));
         core.className = 'organic-core phase-' + coreClass;
         const sc1 = document.getElementById('sculp-ring-1');
         const sc2 = document.getElementById('sculp-ring-2');
@@ -9017,7 +9096,7 @@
 
       function getStealthPhaseColor(type) {
         if (type === 'pulse' || type === 'pulsePrep') return '#E86A42';
-        if (type === 'rest' || type === 'setRest' || type === 'prep' || type === 'releaseInhale' || type === 'releaseHold') return '#5E839E';
+        if (type === 'rest' || type === 'setRest' || type === 'prep' || type === 'releaseRest' || type === 'releaseFinal') return '#5E839E';
         return '#2FA67E';
       }
 
@@ -9025,12 +9104,7 @@
         if (!stealthActive) return;
         const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
         const isDe = getLang() === 'de';
-        let lvl = getInterpolatedLevel(step, stepElapsed);
-        if (step.type === 'releaseInhale') {
-          lvl = Math.min(0.6, (stepElapsed / Math.max(1, step.durationMs)) * 0.6);
-        } else if (step.type === 'releaseHold') {
-          lvl = 0.6;
-        }
+        const lvl = getInterpolatedLevel(step, stepElapsed);
         const pctInt = Math.round(lvl * 100);
         const color = getStealthPhaseColor(step.type);
         const nextStep = playerSteps[currentStepIdx + 1];
