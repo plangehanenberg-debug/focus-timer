@@ -2285,7 +2285,125 @@
 
     .chat-skin.theme-teams { background-color: #F5F5F5; color: #242424; }
 
-    .chat-messages { flex: 1; padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 8px; }
+    .chat-messages { flex: 1; padding: 12px 12px 62px; display: flex; flex-direction: column; gap: 8px; }
+
+    /* v41: Live Incoming Stealth Chat Messages (Variante B) */
+    .chat-live-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @keyframes chatMsgPop {
+      0% { opacity: 0; transform: translateY(7px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .chat-msg-in {
+      animation: chatMsgPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .chat-live-val {
+      font-weight: 850;
+      color: inherit;
+      letter-spacing: -0.01em;
+    }
+
+    .chat-pulse-live-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .chat-pulse-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: rgba(232, 106, 66, 0.14);
+      color: #D9532F;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .chat-pulse-pill.is-rest {
+      background-color: rgba(94, 131, 158, 0.14);
+      color: #466E8B;
+    }
+
+    .chat-pulse-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    .chat-pulse-track {
+      height: 4px;
+      width: 100%;
+      border-radius: 999px;
+      background-color: rgba(0, 0, 0, 0.09);
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .chat-pulse-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background-color: #E86A42;
+      transition: width 0.2s linear, background-color 0.16s ease;
+    }
+
+    .chat-pulse-fill.is-rest {
+      background-color: #5E839E;
+    }
+
+    /* Animated 3-dot Typing Indicator */
+    .chat-typing-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+      animation: chatMsgPop 0.18s ease forwards;
+    }
+
+    .chat-typing-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border-top-left-radius: 2px;
+      background-color: #FFFFFF;
+      box-shadow: 0 1px 1px rgba(11, 20, 26, 0.10);
+    }
+
+    .theme-teams .chat-typing-bubble {
+      border-radius: 8px;
+      border: 1px solid #E8E8E8;
+      box-shadow: none;
+    }
+
+    .chat-typing-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #8696A0;
+      opacity: 0.45;
+      animation: typingPulse 1.1s infinite ease-in-out;
+    }
+    .chat-typing-dot:nth-child(2) { animation-delay: 0.18s; }
+    .chat-typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes typingPulse {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.38; }
+      40% { transform: translateY(-2.5px); opacity: 0.95; }
+    }
 
     .chat-date-pill {
       align-self: center;
@@ -3260,6 +3378,25 @@
         color: #E9EDEF;
         box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
       }
+      .chat-typing-bubble {
+        background-color: #1F2C34;
+        box-shadow: none;
+      }
+      .theme-teams .chat-typing-bubble {
+        background-color: #29292E;
+        border-color: rgba(255, 255, 255, 0.06);
+      }
+      .chat-pulse-track {
+        background-color: rgba(255, 255, 255, 0.14);
+      }
+      .chat-pulse-pill {
+        background-color: rgba(232, 106, 66, 0.22);
+        color: #FF8A65;
+      }
+      .chat-pulse-pill.is-rest {
+        background-color: rgba(94, 131, 158, 0.24);
+        color: #8FB8D6;
+      }
     
     }
   </style>
@@ -3330,7 +3467,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v40</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v41</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3913,7 +4050,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v40 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v41 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -4694,7 +4831,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v40',
+          updateTitle: 'Updated to v41',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -5078,7 +5215,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v40 aktualisiert',
+          updateTitle: 'Auf v41 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5478,7 +5615,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 40;
+      const APP_VERSION = 41;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -7232,11 +7369,11 @@
             : ' <strong>Floating Pill (‹ ▶ ›):</strong> Always visible to switch <em>Standard ↔ Teams ↔ Messenger ↔ Feed ↔ Reader ↔ Chart</em> (hold <em>‹</em> = instant Standard). <strong>Swipe:</strong> Right = Standard, Left = Stealth.';
           const legends = {
             messenger: (isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf das <em>Mikrofon</em> unten rechts oder den Play-Button der Sprachnachricht. <strong>Chiffre:</strong> Balken der Sprachnachricht = Spannung (0–100 %), Zeit = Countdown.'
-              : '<strong>Start/Pause:</strong> Tap the <em>Mic</em> button or voice-note Play button. <strong>Cipher:</strong> Voice-note waveform bars = tension (0–100%), timer = countdown.') + swipeHint,
+              ? '<strong>Start/Pause:</strong> Tippe auf <em>▶</em> oben rechts, das <em>Mikrofon</em> oder die Sprachnachricht. <strong>Live-Chat:</strong> Jede Aktion erscheint als natürliche eingehende Nachricht mit fetter Prozentzahl; <em>schreibt…</em> kündigt den nächsten Wechsel an.'
+              : '<strong>Start/Pause:</strong> Tap <em>▶</em> top-right, the <em>Mic</em>, or the voice bar. <strong>Live Chat:</strong> Each cue arrives as a natural incoming message with bold percentage; <em>typing…</em> previews the next switch.') + swipeHint,
             teams: (isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf das <em>Mikrofon</em> unten rechts oder den Play-Button der Audio-Notiz. <strong>Chiffre:</strong> Balken = Spannung (0–100 %), Status oben = Phase &amp; Countdown.'
-              : '<strong>Start/Pause:</strong> Tap the <em>Mic</em> button or audio-clip Play button. <strong>Cipher:</strong> Bars = tension (0–100%), top status = phase &amp; countdown.') + swipeHint,
+              ? '<strong>Start/Pause:</strong> Tippe auf <em>▶</em> oben rechts, das <em>Mikrofon</em> oder die Audio-Notiz. <strong>Live-Chat:</strong> Kollegen senden jede Phase als getarntes Projekt-Update mit fetter Prozentzahl; <em>schreibt…</em> kündigt Wechsel an.'
+              : '<strong>Start/Pause:</strong> Tap <em>▶</em> top-right, the <em>Mic</em>, or the audio bar. <strong>Live Chat:</strong> Teammates send each cue as a natural project update with bold percentage; <em>typing…</em> previews transitions.') + swipeHint,
             chart: (isDe
               ? '<strong>Start/Pause:</strong> Tippe auf <em>LIVE</em> oder <em>1D</em> (<em>MAX</em> stoppt bei Pause). <strong>Chiffre:</strong> Delta = Stufe (+0,25 % bis +1,00 %), <em>Nächster Tick</em> = Countdown.'
               : '<strong>Start/Pause:</strong> Tap <em>LIVE</em> or <em>1D</em> (<em>MAX</em> resets when paused). <strong>Cipher:</strong> Delta = exact stage (+0.25% to +1.00%), <em>Next Tick</em> = countdown.') + swipeHint,
@@ -8091,12 +8228,19 @@
         document.getElementById('player-active-view').classList.remove('hidden');
         document.getElementById('player-bottom-controls').classList.remove('hidden');
         document.getElementById('player-complete-view').classList.add('hidden');
+        clearStealthChatLiveFeed();
         if (!stealthActive) {
           document.getElementById('player-overlay').classList.remove('hidden');
           updateEdgeRails(playerSteps[0].type, playerSteps[0].level, !!playerSteps[0].ramp);
         } else {
           hideEdgeRails();
+          setStealthChatTyping('messenger', false);
+          setStealthChatTyping('teams', false);
           updateStealthIdleUI();
+          const curSkin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
+          if ((curSkin === 'messenger' || curSkin === 'teams') && playerSteps[0]) {
+            pushStealthChatStepMessage(curSkin, playerSteps[0], 0, true);
+          }
         }
         document.getElementById('btn-player-mute').classList.toggle('active', playerMuted);
         document.getElementById('btn-player-discreet').classList.toggle('active', stealthActive);
@@ -8276,6 +8420,7 @@
         stopWorkoutAudioTrack();
         clearMediaSession();
         document.getElementById('player-overlay').classList.add('hidden');
+        clearStealthChatLiveFeed();
         if (stealthActive) updateStealthIdleUI();
         updateDockVisibility();
       }
@@ -8814,11 +8959,385 @@
               '<div class="teams-row out"><div class="teams-bubble">Thanks Daniel! I will review them ahead of the 3 PM call.<div class="chat-meta">2:08 PM <span class="teams-read-eye">👁</span></div></div></div>' +
               '<div class="teams-row"><div class="teams-avatar" style="background:#2E7D6F;">HM</div><div class="teams-bubble"><div class="teams-msg-head"><span class="teams-sender">Hannah Meyer</span><span class="teams-time">2:11 PM</span></div>Great, I also updated tomorrow’s meeting agenda and flagged open items.</div></div>';
         }
-        // Auto-scroll to bottom so the latest messages are immediately visible
+        const liveId = skin === 'messenger' ? 'wa-live-feed' : 'teams-live-feed';
+        const typId = skin === 'messenger' ? 'wa-typing-row' : 'teams-typing-row';
+        const targetBox = document.getElementById(skin === 'messenger' ? 'wa-messages' : 'teams-messages');
+        if (targetBox) {
+          targetBox.insertAdjacentHTML(
+            'beforeend',
+            '<div class="chat-live-feed" id="' + liveId + '"></div>' +
+            '<div class="chat-typing-row hidden" id="' + typId + '">' +
+              (skin === 'teams' ? '<div class="teams-avatar" style="background:#4F52B2;">' + (isDe ? 'LW' : 'DB') + '</div>' : '') +
+              '<div class="chat-typing-bubble"><span class="chat-typing-dot"></span><span class="chat-typing-dot"></span><span class="chat-typing-dot"></span></div>' +
+            '</div>'
+          );
+        }
+        lastStealthChatStepIdx = -1;
+        lastStealthChatSkin = skin;
+        if (isWorkoutRunning() && playerSteps[currentStepIdx]) {
+          pushStealthChatStepMessage(skin, playerSteps[currentStepIdx], currentStepIdx, true);
+        }
+        scrollStealthChatBottom();
+      }
+
+      let lastStealthChatStepIdx = -1;
+      let lastStealthChatSkin = null;
+      let stealthChatTypingVisible = false;
+
+      function formatStealthClockNow() {
+        const d = new Date();
+        const isDe = getLang() === 'de';
+        const hh = d.getHours();
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        if (isDe) return String(hh).padStart(2, '0') + ':' + mm;
+        const h12 = (hh % 12) || 12;
+        return h12 + ':' + mm + (hh >= 12 ? ' PM' : ' AM');
+      }
+
+      function scrollStealthChatBottom() {
         const scrollArea = document.getElementById('stealth-scroll-area');
         if (scrollArea) {
           requestAnimationFrame(() => { scrollArea.scrollTop = scrollArea.scrollHeight; });
         }
+      }
+
+      function clearStealthChatLiveFeed() {
+        lastStealthChatStepIdx = -1;
+        stealthChatTypingVisible = false;
+        ['wa-live-feed', 'teams-live-feed'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = '';
+        });
+        ['wa-typing-row', 'teams-typing-row'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('hidden');
+        });
+      }
+
+      function setStealthChatTyping(skin, visible) {
+        const typEl = document.getElementById(skin === 'messenger' ? 'wa-typing-row' : 'teams-typing-row');
+        if (!typEl) return;
+        const wasVisible = !typEl.classList.contains('hidden');
+        typEl.classList.toggle('hidden', !visible);
+        stealthChatTypingVisible = !!visible;
+        if (visible && !wasVisible) scrollStealthChatBottom();
+      }
+
+      function buildDisguisedChatText(skin, step, stepIdx) {
+        const isDe = getLang() === 'de';
+        const isTeams = skin === 'teams';
+        const pct = Math.round((step.level || 0) * 100);
+        const pctTag = '<span class="chat-live-val">' + (isDe ? (pct + ' %') : (pct + '%')) + '</span>';
+        const zeroTag = '<span class="chat-live-val">' + (isDe ? '0 %' : '0%') + '</span>';
+        const fullTag = '<span class="chat-live-val">' + (isDe ? '100 %' : '100%') + '</span>';
+        const pick = (arr) => arr[Math.abs(stepIdx) % arr.length];
+
+        if (step.type === 'prep') {
+          if (isTeams) {
+            return isDe
+              ? 'Starten wir kurz bei ' + zeroTag + ' – einmal ruhig ankommen, dann geht es los.'
+              : 'Starting off at ' + zeroTag + ' — quick breath before we kick things off.';
+          }
+          return isDe
+            ? 'Starten bei ' + zeroTag + ' – kurz ankommen und einmal durchatmen.'
+            : 'Starting at ' + zeroTag + ' — quick breath before we go.';
+        }
+
+        if (step.type === 'releaseTap') {
+          if (isTeams) {
+            return isDe
+              ? 'Kurzer Abgleich auf ' + pctTag + ' – nur ganz kurz antippen.'
+              : 'Brief check at ' + pctTag + ' — just a light tap.';
+          }
+          return isDe
+            ? 'Kurz ' + pctTag + ' antippen – nur für den kleinen Kontrast.'
+            : 'Quick ' + pctTag + ' tap — just to feel the contrast.';
+        }
+
+        if (step.type === 'releaseRest') {
+          const restIdx = Math.floor(stepIdx / 2);
+          const deList = [
+            'Und zurück auf ' + zeroTag + ' – Schultern &amp; Kiefer einfach fallen lassen.',
+            'Wieder ' + zeroTag + ' – Nacken locker, gar keinen Stress.',
+            'Ganz entspannt bei ' + zeroTag + ' – ruhig in den Bauch atmen.',
+            zeroTag + ' – mit dem Ausatmen noch etwas weiter runterfahren.',
+            'Komplett auf ' + zeroTag + ' – bequem sitzen, Beine ganz locker.',
+            zeroTag + ' – einfach alles schwer nach unten sinken lassen.'
+          ];
+          const enList = [
+            'Drop back to ' + zeroTag + ' — let jaw &amp; shoulders fall heavy.',
+            'Back to ' + zeroTag + ' — soften neck &amp; shoulders, zero rush.',
+            'Easy at ' + zeroTag + ' — calm low breath, keep your belly soft.',
+            zeroTag + ' — let go a little deeper with every exhale.',
+            'Full ' + zeroTag + ' — sit heavy, keep legs completely loose.',
+            zeroTag + ' — let everything settle downward, zero pushing.'
+          ];
+          return (isDe ? deList : enList)[Math.min(5, Math.max(0, restIdx))];
+        }
+
+        if (step.type === 'releaseFinal') {
+          if (isTeams) {
+            return isDe
+              ? 'Perfekt, alles bei ' + zeroTag + ' im Ruhemodus – einfach noch kurz ausklingen lassen.'
+              : 'All settled at ' + zeroTag + ' — just enjoy the quiet baseline for a moment.';
+          }
+          return isDe
+            ? 'Alles komplett auf ' + zeroTag + ' – jetzt einfach kurz gar nichts tun und nachspüren.'
+            : 'Fully down to ' + zeroTag + ' — just stay quiet and let it settle.';
+        }
+
+        if (step.type === 'pulsePrep') {
+          const nextSt = playerSteps[stepIdx + 1];
+          const pCnt = (nextSt && nextSt.pulseTotal) ? nextSt.pulseTotal : 6;
+          const cntTag = '<span class="chat-live-val">' + pCnt + '</span>';
+          if (isTeams) {
+            return isDe
+              ? 'Gleich kommen ' + cntTag + ' kurze Checks im schnellen Takt.'
+              : 'Coming up next: ' + cntTag + ' quick checks in rapid rhythm.';
+          }
+          return isDe
+            ? 'Gleich ' + cntTag + ' kurze Pings hintereinander – bereit?'
+            : cntTag + ' quick pings coming right up — ready?';
+        }
+
+        if (step.type === 'setRest') {
+          if (isTeams) {
+            return isDe
+              ? 'Erster Block durch – ' + zeroTag + ' kurze Pause, einmal tief durchatmen.'
+              : 'First block done — ' + zeroTag + ' quick break, take a deep breath.';
+          }
+          return isDe
+            ? 'Halbzeit! Kurz ' + zeroTag + ' Pause und tief durchatmen.'
+            : 'Halfway! Quick ' + zeroTag + ' break — take a deep breath.';
+        }
+
+        if (step.type === 'brake') {
+          if (isTeams) {
+            return isDe
+              ? pick([
+                  'Fahren kontrolliert auf ' + pctTag + ' runter – nicht abrupt abbrechen.',
+                  'Kurz bei ' + pctTag + ' abfangen, bevor wir ganz rausgehen.'
+                ])
+              : pick([
+                  'Stepping smoothly down to ' + pctTag + ' — don’t drop abruptly.',
+                  'Catch it briefly at ' + pctTag + ' before releasing.'
+                ]);
+          }
+          return isDe
+            ? pick([
+                'Langsam auf ' + pctTag + ' abbremsen, nicht einfach fallen lassen.',
+                'Kurz bei ' + pctTag + ' zwischenstoppen, dann erst ganz raus.'
+              ])
+            : pick([
+                'Ease down to ' + pctTag + ' — don’t drop it all at once.',
+                'Quick stop at ' + pctTag + ' on the way down.'
+              ]);
+        }
+
+        if (step.type === 'rest') {
+          if (isTeams) {
+            return isDe
+              ? pick([
+                  'Zurück auf ' + zeroTag + ' – kurz komplett rausnehmen.',
+                  zeroTag + ' Last, einmal kurz durchatmen.',
+                  'Alles auf ' + zeroTag + ', sauber ausklingen lassen.',
+                  'Kurze Pause bei ' + zeroTag + ', gleich geht’s weiter.'
+                ])
+              : pick([
+                  'Back to ' + zeroTag + ' — take a full breather.',
+                  zeroTag + ' load now, relax completely.',
+                  'Down to ' + zeroTag + ', let everything settle.',
+                  'Quick reset at ' + zeroTag + ' before the next item.'
+                ]);
+          }
+          return isDe
+            ? pick([
+                zeroTag + ' Stress – kurz komplett locker lassen.',
+                'Wieder bei ' + zeroTag + ', einmal tief durchatmen.',
+                'Alles auf ' + zeroTag + ' – kurz Pause.',
+                'Ganz entspannt bei ' + zeroTag + ' durchschnaufen.'
+              ])
+            : pick([
+                zeroTag + ' tension — relax completely.',
+                'Back to ' + zeroTag + ', take an easy breath.',
+                'All clear at ' + zeroTag + ' — quick pause.',
+                'Reset to ' + zeroTag + ' and loosen up.'
+              ]);
+        }
+
+        // Wave ramps
+        if (step.ramp) {
+          if ((step.level || 0) >= 0.55) {
+            if (isTeams) {
+              return isDe
+                ? 'Fahren die Last fließend hoch Richtung ' + fullTag + '.'
+                : 'Ramping load smoothly up toward ' + fullTag + '.';
+            }
+            return isDe
+              ? 'Geht langsam hoch Richtung ' + fullTag + ' – schön gleichmäßig.'
+              : 'Building smoothly up toward ' + fullTag + '.';
+          }
+          if (isTeams) {
+            return isDe
+              ? 'Nehmen den Druck fließend wieder runter Richtung ' + zeroTag + '.'
+              : 'Easing capacity smoothly back down toward ' + zeroTag + '.';
+          }
+          return isDe
+            ? 'Und wieder ganz weich runter Richtung ' + zeroTag + '.'
+            : 'And easing gently back down toward ' + zeroTag + '.';
+        }
+
+        // Active tension holds (20..100%)
+        if (pct >= 98) {
+          if (isTeams) {
+            return isDe
+              ? pick([
+                  'Volle Auslastung (' + fullTag + ') – kurz stabil oben halten.',
+                  'Peak-Phase bei ' + fullTag + ', sauber durchziehen.',
+                  'Maximalwert ' + fullTag + ' erreicht, ruhig oben bleiben.',
+                  'Jetzt kurz ' + fullTag + ' Fokus auf den Abschnitt.'
+                ])
+              : pick([
+                  'Full capacity (' + fullTag + ') — keep it steady at the top.',
+                  'Peak window at ' + fullTag + ', hold clean.',
+                  'Hitting ' + fullTag + ' now — stay steady.',
+                  'Short push at ' + fullTag + ' for this section.'
+                ]);
+          }
+          return isDe
+            ? pick([
+                'Volle ' + fullTag + ' – kurz stabil oben halten!',
+                'Jetzt ganz rauf auf ' + fullTag + ' und ruhig atmen.',
+                'Spitze bei ' + fullTag + ' – kurz bleiben.',
+                'Kurz ' + fullTag + ' geben, gleich ist Pause.'
+              ])
+            : pick([
+                'Full ' + fullTag + ' — hold steady at the top!',
+                'All the way to ' + fullTag + ' now, keep breathing.',
+                'Peak at ' + fullTag + ' — stay solid.',
+                'Quick ' + fullTag + ' push, break is right after.'
+              ]);
+        }
+
+        if (isTeams) {
+          return isDe
+            ? pick([
+                'Auslastung jetzt bei ' + pctTag + ' – stabil halten.',
+                'Sind im Plan bei ' + pctTag + ', kurz genau so lassen.',
+                'Zielwert für diesen Block liegt bei ' + pctTag + '.',
+                'Steuern wir sauber auf ' + pctTag + ' ein.'
+              ])
+            : pick([
+                'Load is sitting at ' + pctTag + ' — hold steady here.',
+                'Tracking right on ' + pctTag + ', keep it right there.',
+                'Target for this block is ' + pctTag + '.',
+                'Dialing this step cleanly to ' + pctTag + '.'
+              ]);
+        }
+        return isDe
+          ? pick([
+              'Bin bei ' + pctTag + ' – kurz genau so halten.',
+              'Halten wir hier locker bei ' + pctTag + '.',
+              'Jetzt ruhig auf ' + pctTag + ' einpendeln.',
+              'Stehen gerade bei ' + pctTag + ', kurz bleiben.'
+            ])
+          : pick([
+              'At ' + pctTag + ' now — hold it steady.',
+              'Sitting nicely at ' + pctTag + ', keep it right there.',
+              'Dialing in ' + pctTag + ' for a moment.',
+              'Right around ' + pctTag + ' — stay smooth.'
+            ]);
+      }
+
+      function appendStealthIncomingBubble(skin, bodyHtml, extraId) {
+        const feed = document.getElementById(skin === 'messenger' ? 'wa-live-feed' : 'teams-live-feed');
+        if (!feed) return null;
+        const isDe = getLang() === 'de';
+        const nowTime = formatStealthClockNow();
+        let nodeHtml = '';
+
+        if (skin === 'teams') {
+          const senders = isDe
+            ? [
+                { init: 'LW', bg: '#4F52B2', name: 'Lukas Weber' },
+                { init: 'SK', bg: '#2E7D6F', name: 'Sarah Klein' },
+                { init: 'MR', bg: '#8E44AD', name: 'Markus Richter' }
+              ]
+            : [
+                { init: 'DB', bg: '#4F52B2', name: 'Daniel Brooks' },
+                { init: 'HM', bg: '#2E7D6F', name: 'Hannah Meyer' },
+                { init: 'MR', bg: '#8E44AD', name: 'Mark Reid' }
+              ];
+          const s = senders[feed.children.length % senders.length];
+          nodeHtml =
+            '<div class="teams-row chat-msg-in"' + (extraId ? ' id="' + extraId + '"' : '') + '>' +
+              '<div class="teams-avatar" style="background:' + s.bg + ';">' + s.init + '</div>' +
+              '<div class="teams-bubble">' +
+                '<div class="teams-msg-head"><span class="teams-sender">' + s.name + '</span><span class="teams-time">' + nowTime + '</span></div>' +
+                '<div class="chat-live-body">' + bodyHtml + '</div>' +
+              '</div>' +
+            '</div>';
+        } else {
+          nodeHtml =
+            '<div class="chat-bubble in wa-tail-in chat-msg-in"' + (extraId ? ' id="' + extraId + '"' : '') + '>' +
+              '<span class="chat-live-body">' + bodyHtml + '</span>' +
+              '<span class="wa-inline-meta">' + nowTime + '</span>' +
+            '</div>';
+        }
+
+        feed.insertAdjacentHTML('beforeend', nodeHtml);
+        while (feed.children.length > 10) {
+          feed.removeChild(feed.firstElementChild);
+        }
+        scrollStealthChatBottom();
+        return feed.lastElementChild;
+      }
+
+      function updateStealthLivePulseBubble(skin, step) {
+        const isDe = getLang() === 'de';
+        const isTeams = skin === 'teams';
+        const pId = (skin === 'messenger' ? 'wa' : 'teams') + '-live-pulse-bubble';
+        const isSqueeze = step.type === 'pulse';
+        const pCur = step.pulseIndex || 1;
+        const pTot = step.pulseTotal || 1;
+        const pctWidth = Math.min(100, Math.round((pCur / Math.max(1, pTot)) * 100));
+        const labelTxt = isTeams
+          ? (isDe ? 'Schneller Abgleich' : 'Quick check')
+          : (isDe ? 'Kurzer Ping' : 'Quick ping');
+        const stateTxt = isSqueeze
+          ? (isDe ? 'Aktiv' : 'Active')
+          : (isDe ? 'Locker' : 'Clear');
+
+        const innerHtml =
+          '<div class="chat-pulse-live-row">' +
+            '<span>' + labelTxt + ' · <span class="chat-live-val tabular">' + pCur + ' / ' + pTot + '</span></span>' +
+            '<span class="chat-pulse-pill' + (isSqueeze ? '' : ' is-rest') + '"><span class="chat-pulse-dot"></span>' + stateTxt + '</span>' +
+          '</div>' +
+          '<div class="chat-pulse-track"><div class="chat-pulse-fill' + (isSqueeze ? '' : ' is-rest') + '" style="width:' + pctWidth + '%;"></div></div>';
+
+        const existing = document.getElementById(pId);
+        if (existing) {
+          const bodyEl = existing.querySelector('.chat-live-body');
+          if (bodyEl) bodyEl.innerHTML = innerHtml;
+          scrollStealthChatBottom();
+        } else {
+          appendStealthIncomingBubble(skin, innerHtml, pId);
+        }
+      }
+
+      function pushStealthChatStepMessage(skin, step, stepIdx, force) {
+        if (!step) return;
+        if (!force && stepIdx === lastStealthChatStepIdx && skin === lastStealthChatSkin) return;
+        lastStealthChatStepIdx = stepIdx;
+        lastStealthChatSkin = skin;
+        setStealthChatTyping(skin, false);
+
+        if (step.isPulseBlock) {
+          updateStealthLivePulseBubble(skin, step);
+          return;
+        }
+        const msgHtml = buildDisguisedChatText(skin, step, stepIdx);
+        appendStealthIncomingBubble(skin, msgHtml, null);
       }
 
       function renderStealthSkinLayout() {
@@ -9131,11 +9650,15 @@
           if (tEl) tEl.textContent = '0:' + String(remainingSec).padStart(2, '0');
           const pEl = document.getElementById(prefix + '-voice-pct');
           if (pEl) pEl.textContent = pctInt + ' %';
-          const statusTxt = lvl > 0.04
-            ? (isDe ? 'schreibt… ' : 'typing… ') + remainingSec + 's'
-            : (isDe ? 'online · ' : 'online · ') + remainingSec + 's';
+          pushStealthChatStepMessage(skin, step, currentStepIdx, false);
+          const remainingStepMsLocal = Math.max(0, step.durationMs - stepElapsed);
+          const showTypingNow = !isPaused && !step.isPulseBlock && !!nextStep && step.durationMs >= 3000 && remainingStepMsLocal <= 1500;
+          setStealthChatTyping(skin, showTypingNow);
+          const statusTxt = showTypingNow
+            ? (isDe ? 'schreibt…' : 'typing…')
+            : ((isDe ? 'online · ' : 'online · ') + remainingSec + 's');
           document.getElementById('stealth-topbar-pill').textContent = statusTxt;
-          document.getElementById('chat-input-next').textContent = Math.round(nextLvl * 100) + '%';
+          document.getElementById('chat-input-next').textContent = nextStep ? (Math.round(nextLvl * 100) + '%') : '✓';
         } else if (skin === 'chart') {
           const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
           const now = Date.now();
@@ -9211,6 +9734,16 @@
           const el = document.getElementById(id);
           if (el) el.textContent = '100 %';
         });
+        setStealthChatTyping('messenger', false);
+        setStealthChatTyping('teams', false);
+        const curSkinDone = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
+        if (curSkinDone === 'messenger' || curSkinDone === 'teams') {
+          const doneTag = '<span class="chat-live-val">' + (isDe ? '100 %' : '100%') + '</span>';
+          const doneMsg = curSkinDone === 'teams'
+            ? (isDe ? 'Super, alles durch (' + doneTag + ') – sauber dokumentiert. ✓' : 'All wrapped up (' + doneTag + ') — logged and synced. ✓')
+            : (isDe ? 'Perfekt, sind durch (' + doneTag + ') – bis später! ✓' : 'All done (' + doneTag + ') — catch you later! ✓');
+          appendStealthIncomingBubble(curSkinDone, doneMsg, null);
+        }
         const eb = document.getElementById('stealth-effort-bar');
         if (eb) {
           if (wasRelease) {
