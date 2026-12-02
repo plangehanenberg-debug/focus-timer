@@ -980,8 +980,8 @@
       color: var(--primary);
     }
 
-    .profile-svg { width: 100%; height: 74px; display: block; }
-    #curve-track-group { will-change: transform; }
+    .profile-svg { width: 100%; height: 76px; display: block; }
+    #curve-track-group, #curve-track-future, #curve-markers-track { will-change: transform; }
 
     .next-up {
       margin-top: 10px;
@@ -990,8 +990,33 @@
       color: var(--text-muted);
       background-color: var(--surface);
       border: 1px solid var(--border);
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 32px;
+    }
+    .nu-time {
+      color: var(--text-muted);
+      font-weight: 700;
+      min-width: 34px;
+      text-align: right;
+    }
+    .nu-arrow {
+      opacity: 0.45;
+      font-weight: 700;
+    }
+    .nu-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .nu-target {
+      color: var(--text-main);
+      font-weight: 800;
     }
 
     .player-bottom { max-width: 480px; width: 100%; margin: 0 auto; }
@@ -3305,7 +3330,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v38</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v39</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3888,7 +3913,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v38 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v39 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -4394,7 +4419,7 @@
           <circle class="ring-bg" cx="116" cy="116" r="102"></circle>
           <circle class="sculpture-ring" id="sculp-ring-1" cx="116" cy="116" r="90" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.28"></circle>
           <circle class="sculpture-ring" id="sculp-ring-2" cx="116" cy="116" r="82" fill="none" stroke="var(--primary)" stroke-width="1.2" opacity="0.18"></circle>
-          <circle class="ring-fg" id="ring-fg" cx="116" cy="116" r="102" stroke-dasharray="640.88" stroke-dashoffset="0" style="filter: drop-shadow(0 0 6px var(--primary-glow));"></circle>
+          <circle class="ring-fg" id="ring-fg" cx="116" cy="116" r="102" stroke-dasharray="640.885" stroke-dashoffset="0" style="filter: drop-shadow(0 0 6px var(--primary-glow));"></circle>
           <g id="pulse-dial-group" class="hidden">
             <g id="pulse-dial-segments"></g>
             <circle id="pulse-dial-halo" cx="218" cy="116" r="10.5" fill="var(--phase-pulse)" opacity="0.34"></circle>
@@ -4411,39 +4436,53 @@
 
       <!-- Calm GPU-Scrolled Intensitäts-Graph -->
       <div class="profile-graph-card" id="profile-graph-card">
-        <svg class="profile-svg" id="profile-svg" viewBox="0 0 320 68" preserveAspectRatio="none">
+        <svg class="profile-svg" id="profile-svg" viewBox="0 0 320 76" preserveAspectRatio="none">
           <defs>
             <linearGradient id="curve-grad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.26" />
               <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.02" />
             </linearGradient>
+            <linearGradient id="curve-pulse-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--phase-pulse)" stop-opacity="0.30" />
+              <stop offset="100%" stop-color="var(--phase-pulse)" stop-opacity="0.03" />
+            </linearGradient>
             <clipPath id="graph-clip-past">
-              <rect x="28" y="4" width="68" height="60" />
+              <rect x="28" y="14" width="68" height="58" />
             </clipPath>
             <clipPath id="graph-clip-future">
-              <rect x="96" y="4" width="218" height="60" />
+              <rect x="96" y="14" width="218" height="58" />
+            </clipPath>
+            <clipPath id="graph-clip-markers">
+              <rect x="28" y="0" width="286" height="76" />
             </clipPath>
           </defs>
-          <line x1="28" y1="10" x2="314" y2="10" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-          <line x1="28" y1="34" x2="314" y2="34" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-          <line x1="28" y1="58" x2="314" y2="58" stroke="var(--border)" stroke-width="1" />
-          <text x="0" y="13" font-size="8.5" font-weight="700" fill="var(--text-muted)">100%</text>
-          <text x="4" y="37" font-size="8.5" font-weight="700" fill="var(--text-muted)">50%</text>
-          <text x="8" y="61" font-size="8.5" font-weight="700" fill="var(--text-muted)">0%</text>
-          <g clip-path="url(#graph-clip-future)" opacity="0.42">
+          <line x1="28" y1="20" x2="314" y2="20" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="28" y1="43" x2="314" y2="43" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="28" y1="66" x2="314" y2="66" stroke="var(--border)" stroke-width="1" />
+          <text x="0" y="23" font-size="8.5" font-weight="700" fill="var(--text-muted)">100%</text>
+          <text x="4" y="46" font-size="8.5" font-weight="700" fill="var(--text-muted)">50%</text>
+          <text x="8" y="69" font-size="8.5" font-weight="700" fill="var(--text-muted)">0%</text>
+          <g clip-path="url(#graph-clip-markers)">
+            <g id="curve-markers-track"></g>
+          </g>
+          <g clip-path="url(#graph-clip-future)" opacity="0.46">
             <g id="curve-track-future">
               <path id="curve-area-future" d="" fill="url(#curve-grad)"></path>
               <path id="curve-line-future" d="" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path id="curve-pulse-area-future" d="" fill="url(#curve-pulse-grad)"></path>
+              <path id="curve-pulse-line-future" d="" fill="none" stroke="var(--phase-pulse)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
             </g>
           </g>
           <g clip-path="url(#graph-clip-past)">
             <g id="curve-track-group">
               <path id="curve-area" d="" fill="url(#curve-grad)"></path>
               <path id="curve-line" d="" fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 0 4px var(--primary-glow));"></path>
+              <path id="curve-pulse-area" d="" fill="url(#curve-pulse-grad)"></path>
+              <path id="curve-pulse-line" d="" fill="none" stroke="var(--phase-pulse)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
             </g>
           </g>
-          <line id="curve-cursor" x1="96" y1="6" x2="96" y2="62" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="2 2"></line>
-          <circle id="curve-dot" cx="96" cy="58" r="4.8" fill="var(--primary)" stroke="#FFFFFF" stroke-width="1.8"></circle>
+          <line id="curve-cursor" x1="96" y1="15" x2="96" y2="70" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="2 2"></line>
+          <circle id="curve-dot" cx="96" cy="66" r="4.8" fill="var(--primary)" stroke="#FFFFFF" stroke-width="1.8"></circle>
         </svg>
       </div>
 
@@ -4655,7 +4694,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v38',
+          updateTitle: 'Updated to v39',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -4697,6 +4736,11 @@
           nextBtn: 'Skip',
           remaining: 'Left',
           nextUp: 'Next: {lbl} · {s}s',
+          nextInSec: 'in {s}s',
+          nextFinish: 'Done ✓',
+          nextPulsesCount: '{n} Pulses',
+          graphPulseBadge: '⚡ PULSE',
+          graphSetBadge: 'SET {n}',
           lastPhase: 'Final phase of this session',
           doneTitle: 'Session Complete!',
           doneSub: 'Completed today: {done} of {goal} sessions.',
@@ -5023,7 +5067,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v38 aktualisiert',
+          updateTitle: 'Auf v39 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5065,6 +5109,11 @@
           nextBtn: 'Weiter',
           remaining: 'Restzeit',
           nextUp: 'Nächste: {lbl} · {s}s',
+          nextInSec: 'in {s}s',
+          nextFinish: 'Fertig ✓',
+          nextPulsesCount: '{n} Pulse',
+          graphPulseBadge: '⚡ PULSE',
+          graphSetBadge: 'SATZ {n}',
           lastPhase: 'Letzte Phase dieser Einheit',
           doneTitle: 'Geschafft!',
           doneSub: 'Heute absolviert: {done} von {goal} Einheiten.',
@@ -5407,7 +5456,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 38;
+      const APP_VERSION = 39;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -6140,7 +6189,7 @@
 
           if (s < w.sets) {
             steps.push({
-              type: 'setRest', level: 0, ramp: false,
+              type: 'setRest', level: 0, ramp: false, nextSetIndex: s + 1,
               coreBadge: t('pSetRestBadge'),
               label: t('pSetRestLbl'), stealthLabel: t('pRestStealth'),
               cue: t('pSetRestCue'),
@@ -7397,8 +7446,8 @@
          ========================================================= */
       const GRAPH_PX_PER_SEC = 12;
       const GRAPH_CURSOR_X = 96;
-      const GRAPH_Y_ZERO = 58;
-      const GRAPH_Y_TOP = 10;
+      const GRAPH_Y_ZERO = 66;
+      const GRAPH_Y_TOP = 20;
 
       function levelToY(lvl) {
         const clamped = Math.max(0, Math.min(1, lvl));
@@ -7407,7 +7456,14 @@
 
       function buildStaticGraphPath() {
         let tSec = 0;
-        let lineD = 'M' + GRAPH_CURSOR_X.toFixed(1) + ' ' + GRAPH_Y_ZERO.toFixed(1) + ' ';
+        let mainLineD = 'M' + GRAPH_CURSOR_X.toFixed(1) + ' ' + GRAPH_Y_ZERO.toFixed(1) + ' ';
+        let mainEndX = GRAPH_CURSOR_X;
+        let pulseLineD = '';
+        let pulseStartX = null;
+        let pulseEndX = null;
+        let pulsePrepStartX = null;
+        let pulsePrepEndX = null;
+        const setTransitions = [];
 
         playerSteps.forEach((st) => {
           const durSec = st.durationMs / 1000;
@@ -7415,32 +7471,104 @@
           const xEnd = GRAPH_CURSOR_X + (tSec + durSec) * GRAPH_PX_PER_SEC;
           const yTarget = levelToY(st.level || 0);
 
-          if (st.ramp) {
-            lineD += 'L' + xEnd.toFixed(1) + ' ' + yTarget.toFixed(1) + ' ';
-          } else {
+          if (st.type === 'pulsePrep') {
+            pulsePrepStartX = xStart;
+            pulsePrepEndX = xEnd;
+          }
+          if (st.type === 'setRest') {
+            setTransitions.push({ xStart: xStart, xEnd: xEnd, nextSet: st.nextSetIndex || 2 });
+          }
+
+          if (st.isPulseBlock) {
+            if (pulseStartX === null) {
+              pulseStartX = xStart;
+              pulseLineD = 'M' + xStart.toFixed(1) + ' ' + GRAPH_Y_ZERO.toFixed(1) + ' ';
+            }
             const edgeX = Math.min(xEnd, xStart + 1.4);
-            lineD += 'L' + edgeX.toFixed(1) + ' ' + yTarget.toFixed(1) + ' ';
-            lineD += 'L' + xEnd.toFixed(1) + ' ' + yTarget.toFixed(1) + ' ';
+            pulseLineD += 'L' + edgeX.toFixed(1) + ' ' + yTarget.toFixed(1) + ' ';
+            pulseLineD += 'L' + xEnd.toFixed(1) + ' ' + yTarget.toFixed(1) + ' ';
+            pulseEndX = xEnd;
+          } else {
+            if (st.ramp) {
+              mainLineD += 'L' + xEnd.toFixed(1) + ' ' + yTarget.toFixed(1) + ' ';
+            } else {
+              const edgeX = Math.min(xEnd, xStart + 1.4);
+              mainLineD += 'L' + edgeX.toFixed(1) + ' ' + yTarget.toFixed(1) + ' ';
+              mainLineD += 'L' + xEnd.toFixed(1) + ' ' + yTarget.toFixed(1) + ' ';
+            }
+            mainEndX = xEnd;
           }
           tSec += durSec;
         });
 
-        const finalX = GRAPH_CURSOR_X + tSec * GRAPH_PX_PER_SEC;
-        const areaD =
-          lineD +
-          'L' + finalX.toFixed(1) + ' ' + GRAPH_Y_ZERO +
+        const mainAreaD =
+          mainLineD +
+          'L' + mainEndX.toFixed(1) + ' ' + GRAPH_Y_ZERO +
           ' L' + GRAPH_CURSOR_X.toFixed(1) + ' ' + GRAPH_Y_ZERO + ' Z';
+
+        const pulseAreaD = (pulseStartX !== null && pulseEndX !== null)
+          ? (pulseLineD +
+              'L' + pulseEndX.toFixed(1) + ' ' + GRAPH_Y_ZERO +
+              ' L' + pulseStartX.toFixed(1) + ' ' + GRAPH_Y_ZERO + ' Z')
+          : '';
 
         const lineEl = document.getElementById('curve-line');
         const areaEl = document.getElementById('curve-area');
         const lineFut = document.getElementById('curve-line-future');
         const areaFut = document.getElementById('curve-area-future');
+        const pLineEl = document.getElementById('curve-pulse-line');
+        const pAreaEl = document.getElementById('curve-pulse-area');
+        const pLineFut = document.getElementById('curve-pulse-line-future');
+        const pAreaFut = document.getElementById('curve-pulse-area-future');
+        const markersTrack = document.getElementById('curve-markers-track');
         const trackGroup = document.getElementById('curve-track-group');
         const trackFut = document.getElementById('curve-track-future');
-        if (lineEl) lineEl.setAttribute('d', lineD.trim());
-        if (areaEl) areaEl.setAttribute('d', areaD.trim());
-        if (lineFut) lineFut.setAttribute('d', lineD.trim());
-        if (areaFut) areaFut.setAttribute('d', areaD.trim());
+
+        if (lineEl) lineEl.setAttribute('d', mainLineD.trim());
+        if (areaEl) areaEl.setAttribute('d', mainAreaD.trim());
+        if (lineFut) lineFut.setAttribute('d', mainLineD.trim());
+        if (areaFut) areaFut.setAttribute('d', mainAreaD.trim());
+        if (pLineEl) pLineEl.setAttribute('d', pulseLineD.trim());
+        if (pAreaEl) pAreaEl.setAttribute('d', pulseAreaD.trim());
+        if (pLineFut) pLineFut.setAttribute('d', pulseLineD.trim());
+        if (pAreaFut) pAreaFut.setAttribute('d', pulseAreaD.trim());
+
+        // Render graphical phase transition markers (Set transitions & Stairs -> Pulse transition beep)
+        if (markersTrack) {
+          let mHtml = '';
+          const addTransitionMarker = (xPos, badgeText, colorVar) => {
+            const bx = xPos.toFixed(1);
+            const pillW = Math.max(38, badgeText.length * 5.6 + 10);
+            mHtml +=
+              '<line x1="' + bx + '" y1="15" x2="' + bx + '" y2="67" stroke="' + colorVar + '" stroke-width="1.35" stroke-dasharray="3 2.5" opacity="0.88" />' +
+              '<polygon points="' + bx + ',62.5 ' + (xPos + 3.5).toFixed(1) + ',66 ' + bx + ',69.5 ' + (xPos - 3.5).toFixed(1) + ',66" fill="' + colorVar + '" stroke="var(--surface)" stroke-width="1" />' +
+              '<rect x="' + (xPos - 2).toFixed(1) + '" y="1" width="' + pillW.toFixed(1) + '" height="13" rx="4.5" fill="' + colorVar + '" fill-opacity="0.18" stroke="' + colorVar + '" stroke-width="0.9" stroke-opacity="0.65" />' +
+              '<text x="' + (xPos + pillW / 2 - 2).toFixed(1) + '" y="10.2" text-anchor="middle" font-size="7.6" font-weight="800" letter-spacing="0.03em" fill="' + colorVar + '">' + badgeText + '</text>';
+          };
+
+          if (pulseStartX !== null && pulseEndX !== null) {
+            const bandX = pulsePrepStartX !== null ? pulsePrepStartX : pulseStartX;
+            const bandW = Math.max(4, pulseEndX - bandX);
+            mHtml +=
+              '<rect x="' + bandX.toFixed(1) + '" y="17" width="' + bandW.toFixed(1) + '" height="49" rx="4" fill="var(--phase-pulse)" fill-opacity="0.08" />';
+            if (pulsePrepStartX !== null && pulsePrepEndX !== null) {
+              mHtml +=
+                '<rect x="' + pulsePrepStartX.toFixed(1) + '" y="63.5" width="' + Math.max(2, pulsePrepEndX - pulsePrepStartX).toFixed(1) + '" height="3" rx="1.5" fill="var(--phase-pulse)" fill-opacity="0.55" />';
+            }
+            addTransitionMarker(bandX, t('graphPulseBadge'), 'var(--phase-pulse)');
+          }
+
+          setTransitions.forEach((tr) => {
+            const sw = Math.max(2, tr.xEnd - tr.xStart);
+            mHtml +=
+              '<rect x="' + tr.xStart.toFixed(1) + '" y="17" width="' + sw.toFixed(1) + '" height="49" rx="4" fill="var(--phase-rest)" fill-opacity="0.08" />';
+            addTransitionMarker(tr.xStart, t('graphSetBadge', { n: tr.nextSet }), 'var(--phase-rest)');
+          });
+
+          markersTrack.innerHTML = mHtml;
+          markersTrack.style.transform = 'translate3d(0px, 0px, 0px)';
+        }
+
         if (trackGroup) trackGroup.style.transform = 'translate3d(0px, 0px, 0px)';
         if (trackFut) trackFut.style.transform = 'translate3d(0px, 0px, 0px)';
       }
@@ -7460,8 +7588,10 @@
         const shiftStr = 'translate3d(' + shiftPx.toFixed(2) + 'px, 0px, 0px)';
         const trackGroup = document.getElementById('curve-track-group');
         const trackFut = document.getElementById('curve-track-future');
+        const markersTrack = document.getElementById('curve-markers-track');
         if (trackGroup) trackGroup.style.transform = shiftStr;
         if (trackFut) trackFut.style.transform = shiftStr;
+        if (markersTrack) markersTrack.style.transform = shiftStr;
 
         const currentLvl = getInterpolatedLevel(step, stepElapsed);
         const dotEl = document.getElementById('curve-dot');
@@ -7484,7 +7614,8 @@
          clock (100% locked to AirPods audio even when screen is
          locked), with seamless Date.now() fallback when muted/off.
          ========================================================= */
-      const RING_CIRCUMFERENCE = 2 * Math.PI * 102;
+      const RING_CIRCUMFERENCE = 640.885;
+      let lastNextUpSec = -1;
       const PULSE_DIAL_CX = 116;
       const PULSE_DIAL_CY = 116;
       const PULSE_DIAL_R = 102;
@@ -7521,6 +7652,7 @@
         const segContainer = document.getElementById('pulse-dial-segments');
         const dialGroup = document.getElementById('pulse-dial-group');
         pulseBlockInfo = null;
+        lastNextUpSec = -1;
         if (segContainer) segContainer.innerHTML = '';
         if (dialGroup) dialGroup.classList.add('hidden');
 
@@ -7710,7 +7842,9 @@
         if (sc2) { sc2.style.transform = 'scale(' + scale2.toFixed(3) + ')'; sc2.setAttribute('stroke', color); }
 
         const nextEl = document.getElementById('player-next-up');
+        const initRemSec = Math.max(1, Math.ceil(Math.max(0, step.durationMs - stepElapsedMs) / 1000));
         if (inPulseDial) {
+          lastNextUpSec = -1;
           const remPulses = Math.max(0, (step.pulseTotal || 0) - (step.pulseIndex || 0));
           if (remPulses > 0) {
             nextEl.textContent = remPulses === 1 ? t('pulseRemOne') : t('pulseRemMany', { n: remPulses });
@@ -7718,11 +7852,23 @@
             nextEl.textContent = t('lastPhase');
           }
         } else if (nextStep) {
-          const sec = String(Math.max(1, Math.round(nextStep.durationMs / 1000)));
-          const nextLbl = discreet ? (nextStep.stealthLabel || nextStep.label) : nextStep.label;
-          nextEl.textContent = t('nextUp', { lbl: nextLbl, s: sec });
+          lastNextUpSec = initRemSec;
+          const nextColor = getPhaseColor(nextStep.type);
+          const nextLbl = (step.type === 'pulsePrep' && nextStep.pulseTotal)
+            ? t('nextPulsesCount', { n: nextStep.pulseTotal })
+            : (discreet ? (nextStep.stealthLabel || nextStep.label) : nextStep.label);
+          nextEl.innerHTML =
+            '<span class="nu-time tabular" id="nu-sec">' + t('nextInSec', { s: initRemSec }) + '</span>' +
+            '<span class="nu-arrow">→</span>' +
+            '<span class="nu-dot" style="background-color:' + nextColor + ';"></span>' +
+            '<span class="nu-target">' + escapeHtml(nextLbl) + '</span>';
         } else {
-          nextEl.textContent = t('lastPhase');
+          lastNextUpSec = initRemSec;
+          nextEl.innerHTML =
+            '<span class="nu-time tabular" id="nu-sec">' + t('nextInSec', { s: initRemSec }) + '</span>' +
+            '<span class="nu-arrow">→</span>' +
+            '<span class="nu-dot" style="background-color:var(--primary);"></span>' +
+            '<span class="nu-target">' + escapeHtml(t('nextFinish')) + '</span>';
         }
       }
 
@@ -7780,9 +7926,16 @@
           updatePulseDialDot(elapsedTotalMs, cur.type);
         } else {
           const progress = Math.min(1, stepElapsedMs / cur.durationMs);
-          const offset = RING_CIRCUMFERENCE * progress;
+          const offset = progress <= 0.0001
+            ? 0
+            : (progress >= 0.9995 ? RING_CIRCUMFERENCE : (2 - progress) * RING_CIRCUMFERENCE);
           document.getElementById('ring-fg').style.strokeDashoffset = offset.toFixed(2);
           document.getElementById('phase-timer').textContent = remainingSec;
+          if (remainingSec !== lastNextUpSec) {
+            const nuSecEl = document.getElementById('nu-sec');
+            if (nuSecEl) nuSecEl.textContent = t('nextInSec', { s: remainingSec });
+            lastNextUpSec = remainingSec;
+          }
         }
 
         const remainingTotalSec = Math.ceil(Math.max(0, totalWorkoutMs - elapsedTotalMs) / 1000);
