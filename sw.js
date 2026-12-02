@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vorn-v33';
+const CACHE_NAME = 'vorn-v38';
 const ASSETS = [
   './',
   './index.html',
@@ -62,7 +62,12 @@ self.addEventListener('fetch', (event) => {
       .catch(() =>
         caches.match(event.request).then((cachedResponse) => {
           if (cachedResponse) return cachedResponse;
-          if (event.request.mode === 'navigate') return caches.match('./index.html');
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html').then(
+              (fallback) => fallback || new Response('Offline', { status: 503, statusText: 'Offline' })
+            );
+          }
+          return new Response('', { status: 504, statusText: 'Offline' });
         })
       )
   );

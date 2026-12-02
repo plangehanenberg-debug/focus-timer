@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Vorn" />
   <meta name="theme-color" content="#0D1115" id="meta-theme-color" />
   <title>Vorn</title>
@@ -307,7 +307,7 @@
     .app-shell {
       max-width: 480px;
       margin: 0 auto;
-      padding: calc(18px + env(safe-area-inset-top)) 18px calc(120px + env(safe-area-inset-bottom));
+      padding: calc(18px + env(safe-area-inset-top)) 18px calc(146px + env(safe-area-inset-bottom));
     }
 
     /* Header */
@@ -473,13 +473,6 @@
       color: var(--primary);
     }
 
-    .workout-tagline {
-      font-size: 13px;
-      color: var(--primary);
-      font-weight: 650;
-      margin-bottom: 6px;
-    }
-
     .workout-progress-line {
       display: flex;
       align-items: center;
@@ -545,18 +538,6 @@
     }
 
     .workout-sub { font-size: 13.5px; color: var(--text-muted); }
-
-    .pill-info {
-      border: none;
-      background-color: var(--primary-tint);
-      color: var(--primary);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
 
     /* Goal Card */
     .goal-headline {
@@ -866,8 +847,100 @@
 
     .organic-core.phase-soft { transform: scale(0.93); }
     .organic-core.phase-contract { transform: scale(0.83); }
-    .organic-core.phase-rest { transform: scale(1.03); }
-    .organic-core.phase-pulse { transform: scale(0.86); }
+    .organic-core.phase-rest { transform: scale(1.00); }
+    .organic-core.phase-inhale { transform: scale(1.13); transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease; }
+    .organic-core.phase-pulse { transform: scale(0.87); background-color: var(--phase-pulse-bg); }
+    .organic-core.phase-pulse-rest { transform: scale(1.01); background-color: var(--phase-rest-bg); }
+
+    /* v38: Calm Pulse-Block Segment Dial */
+    .pulse-seg {
+      fill: none;
+      stroke-linecap: butt;
+      transition: opacity 0.22s ease;
+    }
+    .pulse-seg.is-upcoming { opacity: 0.22; }
+    .pulse-seg.is-done { opacity: 0.56; }
+    .pulse-seg.is-active { opacity: 1; }
+    #pulse-dial-halo { transition: fill 0.18s ease; }
+    #pulse-dial-dot { transition: stroke 0.18s ease; }
+    .phase-timer.pulse-counter {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+      font-size: 34px;
+      line-height: 1.05;
+    }
+    .phase-timer.pulse-counter .pulse-slash {
+      font-size: 20px;
+      font-weight: 700;
+      opacity: 0.45;
+      margin: 0 1px;
+    }
+    .phase-timer.pulse-counter .pulse-tot {
+      font-size: 21px;
+      font-weight: 750;
+      opacity: 0.62;
+    }
+
+    .release-offer-card {
+      width: 100%;
+      background-color: var(--phase-rest-bg);
+      border: 1px solid rgba(74, 144, 184, 0.28);
+      border-radius: 16px;
+      padding: 12px 13px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .release-offer-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--phase-rest);
+      margin-bottom: 3px;
+    }
+    .release-offer-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.38;
+      margin-bottom: 9px;
+    }
+    .release-offer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .release-offer-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      text-align: center;
+    }
+    .release-offer-btn.primary {
+      background-color: var(--phase-rest);
+      color: #FFFFFF;
+    }
+    .release-offer-btn.secondary {
+      background-color: var(--surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .hero-release-pill {
+      border: 1px solid rgba(74, 144, 184, 0.30);
+      background-color: var(--phase-rest-bg);
+      color: var(--phase-rest);
+      font-size: 12px;
+      font-weight: 750;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hero-release-pill.done {
+      border-color: transparent;
+      opacity: 0.9;
+    }
 
     .phase-label { font-size: 15px; font-weight: 800; letter-spacing: 0.01em; margin-bottom: 2px; }
     .phase-timer { font-size: 40px; font-weight: 850; line-height: 1.05; }
@@ -937,26 +1010,6 @@
     .complete-sub { font-size: 15px; color: var(--text-muted); margin: 0 0 24px; line-height: 1.45; }
   
     /* v9: Onboarding, Maintenance Mode, Feedback Loop & Session Preview */
-    .mode-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      background-color: var(--primary-tint);
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .mode-chip.maintenance {
-      background-color: var(--accent-streak-tint);
-      color: var(--accent-streak);
-    }
-
     .feedback-card {
       width: 100%;
       background-color: var(--surface);
@@ -1236,34 +1289,6 @@
       cursor: pointer;
     }
 
-    .month-chart {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 68px;
-      padding: 10px 4px 4px;
-      background-color: var(--surface-soft);
-      border-radius: 14px;
-      margin-bottom: 8px;
-    }
-
-    .month-bar {
-      flex: 1;
-      min-height: 3px;
-      border-radius: 3px 3px 1px 1px;
-      background-color: var(--primary);
-      opacity: 0.35;
-    }
-
-    .month-bar.has-val {
-      opacity: 0.85;
-    }
-
-    .month-bar.goal-met {
-      opacity: 1;
-      background-color: var(--primary);
-    }
-
   
     /* v15: Continuity Tiles, Joker Badge & 12-Week Heatmap */
     .joker-badge {
@@ -1350,14 +1375,6 @@
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-    }
-
-    .lang-btn {
-      width: auto;
-      padding: 0 11px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
     }
 
     .start-btn {
@@ -2428,96 +2445,7 @@
     #stealth-skin-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
     /* ================= AUTOMATIC iOS DARK MODE FOR ALL 5 STEALTH SKINS ================= */
-    @media (prefers-color-scheme: dark) {
-      #stealth-overlay {
-        --mkt-grid: rgba(255, 255, 255, 0.07);
-        --mkt-base-grid: rgba(255, 255, 255, 0.14);
-        --mkt-axis: #8A94A6;
-        --mkt-dot-stroke: #0B0D10;
-      }
 
-      #stealth-overlay.skin-messenger { background-color: #0B141A; color: #E9EDEF; }
-      #stealth-overlay.skin-teams { background-color: #1F1F23; color: #F3F4F6; }
-      #stealth-overlay.skin-chart { background-color: #0B0D10; color: #F4F6F8; }
-      #stealth-overlay.skin-feed { background-color: #000000; color: #F5F5F5; }
-      #stealth-overlay.skin-reader { background-color: #121212; color: #EAEAEA; }
-
-      .skin-messenger .stealth-topbar { background-color: #1F2C34; border-bottom-color: rgba(255,255,255,0.06); }
-      .skin-teams .stealth-topbar { background-color: #29292E; border-bottom-color: rgba(255,255,255,0.07); }
-      .skin-chart .stealth-topbar { background-color: #0B0D10; border-bottom-color: rgba(255,255,255,0.06); }
-      .skin-feed .stealth-topbar { background-color: #000000; border-bottom-color: rgba(255,255,255,0.08); }
-      .skin-reader .stealth-topbar { background-color: #121212; border-bottom-color: rgba(255,255,255,0.08); }
-      .stealth-presence-dot { border-color: #29292E; }
-
-      .stealth-bottom-nav { background-color: inherit; border-top-color: rgba(255,255,255,0.08); }
-      .stealth-nav-item { color: rgba(255,255,255,0.5); }
-      .stealth-nav-item.active { color: #FFFFFF; }
-
-      /* Chart Dark */
-      .mkt-isin, .mkt-tab, .mkt-stat-lbl, .mkt-section-lbl, .mkt-wl-sub { color: #8A94A6; }
-      .mkt-delta, .mkt-wl-chg { color: #00C805; }
-      .mkt-wl-chg.neg { color: #FF5000; }
-      .mkt-live-pill { background-color: #16191F; border-color: rgba(255,255,255,0.12); color: #F4F6F8; }
-      .mkt-tabs { border-bottom-color: rgba(255,255,255,0.08); }
-      .mkt-tab.active { background-color: rgba(255,255,255,0.1); color: #FFFFFF; }
-      .mkt-trade-buy { background-color: #FFFFFF; color: #0B0D10; }
-      .mkt-trade-sell { background-color: #1A1E26; color: #FFFFFF; border-color: rgba(255,255,255,0.12); }
-      .mkt-stat-box, .mkt-wl-row { background-color: #14171D; border-color: rgba(255,255,255,0.06); color: #F4F6F8; }
-      .mkt-stat-val { color: #F4F6F8; }
-      .mkt-wl-row.active { border-color: rgba(255,255,255,0.28); background-color: #14171D; }
-
-      /* Feed Dark */
-      .feed-sticky-hud, .feed-card { background-color: #000000; border-bottom-color: rgba(255,255,255,0.09); }
-      .feed-story-seg { background-color: rgba(255,255,255,0.18); }
-      .feed-story-seg.lit { background-color: #FFFFFF; }
-      .feed-story-ring.seen { background: rgba(255,255,255,0.22); }
-      .feed-story-inner { border-color: #000000; }
-      .feed-story-own { background: #262626; color: #FFFFFF !important; }
-      .feed-story-lbl { color: rgba(255,255,255,0.82); }
-      .feed-name, .feed-icon-btn, .feed-likes-line, .feed-caption strong { color: #FFFFFF; }
-      .feed-caption { color: rgba(255,255,255,0.88); }
-      .feed-time, .feed-comments-link, .feed-more-dots { color: rgba(255,255,255,0.55); }
-      .feed-dot { background-color: rgba(255,255,255,0.28); }
-
-      /* Reader Dark */
-      .reader-rail-tick { background-color: rgba(255,255,255,0.22); }
-      .reader-topic-btn, .reader-trigger, .reader-aa-btn { background-color: #1B1B1D; border-color: rgba(255,255,255,0.14); color: #EAEAEA; }
-      .reader-topic-btn.active { background-color: #EAEAEA; color: #121212; border-color: #EAEAEA; }
-      .reader-kicker { color: #D4AF37; }
-      .reader-article h2, .reader-article p.dropcap::first-letter, .reader-quote, .reader-pct-badge { color: #FFFFFF; }
-      .reader-quote { border-left-color: #D4AF37; }
-      .reader-byline, .reader-bar-center { color: #9A9AA2; border-bottom-color: rgba(255,255,255,0.1); }
-      .reader-article p { color: rgba(238,238,240,0.9); }
-      .reader-bottom-bar { background-color: #121212; border-top-color: rgba(255,255,255,0.08); }
-      .reader-pace-dot { background-color: rgba(255,255,255,0.14); }
-
-      /* Messenger & Teams Dark */
-      .chat-skin.theme-wa {
-        background-color: #0B141A;
-        background-image: radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-                          radial-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-        color: #E9EDEF;
-      }
-      .chat-skin.theme-teams { background-color: #1F1F23; color: #F3F4F6; }
-      .chat-date-pill { background-color: #182229; color: #8696A0; box-shadow: none; }
-      .theme-teams .chat-date-pill { color: #9CA3AF; }
-      .theme-wa .chat-bubble.in { background-color: #1F2C34; color: #E9EDEF; }
-      .theme-wa .chat-bubble.out, .theme-wa .chat-voice-bubble { background-color: #005C4B; color: #E9EDEF; }
-      .teams-bubble { background-color: #29292E; border-color: rgba(255,255,255,0.06); color: #F3F4F6; }
-      .teams-row.out .teams-bubble, .theme-teams .chat-voice-bubble { background-color: #3D4070; border-color: transparent; color: #FFFFFF; }
-      .teams-sender { color: #D1D5DB; }
-      .teams-time { color: #8A8F98; }
-      .teams-react { background-color: rgba(255,255,255,0.08); border-color: transparent; color: #F3F4F6; }
-      .chat-meta, .chat-voice-foot { color: rgba(233, 237, 239, 0.68); }
-      .chat-voice-play, .chat-speed-pill { background-color: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
-      .theme-teams .chat-voice-play { background-color: rgba(255,255,255,0.16); color: #FFFFFF; }
-      .chat-wave-bar { background-color: rgba(255, 255, 255, 0.28); }
-      .chat-input-bar.theme-wa { background-color: #0B141A; border-top-color: transparent; }
-      .chat-input-bar.theme-teams { background-color: #1F1F23; border-top-color: rgba(255,255,255,0.07); }
-      .chat-input-fake { background-color: #1F2C34; border-color: transparent; color: #8696A0; }
-      .chat-input-bar.theme-teams .chat-input-fake { background-color: #29292E; border-color: transparent; }
-      .chat-input-bar.theme-teams .chat-mic-btn { background-color: #6264A7; }
-    }
 
     /* v28: Real Photos in Stealth-Instagram & Native WhatsApp / MS Teams Polish */
     .feed-story-inner img, .feed-avatar img, .stealth-top-avatar img {
@@ -2771,23 +2699,7 @@
       font-size: 18px;
     }
 
-    @media (prefers-color-scheme: dark) {
-      .feed-media { background-color: #1A1A1A; }
-      .teams-subtabs { background-color: #29292E; border-bottom-color: rgba(255,255,255,0.08); }
-      .teams-subtab { color: #A0A0A8; }
-      .teams-subtab.active { color: #8B93F0; border-bottom-color: #8B93F0; }
-      .wa-quote { background-color: rgba(0, 0, 0, 0.24); border-left-color: #00A884; }
-      .wa-quote-author { color: #25D366; }
-      .wa-quote-txt, .wa-inline-meta { color: rgba(233, 237, 239, 0.65); }
-      .wa-tail-in::before { border-top-color: #1F2C34; }
-      .wa-tail-out::before { border-top-color: #005C4B; }
-      .wa-voice-mic-badge { background-color: #005C4B; color: #53BDEB; }
-      .teams-file-card { background-color: #202026; border-color: rgba(255,255,255,0.08); }
-      .teams-file-name { color: #F3F4F6; }
-      .teams-file-size { color: #9CA3AF; }
-      .chat-plus-btn { color: #00A884; }
-      .theme-teams .chat-plus-btn { color: #8B93F0; }
-    }
+
 
 
     /* v29: Pinned Global Voice-Note Player Bar (Always visible when scrolling in WhatsApp & Teams) */
@@ -2888,40 +2800,7 @@
       color: #5B5FC7;
     }
 
-    @media (prefers-color-scheme: dark) {
-      .chat-pinned-voice-bar {
-        border-bottom-color: rgba(255, 255, 255, 0.08);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-      }
-      .chat-pinned-voice-bar.theme-wa {
-        background-color: #1F2C34;
-        color: #E9EDEF;
-      }
-      .chat-pinned-voice-bar.theme-teams {
-        background-color: #25252B;
-        border-bottom-color: rgba(255, 255, 255, 0.07);
-        color: #F3F4F6;
-      }
-      .pinned-voice-play {
-        background-color: rgba(0, 168, 132, 0.22);
-        color: #25D366;
-      }
-      .theme-teams .pinned-voice-play {
-        background-color: rgba(139, 147, 240, 0.22);
-        color: #8B93F0;
-      }
-      .pinned-voice-sub {
-        color: rgba(233, 237, 239, 0.65);
-      }
-      .pinned-speed-pill {
-        background-color: rgba(255, 255, 255, 0.14);
-        color: #E9EDEF;
-      }
-      .theme-teams .pinned-speed-pill {
-        background-color: rgba(139, 147, 240, 0.2);
-        color: #8B93F0;
-      }
-    }
+
 
 
     /* v31: Unified Stealth Controls, Fake Chat List, Stealth Effort Bar & Undo Nudge */
@@ -3090,7 +2969,237 @@
       margin-bottom: 10px;
     }
 
+
+
+
+    /* v36: Omnipresent Floating Control Pill (‹ ▶ ›) */
+    .floating-ctrl-pill {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      z-index: 128;
+      height: 36px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background-color: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0.88;
+      transition: bottom 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+
+    .floating-ctrl-pill:active {
+      opacity: 1;
+    }
+
+    .floating-ctrl-pill.pos-player {
+      bottom: calc(114px + env(safe-area-inset-bottom));
+    }
+
+    .floating-ctrl-pill.pos-stealth {
+      bottom: calc(64px + env(safe-area-inset-bottom));
+      background-color: rgba(255, 255, 255, 0.84);
+      border-color: rgba(0, 0, 0, 0.10);
+      color: #111315;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
+    }
+
+    .floating-pill-btn {
+      width: 30px;
+      height: 28px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 850;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .floating-pill-btn:active {
+      transform: scale(0.90);
+      background-color: rgba(128, 128, 128, 0.16);
+    }
+
+    .floating-pill-btn.play-center {
+      width: 34px;
+      background-color: rgba(128, 128, 128, 0.12);
+    }
+
+    .floating-pill-btn.play-center.running {
+      background-color: rgba(0, 168, 68, 0.16);
+      color: #00A844;
+    }
+
+    .floating-pill-btn.play-center.paused {
+      background-color: rgba(232, 106, 66, 0.18);
+      color: #E86A42;
+    }
+
+    .floating-pill-sep {
+      width: 1px;
+      height: 14px;
+      background-color: currentColor;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    /* Consolidated Automatic iOS Dark Mode for Stealth Skins & Floating Pill */
     @media (prefers-color-scheme: dark) {
+      #stealth-overlay {
+        --mkt-grid: rgba(255, 255, 255, 0.07);
+        --mkt-base-grid: rgba(255, 255, 255, 0.14);
+        --mkt-axis: #8A94A6;
+        --mkt-dot-stroke: #0B0D10;
+      }
+
+      #stealth-overlay.skin-messenger { background-color: #0B141A; color: #E9EDEF; }
+      #stealth-overlay.skin-teams { background-color: #1F1F23; color: #F3F4F6; }
+      #stealth-overlay.skin-chart { background-color: #0B0D10; color: #F4F6F8; }
+      #stealth-overlay.skin-feed { background-color: #000000; color: #F5F5F5; }
+      #stealth-overlay.skin-reader { background-color: #121212; color: #EAEAEA; }
+
+      .skin-messenger .stealth-topbar { background-color: #1F2C34; border-bottom-color: rgba(255,255,255,0.06); }
+      .skin-teams .stealth-topbar { background-color: #29292E; border-bottom-color: rgba(255,255,255,0.07); }
+      .skin-chart .stealth-topbar { background-color: #0B0D10; border-bottom-color: rgba(255,255,255,0.06); }
+      .skin-feed .stealth-topbar { background-color: #000000; border-bottom-color: rgba(255,255,255,0.08); }
+      .skin-reader .stealth-topbar { background-color: #121212; border-bottom-color: rgba(255,255,255,0.08); }
+      .stealth-presence-dot { border-color: #29292E; }
+
+      .stealth-bottom-nav { background-color: inherit; border-top-color: rgba(255,255,255,0.08); }
+      .stealth-nav-item { color: rgba(255,255,255,0.5); }
+      .stealth-nav-item.active { color: #FFFFFF; }
+
+      /* Chart Dark */
+      .mkt-isin, .mkt-tab, .mkt-stat-lbl, .mkt-section-lbl, .mkt-wl-sub { color: #8A94A6; }
+      .mkt-delta, .mkt-wl-chg { color: #00C805; }
+      .mkt-wl-chg.neg { color: #FF5000; }
+      .mkt-live-pill { background-color: #16191F; border-color: rgba(255,255,255,0.12); color: #F4F6F8; }
+      .mkt-tabs { border-bottom-color: rgba(255,255,255,0.08); }
+      .mkt-tab.active { background-color: rgba(255,255,255,0.1); color: #FFFFFF; }
+      .mkt-trade-buy { background-color: #FFFFFF; color: #0B0D10; }
+      .mkt-trade-sell { background-color: #1A1E26; color: #FFFFFF; border-color: rgba(255,255,255,0.12); }
+      .mkt-stat-box, .mkt-wl-row { background-color: #14171D; border-color: rgba(255,255,255,0.06); color: #F4F6F8; }
+      .mkt-stat-val { color: #F4F6F8; }
+      .mkt-wl-row.active { border-color: rgba(255,255,255,0.28); background-color: #14171D; }
+
+      /* Feed Dark */
+      .feed-sticky-hud, .feed-card { background-color: #000000; border-bottom-color: rgba(255,255,255,0.09); }
+      .feed-story-seg { background-color: rgba(255,255,255,0.18); }
+      .feed-story-seg.lit { background-color: #FFFFFF; }
+      .feed-story-ring.seen { background: rgba(255,255,255,0.22); }
+      .feed-story-inner { border-color: #000000; }
+      .feed-story-own { background: #262626; color: #FFFFFF !important; }
+      .feed-story-lbl { color: rgba(255,255,255,0.82); }
+      .feed-name, .feed-icon-btn, .feed-likes-line, .feed-caption strong { color: #FFFFFF; }
+      .feed-caption { color: rgba(255,255,255,0.88); }
+      .feed-time, .feed-comments-link, .feed-more-dots { color: rgba(255,255,255,0.55); }
+      .feed-dot { background-color: rgba(255,255,255,0.28); }
+
+      /* Reader Dark */
+      .reader-rail-tick { background-color: rgba(255,255,255,0.22); }
+      .reader-topic-btn, .reader-trigger, .reader-aa-btn { background-color: #1B1B1D; border-color: rgba(255,255,255,0.14); color: #EAEAEA; }
+      .reader-topic-btn.active { background-color: #EAEAEA; color: #121212; border-color: #EAEAEA; }
+      .reader-kicker { color: #D4AF37; }
+      .reader-article h2, .reader-article p.dropcap::first-letter, .reader-quote, .reader-pct-badge { color: #FFFFFF; }
+      .reader-quote { border-left-color: #D4AF37; }
+      .reader-byline, .reader-bar-center { color: #9A9AA2; border-bottom-color: rgba(255,255,255,0.1); }
+      .reader-article p { color: rgba(238,238,240,0.9); }
+      .reader-bottom-bar { background-color: #121212; border-top-color: rgba(255,255,255,0.08); }
+      .reader-pace-dot { background-color: rgba(255,255,255,0.14); }
+
+      /* Messenger & Teams Dark */
+      .chat-skin.theme-wa {
+        background-color: #0B141A;
+        background-image: radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+                          radial-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        color: #E9EDEF;
+      }
+      .chat-skin.theme-teams { background-color: #1F1F23; color: #F3F4F6; }
+      .chat-date-pill { background-color: #182229; color: #8696A0; box-shadow: none; }
+      .theme-teams .chat-date-pill { color: #9CA3AF; }
+      .theme-wa .chat-bubble.in { background-color: #1F2C34; color: #E9EDEF; }
+      .theme-wa .chat-bubble.out, .theme-wa .chat-voice-bubble { background-color: #005C4B; color: #E9EDEF; }
+      .teams-bubble { background-color: #29292E; border-color: rgba(255,255,255,0.06); color: #F3F4F6; }
+      .teams-row.out .teams-bubble, .theme-teams .chat-voice-bubble { background-color: #3D4070; border-color: transparent; color: #FFFFFF; }
+      .teams-sender { color: #D1D5DB; }
+      .teams-time { color: #8A8F98; }
+      .teams-react { background-color: rgba(255,255,255,0.08); border-color: transparent; color: #F3F4F6; }
+      .chat-meta, .chat-voice-foot { color: rgba(233, 237, 239, 0.68); }
+      .chat-voice-play, .chat-speed-pill { background-color: rgba(255, 255, 255, 0.16); color: #FFFFFF; }
+      .theme-teams .chat-voice-play { background-color: rgba(255,255,255,0.16); color: #FFFFFF; }
+      .chat-wave-bar { background-color: rgba(255, 255, 255, 0.28); }
+      .chat-input-bar.theme-wa { background-color: #0B141A; border-top-color: transparent; }
+      .chat-input-bar.theme-teams { background-color: #1F1F23; border-top-color: rgba(255,255,255,0.07); }
+      .chat-input-fake { background-color: #1F2C34; border-color: transparent; color: #8696A0; }
+      .chat-input-bar.theme-teams .chat-input-fake { background-color: #29292E; border-color: transparent; }
+      .chat-input-bar.theme-teams .chat-mic-btn { background-color: #6264A7; }
+    
+
+      .feed-media { background-color: #1A1A1A; }
+      .teams-subtabs { background-color: #29292E; border-bottom-color: rgba(255,255,255,0.08); }
+      .teams-subtab { color: #A0A0A8; }
+      .teams-subtab.active { color: #8B93F0; border-bottom-color: #8B93F0; }
+      .wa-quote { background-color: rgba(0, 0, 0, 0.24); border-left-color: #00A884; }
+      .wa-quote-author { color: #25D366; }
+      .wa-quote-txt, .wa-inline-meta { color: rgba(233, 237, 239, 0.65); }
+      .wa-tail-in::before { border-top-color: #1F2C34; }
+      .wa-tail-out::before { border-top-color: #005C4B; }
+      .wa-voice-mic-badge { background-color: #005C4B; color: #53BDEB; }
+      .teams-file-card { background-color: #202026; border-color: rgba(255,255,255,0.08); }
+      .teams-file-name { color: #F3F4F6; }
+      .teams-file-size { color: #9CA3AF; }
+      .chat-plus-btn { color: #00A884; }
+      .theme-teams .chat-plus-btn { color: #8B93F0; }
+    
+
+      .chat-pinned-voice-bar {
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+      }
+      .chat-pinned-voice-bar.theme-wa {
+        background-color: #1F2C34;
+        color: #E9EDEF;
+      }
+      .chat-pinned-voice-bar.theme-teams {
+        background-color: #25252B;
+        border-bottom-color: rgba(255, 255, 255, 0.07);
+        color: #F3F4F6;
+      }
+      .pinned-voice-play {
+        background-color: rgba(0, 168, 132, 0.22);
+        color: #25D366;
+      }
+      .theme-teams .pinned-voice-play {
+        background-color: rgba(139, 147, 240, 0.22);
+        color: #8B93F0;
+      }
+      .pinned-voice-sub {
+        color: rgba(233, 237, 239, 0.65);
+      }
+      .pinned-speed-pill {
+        background-color: rgba(255, 255, 255, 0.14);
+        color: #E9EDEF;
+      }
+      .theme-teams .pinned-speed-pill {
+        background-color: rgba(139, 147, 240, 0.2);
+        color: #8B93F0;
+      }
+    
+
       .stealth-play-trigger {
         border-color: rgba(255, 255, 255, 0.14);
         background-color: rgba(255, 255, 255, 0.08);
@@ -3118,8 +3227,16 @@
         background-color: #26303A;
         border-color: rgba(255, 255, 255, 0.12);
       }
-    }
+    
 
+      .floating-ctrl-pill.pos-stealth {
+        background-color: rgba(28, 34, 42, 0.82);
+        border-color: rgba(255, 255, 255, 0.12);
+        color: #E9EDEF;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
+      }
+    
+    }
   </style>
 </head>
 <body data-theme="obsidian">
@@ -3188,7 +3305,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v33</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v38</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3241,7 +3358,10 @@
       </div>
       <div class="hero-goal-row">
         <button class="link-btn" id="btn-open-goal" style="min-height:30px;padding:2px 0;">Edit Goal ›</button>
-        <button class="quick-log-btn" id="btn-quick-log" title="Quick log session">+1 Session</button>
+        <div style="display:inline-flex;align-items:center;gap:6px;">
+          <button class="hero-release-pill hidden" id="btn-hero-release">🌿 2 Min. Lösen</button>
+          <button class="quick-log-btn" id="btn-quick-log" title="Quick log session">+1 Session</button>
+        </div>
       </div>
     </section>
 
@@ -3343,10 +3463,9 @@
         <h3 class="sheet-title" id="sheet-levels-title">Training Programs</h3>
         <button class="sheet-close" data-close="sheet-levels" aria-label="Close">×</button>
       </div>
-      <div class="tabs" style="grid-template-columns: repeat(4, 1fr);">
-        <button class="tab-btn active" id="tab-levels" data-i18n="tabBuild">Build</button>
-        <button class="tab-btn" id="tab-maintenance" data-i18n="tabMaint">Maintain</button>
-        <button class="tab-btn" id="tab-release" data-i18n="tabRelease">Release</button>
+      <div class="tabs" style="grid-template-columns: 1fr 1fr 1fr;">
+        <button class="tab-btn active" id="tab-levels" data-i18n="tabBuild">Build (1–10)</button>
+        <button class="tab-btn" id="tab-maintenance" data-i18n="tabMaint">Maintenance</button>
         <button class="tab-btn" id="tab-custom" data-i18n="tabCustom">Custom</button>
       </div>
       <div class="sheet-body">
@@ -3372,16 +3491,7 @@
           <button class="btn-primary-full" id="btn-activate-maintenance" data-i18n="maintActivateBtn">Start / Apply Maintenance Plan</button>
           <button class="btn-secondary-full" id="btn-skip-rotation" data-i18n="maintSkipBtn">Switch to Next Rotation Profile</button>
         </div>
-        <div id="panel-release" class="hidden">
-          <div class="maintenance-card-banner" style="background-color:var(--phase-rest-bg);color:var(--phase-rest);" data-i18n-html="releaseBannerHtml">
-            <strong>2-Minute Pelvic Floor Release (Downtraining)</strong><br>
-            Pure diaphragmatic breathing &amp; conscious release with zero contraction — ideal after intense sets or to prevent chronic pelvic floor tension.
-          </div>
-          <div class="info-note" style="margin-bottom:14px;" data-i18n="releaseSeqNote">
-            Sequence: 6 cycles of 10s deep belly inhale &amp; release + 10s calm exhale (~2:00 min).
-          </div>
-          <button class="btn-primary-full" id="btn-start-release" data-i18n="releaseStartBtn">Start 2-Min Release Now</button>
-        </div>
+
         <div id="panel-custom" class="hidden">
           <div class="preset-row">
             <button class="preset-btn" data-preset="elev4" data-i18n="presetElev4">4-Stage (25%)</button>
@@ -3655,11 +3765,11 @@
         <div class="setting-section">
           <div class="setting-heading" data-i18n="setStealthHead">Stealth Camouflage (Eye Icon)</div>
           <div class="pill-group" id="stealth-skin-group">
-            <button class="pill-opt" data-skin="messenger" data-i18n="skinMessenger">Messenger</button>
             <button class="pill-opt" data-skin="teams" data-i18n="skinTeams">Team-Chat</button>
-            <button class="pill-opt" data-skin="chart" data-i18n="skinChart">Market Chart</button>
+            <button class="pill-opt" data-skin="messenger" data-i18n="skinMessenger">Messenger</button>
             <button class="pill-opt" data-skin="feed" data-i18n="skinFeed">Social Feed</button>
             <button class="pill-opt" data-skin="reader" data-i18n="skinReader">Reader</button>
+            <button class="pill-opt" data-skin="chart" data-i18n="skinChart">Market Chart</button>
           </div>
           <div class="info-note" id="stealth-skin-legend" style="margin-top:0;margin-bottom:10px;"></div>
           <div class="stealth-inputs-grid">
@@ -3778,7 +3888,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v33 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v38 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -4285,6 +4395,11 @@
           <circle class="sculpture-ring" id="sculp-ring-1" cx="116" cy="116" r="90" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.28"></circle>
           <circle class="sculpture-ring" id="sculp-ring-2" cx="116" cy="116" r="82" fill="none" stroke="var(--primary)" stroke-width="1.2" opacity="0.18"></circle>
           <circle class="ring-fg" id="ring-fg" cx="116" cy="116" r="102" stroke-dasharray="640.88" stroke-dashoffset="0" style="filter: drop-shadow(0 0 6px var(--primary-glow));"></circle>
+          <g id="pulse-dial-group" class="hidden">
+            <g id="pulse-dial-segments"></g>
+            <circle id="pulse-dial-halo" cx="218" cy="116" r="10.5" fill="var(--phase-pulse)" opacity="0.34"></circle>
+            <circle id="pulse-dial-dot" cx="218" cy="116" r="5.6" fill="#FFFFFF" stroke="var(--phase-pulse)" stroke-width="2.6"></circle>
+          </g>
         </svg>
         <div class="organic-core" id="organic-core">
           <div class="phase-label" id="phase-label">Ankommen</div>
@@ -4367,6 +4482,15 @@
           </div>
         </div>
 
+        <div class="release-offer-card hidden" id="release-offer-box">
+          <div class="release-offer-title" id="release-offer-title">Tagesziel erreicht – optionales Lösen?</div>
+          <div class="release-offer-sub" id="release-offer-sub">2 Min. Bauchatmung &amp; bewusstes Loslassen beugen Verspannungen vor – oder einfach überspringen.</div>
+          <div class="release-offer-actions">
+            <button class="release-offer-btn primary" id="btn-offer-start-release">▶ 2 Min. mit Timer</button>
+            <button class="release-offer-btn secondary" id="btn-offer-log-release">✓ Ohne Timer erledigt</button>
+          </div>
+        </div>
+
         <button class="btn-primary-full" id="btn-complete-done">Zurück zur Übersicht</button>
         <button class="btn-secondary-full hidden" id="btn-complete-backup">Backup jetzt in „Dateien“ sichern</button>
       </div>
@@ -4385,6 +4509,19 @@
     </div>
   </div>
 
+  <!-- Omnipresent Floating Control Pill (v36) -->
+  <div class="floating-ctrl-pill" id="floating-ctrl-pill" role="toolbar" aria-label="View &amp; Timer Switcher">
+    <button class="floating-pill-btn" id="pill-btn-prev" aria-label="Zurück / Standardansicht">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span class="floating-pill-sep"></span>
+    <button class="floating-pill-btn play-center" id="pill-btn-play" aria-label="Start / Pause">▶</button>
+    <span class="floating-pill-sep"></span>
+    <button class="floating-pill-btn" id="pill-btn-next" aria-label="Nächste Ansicht">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -4400,7 +4537,7 @@
           tagline: 'Aktives Lösen + 8× 50%-Spannung (ohne Pressen)',
           pattern: 'soft',
           targetSessions: 8,
-          downSec: 3, contractSec: 5, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 0, pulseSec: 1.0
+          downSec: 3, contractSec: 5, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 0, pulseSec: 1
         },
         {
           id: 2,
@@ -4409,7 +4546,7 @@
           tagline: 'Lösen + 8× 6s (50 %) + 5 sanfte Impulse',
           pattern: 'soft',
           targetSessions: 8,
-          downSec: 3, contractSec: 6, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 5, pulseSec: 1.0
+          downSec: 3, contractSec: 6, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 5, pulseSec: 1
         },
         {
           id: 3,
@@ -4418,7 +4555,7 @@
           tagline: 'Stufenweise: 50 % → 100 % → 50 % → 0 %',
           pattern: 'elevator',
           targetSessions: 10,
-          downSec: 3, contractSec: 6, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 1.0
+          downSec: 3, contractSec: 6, restSec: 6, reps: 8, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 1
         },
         {
           id: 4,
@@ -4427,7 +4564,7 @@
           tagline: 'Feindosierung: 25 → 50 → 75 → 100 % & abwärts',
           pattern: 'elevator4',
           targetSessions: 10,
-          downSec: 3, contractSec: 8, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 0.9
+          downSec: 3, contractSec: 8, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 1
         },
         {
           id: 5,
@@ -4436,7 +4573,7 @@
           tagline: 'Fließender Aufbau (40→100 %) & langsames Absenken',
           pattern: 'wave',
           targetSessions: 10,
-          downSec: 3, contractSec: 8, restSec: 7, reps: 8, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.9
+          downSec: 3, contractSec: 8, restSec: 7, reps: 8, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 1
         },
         {
           id: 6,
@@ -4445,7 +4582,7 @@
           tagline: 'Präzise 5 Etagen: 20 → 40 → 60 → 80 → 100 %',
           pattern: 'elevator5',
           targetSessions: 12,
-          downSec: 3, contractSec: 10, restSec: 6, reps: 5, sets: 1, setRestSec: 15, pulses: 8, pulseSec: 0.9
+          downSec: 3, contractSec: 10, restSec: 6, reps: 5, sets: 1, setRestSec: 15, pulses: 8, pulseSec: 1
         },
         {
           id: 7,
@@ -4454,7 +4591,7 @@
           tagline: 'Wechselnde Zielstufen (25/50/75/100 %) per Zufall',
           pattern: 'random4',
           targetSessions: 12,
-          downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 1, setRestSec: 15, pulses: 10, pulseSec: 0.85
+          downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 1, setRestSec: 15, pulses: 10, pulseSec: 1
         },
         {
           id: 8,
@@ -4463,7 +4600,7 @@
           tagline: '10× 10s Halten (100 %) + 10 schnelle Pulse',
           pattern: 'standard',
           targetSessions: 12,
-          downSec: 3, contractSec: 10, restSec: 8, reps: 10, sets: 1, setRestSec: 15, pulses: 10, pulseSec: 0.85
+          downSec: 3, contractSec: 10, restSec: 8, reps: 10, sets: 1, setRestSec: 15, pulses: 10, pulseSec: 1
         },
         {
           id: 9,
@@ -4472,7 +4609,7 @@
           tagline: 'Zufällige 5-Stufen-Abfolgen (20/40/60/80/100 %) + Pulse',
           pattern: 'random5',
           targetSessions: 15,
-          downSec: 3, contractSec: 10, restSec: 6, reps: 6, sets: 1, setRestSec: 15, pulses: 12, pulseSec: 0.8
+          downSec: 3, contractSec: 10, restSec: 6, reps: 6, sets: 1, setRestSec: 15, pulses: 12, pulseSec: 1
         },
         {
           id: 10,
@@ -4481,14 +4618,14 @@
           tagline: '2× 6 Wdh. 4-Stufen-Fahrstuhl + 16 Schnellkraft-Pulse',
           pattern: 'elevator4',
           targetSessions: 15,
-          downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 2, setRestSec: 15, pulses: 16, pulseSec: 0.8
+          downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 2, setRestSec: 15, pulses: 16, pulseSec: 1
         }
       ];
 
       const PRESETS = {
-        elev4: { pattern: 'elevator4', downSec: 3, contractSec: 8, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 0.9 },
-        elev5: { pattern: 'elevator5', downSec: 3, contractSec: 10, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.9 },
-        random4: { pattern: 'random4', downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 0.85 }
+        elev4: { pattern: 'elevator4', downSec: 3, contractSec: 8, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 1 },
+        elev5: { pattern: 'elevator5', downSec: 3, contractSec: 10, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 1 },
+        random4: { pattern: 'random4', downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 1 }
       };
 
       const THEME_META = {
@@ -4518,7 +4655,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v33',
+          updateTitle: 'Updated to v38',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -4688,12 +4825,27 @@
           setStealthLaunchLbl: 'Start Directly in Stealth',
           setStealthLaunchSub: 'Opens the camouflage view immediately on app launch',
           setSignalsHead: 'Audio & Light Elevator',
-          tabRelease: 'Release',
-          releaseBannerHtml: '<strong>2-Minute Pelvic Floor Release (Downtraining)</strong><br>Pure diaphragmatic breathing &amp; conscious release with zero contraction — ideal after intense sets or to prevent chronic pelvic floor tension.',
-          releaseSeqNote: 'Sequence: 6 cycles of 10s deep belly inhale &amp; release + 10s calm exhale (~2:00 min).',
-          releaseStartBtn: 'Start 2-Min Release Now',
+          releaseStartBtn: '🌿 Optional: 2-Min Release (Downtraining)',
           releaseTitle: '2-Min Release & Downtraining',
-          releaseTagline: '6× 10s deep belly release + 10s calm exhale',
+          releaseTagline: '6× (6s belly inhale + 4s hold open + 10s slow exhale)',
+          relInhaleLbl: 'Inhale & Open',
+          relInhaleBadge: 'Belly Breath',
+          relInhaleCue: 'Breathe deep into belly — let pelvic floor soften & drop',
+          relHoldLbl: 'Hold Open',
+          relHoldBadge: 'Feel Depth',
+          relHoldCue: 'Keep pelvis wide & heavy with zero tension',
+          relExhaleLbl: 'Slow Exhale',
+          relExhaleBadge: 'Let Go',
+          relExhaleCue: 'Melt jaw, shoulders, abs & glutes completely',
+          relOfferGoalTitle: 'Daily goal reached — optional release?',
+          relOfferHardTitle: 'Intense session — optional release?',
+          relOfferSub: '2 min of guided belly breathing & release prevents tightness — or skip anytime.',
+          relOfferTimerBtn: '▶ 2-Min Timer',
+          relOfferNoTimerBtn: '✓ Done without timer',
+          relLoggedBadge: '✓ Logged as released for today',
+          relDoneSub: '2-min pelvic floor release complete — resting tone restored.',
+          heroRelPill: '🌿 2-Min Release',
+          heroRelDone: '🌿 Released ✓',
           setWaNameLbl: 'Messenger Contact',
           setTeamsNameLbl: 'Team Chat Title',
           setReminderHead: 'Daily Reminders (iOS Calendar)',
@@ -4835,6 +4987,8 @@
           pPulseCue: 'Fast & explosive',
           pPulseRestCue: 'Release immediately',
           pFinalCue: 'Quick release — almost done!',
+          pulseRemOne: '1 pulse left',
+          pulseRemMany: '{n} pulses left',
           levelTitles: {
             1: 'Foundation 1 – Release & 50% Control',
             2: 'Foundation 2 – Endurance & First Pulses',
@@ -4869,7 +5023,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v33 aktualisiert',
+          updateTitle: 'Auf v38 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5039,12 +5193,27 @@
           setStealthLaunchLbl: 'Direkt im Stealth-Modus starten',
           setStealthLaunchSub: 'Öffnet beim App-Start sofort die gewählte Tarn-Ansicht',
           setSignalsHead: 'Signale & Licht-Fahrstuhl',
-          tabRelease: 'Lösen',
-          releaseBannerHtml: '<strong>2-Minuten-Entspannung (Downtraining)</strong><br>Reine Bauchatmung &amp; bewusstes Loslassen ohne Anspannung – ideal nach intensiven Sätzen oder zum Vorbeugen von Beckenboden-Verspannungen.',
-          releaseSeqNote: 'Ablauf: 6 Durchgänge à 10s tief in den Bauch einatmen &amp; lösen + 10s ruhig ausatmen (ca. 2:00 Min.).',
-          releaseStartBtn: '2-Min.-Entspannung jetzt starten',
+          releaseStartBtn: '🌿 Optional: 2-Min.-Entspannung (Downtraining)',
           releaseTitle: '2-Min. Lösen & Entspannung',
-          releaseTagline: '6× 10s tiefes Lösen + 10s ruhiges Ausatmen',
+          releaseTagline: '6× (6s Bauchatmung + 4s Weite halten + 10s Ausatmen)',
+          relInhaleLbl: 'Einatmen & Weiten',
+          relInhaleBadge: 'Bauchatmung',
+          relInhaleCue: 'Tief in den Bauch atmen – Beckenboden sanft nach unten sinken lassen',
+          relHoldLbl: 'Tiefe halten',
+          relHoldBadge: 'Weite spüren',
+          relHoldCue: 'Weite und Schwere im Becken ohne Gegenspannung halten',
+          relExhaleLbl: 'Langsam ausatmen',
+          relExhaleBadge: 'Loslassen',
+          relExhaleCue: 'Kiefer, Schultern, Bauch & Gesäß vollständig weich werden lassen',
+          relOfferGoalTitle: 'Tagesziel erreicht – optionales Lösen?',
+          relOfferHardTitle: 'Intensive Einheit – optionales Lösen?',
+          relOfferSub: '2 Min. Bauchatmung & bewusstes Loslassen beugen Verspannungen vor – oder einfach überspringen.',
+          relOfferTimerBtn: '▶ 2 Min. mit Timer',
+          relOfferNoTimerBtn: '✓ Ohne Timer erledigt',
+          relLoggedBadge: '✓ Für heute als gelöst vermerkt',
+          relDoneSub: '2-Min.-Entspannung abgeschlossen – Beckenboden & Atmung sind wieder auf Ruhetonus.',
+          heroRelPill: '🌿 2 Min. Lösen',
+          heroRelDone: '🌿 Gelöst ✓',
           setWaNameLbl: 'Messenger-Kontakt',
           setTeamsNameLbl: 'Team-Chat-Titel',
           setReminderHead: 'Tägliche Erinnerungen (iOS Kalender)',
@@ -5186,6 +5355,8 @@
           pPulseCue: 'Kurz & explosiv',
           pPulseRestCue: 'Sofort locker lassen',
           pFinalCue: 'Kurz lösen – gleich geschafft!',
+          pulseRemOne: 'Noch 1 Puls im Block',
+          pulseRemMany: 'Noch {n} Pulse im Block',
           levelTitles: null,
           levelTags: null
         }
@@ -5198,6 +5369,15 @@
         document.querySelectorAll('[data-i18n-html]').forEach((el) => {
           el.innerHTML = t(el.dataset.i18nHtml);
         });
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
       function getLang() {
@@ -5227,7 +5407,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 33;
+      const APP_VERSION = 38;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -5238,7 +5418,7 @@
         theme: 'obsidian',
         unlockedLevelId: 4,
         discreet: false,
-        stealthSkin: 'chart',
+        stealthSkin: 'teams',
         stealthOnLaunch: false,
         stealthWaName: 'Alex M.',
         stealthTeamsName: '',
@@ -5257,7 +5437,7 @@
           sets: 1,
           setRestSec: 12,
           pulses: 6,
-          pulseSec: 0.9
+          pulseSec: 1
         },
         onboarded: false,
         installDismissed: false,
@@ -5265,8 +5445,10 @@
         maintenanceIndex: 0,
         effortStreak: { type: null, count: 0 },
         totalSessions: 0,
+        totalReleases: 0,
         levelCompletions: {},
         history: {},
+        releaseHistory: {},
         soundProfile: 'soft',
         volume: 0.6,
         countdownTicks: true,
@@ -5299,11 +5481,21 @@
             customWorkout: Object.assign({}, defaultState.customWorkout, parsed.customWorkout || {}),
             levelCompletions: parsed.levelCompletions || {},
             history: parsed.history || {},
+            releaseHistory: parsed.releaseHistory || {},
             effortStreak: parsed.effortStreak || { type: null, count: 0 }
           });
           merged.lightMode = normalizeLightMode(parsed.lightMode, parsed.flash);
           merged.theme = normalizeTheme(parsed.theme);
+          if (merged.customWorkout) {
+            merged.customWorkout.downSec = Math.max(0, Math.round(Number(merged.customWorkout.downSec ?? 3)));
+            merged.customWorkout.contractSec = Math.max(4, Math.round(Number(merged.customWorkout.contractSec) || 8));
+            merged.customWorkout.brakeSec = Math.max(0, Math.round(Number(merged.customWorkout.brakeSec ?? 2)));
+            merged.customWorkout.restSec = Math.max(4, Math.round(Number(merged.customWorkout.restSec) || 6));
+            merged.customWorkout.setRestSec = Math.max(5, Math.round(Number(merged.customWorkout.setRestSec) || 12));
+            merged.customWorkout.pulseSec = Math.max(1, Math.round(Number(merged.customWorkout.pulseSec) || 1));
+          }
           if (!parsed.lang) merged.lang = 'en';
+          if (merged.selectedMode === 'release') merged.selectedMode = 'level';
           if (!parsed.unlockedLevelId) merged.unlockedLevelId = Math.max(4, Number(merged.selectedLevelId) || 4);
           if (merged.totalSessions > 0) merged.onboarded = true;
           if ((Number(parsed.appVersion) || 0) < APP_VERSION) {
@@ -5385,6 +5577,8 @@
                   customWorkout: Object.assign({}, defaultState.customWorkout, vState.customWorkout || {}),
                   levelCompletions: vState.levelCompletions || {},
                   history: vState.history || {},
+                  releaseHistory: vState.releaseHistory || {},
+                  totalReleases: Number(vState.totalReleases) || 0,
                   effortStreak: vState.effortStreak || { type: null, count: 0 },
                   appVersion: APP_VERSION
                 });
@@ -5566,8 +5760,24 @@
         return LEVELS.find((l) => l.id === lvlId) || LEVELS[3];
       }
 
+      let activeReleaseSession = false;
+
+      function startReleaseSession() {
+        activeReleaseSession = true;
+        startWorkout();
+      }
+
+      function recordReleaseCompletion() {
+        const todayKey = getTodayKey();
+        appState.releaseHistory = appState.releaseHistory || {};
+        appState.releaseHistory[todayKey] = (appState.releaseHistory[todayKey] || 0) + 1;
+        appState.totalReleases = (appState.totalReleases || 0) + 1;
+        saveState();
+        updateDashboard();
+      }
+
       function getActiveWorkout() {
-        if (appState.selectedMode === 'release') {
+        if (activeReleaseSession) {
           return {
             id: 'release',
             isRelease: true,
@@ -5581,7 +5791,7 @@
             sets: 1,
             setRestSec: 0,
             pulses: 0,
-            pulseSec: 1.0,
+            pulseSec: 1,
             isPureRelease: true
           };
         }
@@ -5679,21 +5889,30 @@
             const totalHoldMs = w.contractSec * 1000;
 
             if (w.isPureRelease) {
+              // 3-phase guided diaphragmatic release cycle (6s inhale & drop + 4s hold open + 10s slow exhale = 20s)
               steps.push({
-                type: 'prep', level: 0, ramp: false,
-                coreBadge: t('pArriveBadge'),
-                label: t('pArriveLbl'), stealthLabel: t('pArriveStealth'),
-                cue: t('pArriveCue'),
+                type: 'releaseInhale', level: 0, ramp: false,
+                coreBadge: t('relInhaleBadge'),
+                label: t('relInhaleLbl'), stealthLabel: t('pArriveStealth'),
+                cue: t('relInhaleCue'),
                 stealthCue: t('pArriveStealthCue'),
-                durationMs: totalHoldMs, meta: meta
+                durationMs: 6000, meta: meta
+              });
+              steps.push({
+                type: 'releaseHold', level: 0, ramp: false,
+                coreBadge: t('relHoldBadge'),
+                label: t('relHoldLbl'), stealthLabel: t('pArriveStealth'),
+                cue: t('relHoldCue'),
+                stealthCue: t('pArriveStealthCue'),
+                durationMs: 4000, meta: meta
               });
               steps.push({
                 type: 'rest', level: 0, ramp: false,
-                coreBadge: t('pRestBadge'),
-                label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
-                cue: t('pRestCue'),
+                coreBadge: t('relExhaleBadge'),
+                label: t('relExhaleLbl'), stealthLabel: t('pRestStealth'),
+                cue: t('relExhaleCue'),
                 stealthCue: t('pRestStealthCue'),
-                durationMs: w.restSec * 1000, meta: meta
+                durationMs: 10000, meta: meta
               });
             } else if (pattern === 'soft') {
               steps.push({
@@ -5715,10 +5934,16 @@
             } else if (pattern === 'elevator') {
               const focus = w.stageFocus || 0;
               const ratio1 = focus === -1 ? 0.65 : (focus === 1 ? 0.32 : 0.5);
-              const firstMs = Math.max(1500, Math.round(totalHoldMs * ratio1));
-              const secondMs = Math.max(1500, totalHoldMs - firstMs);
-              const brakeMs = w.brakeSec !== undefined ? (w.brakeSec * 1000) : Math.min(2000, Math.round((w.restSec * 1000) / 3));
-              const fullRestMs = Math.max(2000, (w.restSec * 1000) - Math.min(brakeMs, (w.restSec * 1000) - 2000));
+              const holdSecInt = Math.max(2, Math.round(w.contractSec));
+              const restSecInt = Math.max(2, Math.round(w.restSec));
+              const firstSec = Math.max(1, Math.min(holdSecInt - 1, Math.round(holdSecInt * ratio1)));
+              const secondSec = Math.max(1, holdSecInt - firstSec);
+              const brakeSecInt = w.brakeSec !== undefined ? Math.max(0, Math.round(w.brakeSec)) : Math.min(2, Math.max(1, Math.round(restSecInt / 3)));
+              const fullRestSec = Math.max(2, restSecInt - Math.min(brakeSecInt, Math.max(0, restSecInt - 2)));
+              const firstMs = firstSec * 1000;
+              const secondMs = secondSec * 1000;
+              const brakeMs = brakeSecInt * 1000;
+              const fullRestMs = fullRestSec * 1000;
               steps.push({
                 type: 'soft', level: 0.5, ramp: false,
                 coreBadge: t('pStage', { i: 1, n: 2 }),
@@ -5762,8 +5987,10 @@
                 return 1.0;
               });
               const weightSum = weights.reduce((a, b) => a + b, 0);
+              const holdSecInt45 = Math.max(rungs.length, Math.round(w.contractSec));
               rungs.forEach((pct, idx) => {
-                const stepMs = Math.max(1500, Math.round((totalHoldMs * weights[idx]) / weightSum));
+                const stepSec = Math.max(1, Math.round((holdSecInt45 * weights[idx]) / weightSum));
+                const stepMs = stepSec * 1000;
                 steps.push({
                   type: pct >= 75 ? 'contract' : 'soft',
                   level: pct / 100,
@@ -5780,8 +6007,11 @@
                 });
               });
               const midDown = pattern === 'elevator4' ? 50 : 40;
-              const downStepMs = w.brakeSec !== undefined ? (w.brakeSec * 1000) : Math.min(2200, Math.round((w.restSec * 1000) * 0.35));
-              const restMs = Math.max(2000, (w.restSec * 1000) - Math.min(downStepMs, (w.restSec * 1000) - 2000));
+              const restSecInt45 = Math.max(2, Math.round(w.restSec));
+              const downStepSec = w.brakeSec !== undefined ? Math.max(0, Math.round(w.brakeSec)) : Math.min(2, Math.max(1, Math.round(restSecInt45 * 0.35)));
+              const restSecClean = Math.max(2, restSecInt45 - Math.min(downStepSec, Math.max(0, restSecInt45 - 2)));
+              const downStepMs = downStepSec * 1000;
+              const restMs = restSecClean * 1000;
               if (downStepMs > 0) {
                 steps.push({
                   type: 'brake',
@@ -5814,7 +6044,7 @@
               const seq = deterministic
                 ? (pattern === 'random4' ? [50, 100, 25, 75] : [40, 80, 20, 100])
                 : pickRandomSequence(pool, stopsCount);
-              const stopMs = Math.max(2000, Math.round(totalHoldMs / stopsCount));
+              const stopMs = Math.max(2, Math.round(w.contractSec / stopsCount)) * 1000;
               let prevPct = 0;
 
               seq.forEach((pct, idx) => {
@@ -5846,10 +6076,16 @@
                 meta: meta
               });
             } else if (pattern === 'wave') {
-              const buildMs = Math.max(2000, Math.round(totalHoldMs * 0.35));
-              const peakMs = Math.max(2000, totalHoldMs - buildMs);
-              const releaseMs = Math.min(2500, Math.round((w.restSec * 1000) * 0.35));
-              const fullRestMs = Math.max(3000, (w.restSec * 1000) - releaseMs);
+              const waveHoldSec = Math.max(4, Math.round(w.contractSec));
+              const waveRestSec = Math.max(4, Math.round(w.restSec));
+              const buildSec = Math.max(2, Math.min(waveHoldSec - 2, Math.round(waveHoldSec * 0.35)));
+              const peakSec = Math.max(2, waveHoldSec - buildSec);
+              const releaseSec = Math.min(3, Math.max(2, Math.round(waveRestSec * 0.35)));
+              const fullRestSecW = Math.max(3, waveRestSec - releaseSec);
+              const buildMs = buildSec * 1000;
+              const peakMs = peakSec * 1000;
+              const releaseMs = releaseSec * 1000;
+              const fullRestMs = fullRestSecW * 1000;
               steps.push({
                 type: 'soft', level: 0.65, ramp: true,
                 coreBadge: t('pWaveUpBadge'),
@@ -5924,10 +6160,11 @@
             stealthCue: t('pRestStealthCue'),
             durationMs: 2000, meta: t('pTransMeta')
           });
-          const pMs = Math.round((w.pulseSec || 0.9) * 1000);
+          const pMs = Math.max(1, Math.round(w.pulseSec || 1)) * 1000;
           for (let p = 1; p <= w.pulses; p++) {
             steps.push({
               type: 'pulse', level: 1.0, ramp: false,
+              isPulseBlock: true, pulseIndex: p, pulseTotal: w.pulses,
               coreBadge: t('pPulseBadge'),
               label: t('pPulseLbl'), stealthLabel: t('pPulseBadge'),
               cue: t('pPulseCue'),
@@ -5936,6 +6173,7 @@
             });
             steps.push({
               type: 'rest', level: 0, ramp: false,
+              isPulseBlock: true, pulseIndex: p, pulseTotal: w.pulses,
               coreBadge: t('pRestBadge'),
               label: t('pRestLbl'), stealthLabel: t('pRestStealth'),
               cue: t('pPulseRestCue'),
@@ -5945,7 +6183,7 @@
           }
         }
 
-        if (steps.length > 0) {
+        if (steps.length > 0 && !w.isPureRelease) {
           const lastStep = steps[steps.length - 1];
           if (lastStep.type === 'rest' && lastStep.durationMs > 2000) {
             lastStep.durationMs = 2000;
@@ -5988,7 +6226,7 @@
          3. THEME & DYNAMIC 180x180 APPLE-TOUCH-ICON
          ========================================================= */
       function generateAppIcon(themeKey) {
-        const meta = THEME_META[themeKey] || THEME_META.sage;
+        const meta = THEME_META[themeKey] || THEME_META.obsidian;
         try {
           const canvas = document.createElement('canvas');
           canvas.width = 180;
@@ -6147,6 +6385,11 @@
           const loFreq = isWarm ? 392.00 : 415.30;
           playNote(startSec, hiFreq, 0.14, 0.46);
           playNote(startSec + 0.10, loFreq, 0.24, 0.48);
+        } else if (type === 'releaseInhale') {
+          playNote(startSec, 329.63, 0.26, 0.40);
+          playNote(startSec + 0.14, 392.00, 0.34, 0.42);
+        } else if (type === 'releaseHold') {
+          playNote(startSec, 392.00, 0.28, 0.34);
         } else if (type === 'rest') {
           playNote(startSec, isClear ? 440 : 392, 0.20, 0.46);
           playNote(startSec + 0.10, isClear ? 349.23 : 329.63, 0.28, 0.46);
@@ -6174,12 +6417,8 @@
         const totalSec = (totalMs / 1000) + 1.0; // +1s tail for completion chord
         const totalSamples = Math.ceil(totalSec * sr);
         const buf = new Float32Array(totalSamples);
-        const profile = appState.soundProfile || 'soft';
-
-        // When muted ('off'), return an all-zero silent WAV stream so iOS keeps the background audio clock alive
-        if (profile === 'off') {
-          return encodeWavBlobUrl(buf, sr);
-        }
+        // Always bake cues using 'soft' fallback when started muted so unmuting mid-session in the player works immediately
+        const profile = (appState.soundProfile && appState.soundProfile !== 'off') ? appState.soundProfile : 'soft';
 
         const ticksOn = appState.countdownTicks !== false;
         let accSec = 0;
@@ -6422,7 +6661,7 @@
         updateVaultStatusUI();
         renderPwaStatus();
 
-        document.title = discreet ? 'Focus Timer' : (lang === 'de' ? 'Manneskraft & Kontrolle' : 'Peak Vitality');
+        document.title = 'Vorn';
         document.getElementById('hdr-kicker').textContent = discreet ? t('kickerStealth') : t('kicker');
         document.getElementById('hdr-title').textContent = t('welcome');
         document.getElementById('hdr-sub').textContent = discreet ? t('subStealth') : t('sub');
@@ -6509,12 +6748,7 @@
           } else {
             lvlBanner.classList.add('hidden');
           }
-        } else if (appState.selectedMode === 'release') {
-          modeChip.textContent = lang === 'de' ? 'Lösen · Downtraining' : 'Release · Downtraining';
-          modeChip.className = 'program-kicker maintenance';
-          progWrap.classList.add('hidden');
-          lvlBanner.classList.add('hidden');
-          document.getElementById('dash-workout-sub').textContent = doneInLevel + '× · ~' + durText;
+
         } else {
           modeChip.textContent = t('customPhase');
           modeChip.className = 'program-kicker';
@@ -6540,6 +6774,15 @@
         const heroRingFg = document.getElementById('hero-ring-fg');
         if (heroRingFg) {
           heroRingFg.style.strokeDashoffset = (heroCirc * (1 - heroFrac)).toFixed(2);
+        }
+
+        const heroRelBtn = document.getElementById('btn-hero-release');
+        if (heroRelBtn) {
+          const releasedToday = (appState.releaseHistory && appState.releaseHistory[getTodayKey()]) || 0;
+          const showHeroRel = todayCount >= goal || releasedToday > 0;
+          heroRelBtn.classList.toggle('hidden', !showHeroRel);
+          heroRelBtn.classList.toggle('done', releasedToday > 0);
+          heroRelBtn.textContent = releasedToday > 0 ? t('heroRelDone') : t('heroRelPill');
         }
 
         // Continuity Tiles
@@ -6643,10 +6886,61 @@
       /* =========================================================
          6. SHEETS & SWIPE-DOWN GESTURE
          ========================================================= */
+      function updateFloatingPillUI() {
+        const pill = document.getElementById('floating-ctrl-pill');
+        if (!pill) return;
+        const anySheetOpen = document.querySelector('.sheet-backdrop.open') !== null;
+        const onbEl = document.getElementById('onboarding-overlay');
+        const onbOpen = onbEl && !onbEl.classList.contains('hidden');
+        const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden');
+        const completeOpen = playerOpen && !document.getElementById('player-complete-view').classList.contains('hidden');
+        const fakeListEl = document.getElementById('stealth-fake-list');
+        const fakeListOpen = stealthActive && fakeListEl && !fakeListEl.classList.contains('hidden');
+
+        pill.classList.toggle('hidden', anySheetOpen || onbOpen || completeOpen || fakeListOpen);
+        pill.classList.toggle('pos-stealth', stealthActive);
+        pill.classList.toggle('pos-player', !stealthActive && playerOpen);
+
+        const running = isWorkoutRunning() && !isPaused;
+        const paused = isWorkoutRunning() && isPaused;
+        const playBtn = document.getElementById('pill-btn-play');
+        if (playBtn) {
+          playBtn.textContent = running ? '❚❚' : '▶';
+          playBtn.classList.toggle('running', running);
+          playBtn.classList.toggle('paused', paused);
+        }
+      }
+
+      function stepViewPill(delta) {
+        if (!stealthActive) {
+          appState.stealthSkin = delta > 0
+            ? STEALTH_SKIN_ORDER[0]
+            : STEALTH_SKIN_ORDER[STEALTH_SKIN_ORDER.length - 1];
+          saveState();
+          enterStealthMode();
+          return;
+        }
+        const cur = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
+        const idx = STEALTH_SKIN_ORDER.indexOf(cur);
+        const nextIdx = idx + delta;
+        if (nextIdx < 0 || nextIdx >= STEALTH_SKIN_ORDER.length) {
+          exitStealthMode();
+        } else {
+          appState.stealthSkin = STEALTH_SKIN_ORDER[nextIdx];
+          saveState();
+          renderStealthSkinLayout();
+          updateStealthMetaThemeColor();
+          if (isWorkoutRunning() && !isPaused) {
+            syncWorkoutFromWallClock();
+          }
+        }
+      }
+
       function updateDockVisibility() {
         const anySheetOpen = document.querySelector('.sheet-backdrop.open') !== null;
         const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden') || !document.getElementById('stealth-overlay').classList.contains('hidden');
         document.getElementById('start-dock').classList.toggle('hidden', anySheetOpen || playerOpen);
+        updateFloatingPillUI();
       }
 
       function openSheet(id) {
@@ -6703,9 +6997,7 @@
 
       function renderLevelsSheet() {
         const lang = getLang();
-        document.getElementById('sheet-levels-title').textContent = appState.discreet
-          ? (lang === 'de' ? 'Programm wählen' : 'Select Program')
-          : (lang === 'de' ? 'Trainingsprogramme' : 'Training Programs');
+        document.getElementById('sheet-levels-title').textContent = lang === 'de' ? 'Trainingsprogramme' : 'Training Programs';
         const container = document.getElementById('panel-levels');
         container.innerHTML = '';
         const groups = [
@@ -6720,9 +7012,7 @@
         groups.forEach((group, gIdx) => {
           const heading = document.createElement('div');
           heading.className = 'level-group-title';
-          heading.textContent = appState.discreet
-            ? (lang === 'de' ? 'Stufe ' : 'Tier ') + (gIdx + 1)
-            : (lang === 'de' ? group : groupEn[gIdx]);
+          heading.textContent = lang === 'de' ? group : groupEn[gIdx];
           container.appendChild(heading);
 
           LEVELS.filter((l) => l.group === group).forEach((lvl) => {
@@ -6737,8 +7027,8 @@
             btn.className = 'level-item' + (isSelected ? ' selected' : '') + (isLocked ? ' locked' : '');
             btn.innerHTML =
               '<div style="flex:1;min-width:0;">' +
-              '<div class="level-name">' + (isLocked ? '🔒 ' : '') + (appState.discreet ? 'Focus Program ' + lvl.id : getLevelTitle(lvl)) + '</div>' +
-              '<div class="level-desc">' + (isLocked ? t('lockedHint') : (appState.discreet ? 'Breathing & Interval Rhythm' : getLevelTagline(lvl))) + '</div>' +
+              '<div class="level-name">' + (isLocked ? '🔒 ' : '') + getLevelTitle(lvl) + '</div>' +
+              '<div class="level-desc">' + (isLocked ? t('lockedHint') : getLevelTagline(lvl)) + '</div>' +
               (isLocked ? '<span class="trial-badge">' + t('trialTag') + '</span>' : '<div class="level-stars">' + starStr + '</div>') +
               '</div>' +
               '<div class="level-right-meta">' +
@@ -6753,6 +7043,7 @@
                 return;
               }
               activeTrialLevelId = null;
+        activeReleaseSession = false;
               appState.selectedMode = 'level';
               appState.selectedLevelId = lvl.id;
               saveState();
@@ -6762,6 +7053,16 @@
             container.appendChild(btn);
           });
         });
+
+        const relBtn = document.createElement('button');
+        relBtn.className = 'btn-secondary-full';
+        relBtn.style.marginTop = '12px';
+        relBtn.textContent = t('releaseStartBtn');
+        relBtn.addEventListener('click', () => {
+          closeSheet('sheet-levels');
+          startReleaseSession();
+        });
+        container.appendChild(relBtn);
       }
 
       function renderCustomBuilder() {
@@ -6808,7 +7109,7 @@
         const inpTeams = document.getElementById('inp-stealth-teams-name');
         if (inpWa) inpWa.value = appState.stealthWaName || '';
         if (inpTeams) inpTeams.value = appState.stealthTeamsName || '';
-        const curSkin = appState.stealthSkin || 'chart';
+        const curSkin = appState.stealthSkin || 'teams';
         document.querySelectorAll('#stealth-skin-group .pill-opt').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.skin === curSkin);
         });
@@ -6816,8 +7117,8 @@
         if (legEl) {
           const isDe = getLang() === 'de';
           const swipeHint = isDe
-            ? ' <strong>Standardansicht:</strong> Nach rechts wischen (zurück in Stealth: nach links). <strong>Nächster Skin:</strong> Nach links wischen. <strong>Start/Pause:</strong> ▶ oben rechts (gedrückt halten = Abbruch).'
-            : ' <strong>Standard view:</strong> Swipe right (back to Stealth: swipe left). <strong>Next skin:</strong> Swipe left. <strong>Start/Pause:</strong> ▶ top-right (hold to reset).';
+            ? ' <strong>Steuer-Pille unten (‹ ▶ ›):</strong> Wechselt jederzeit zwischen <em>Standard ↔ Teams ↔ WhatsApp ↔ Instagram ↔ Artikel ↔ Chart</em> (<em>‹</em> gedrückt halten = sofort Standard). <strong>Wischen:</strong> Nach rechts = Standard, nach links = Stealth.'
+            : ' <strong>Floating Pill (‹ ▶ ›):</strong> Always visible to switch <em>Standard ↔ Teams ↔ Messenger ↔ Feed ↔ Reader ↔ Chart</em> (hold <em>‹</em> = instant Standard). <strong>Swipe:</strong> Right = Standard, Left = Stealth.';
           const legends = {
             messenger: (isDe
               ? '<strong>Start/Pause:</strong> Tippe auf das <em>Mikrofon</em> unten rechts oder den Play-Button der Sprachnachricht. <strong>Chiffre:</strong> Balken der Sprachnachricht = Spannung (0–100 %), Zeit = Countdown.'
@@ -6858,7 +7159,7 @@
         if (carbonBtn) carbonBtn.classList.toggle('locked-theme', !carbonOpen);
         if (carbonLbl) carbonLbl.textContent = carbonOpen ? t('carbonUnlocked') : t('carbonLocked');
         const helpBtnSpan = document.querySelector('#btn-open-help span');
-        if (helpBtnSpan) helpBtnSpan.textContent = appState.discreet ? t('helpBtnStealth') : t('helpBtnLbl');
+        if (helpBtnSpan) helpBtnSpan.textContent = t('helpBtnLbl');
         const verEl = document.getElementById('app-version-footer');
         if (verEl) verEl.textContent = 'Vorn v' + APP_VERSION + ' · Offline PWA';
       }
@@ -6980,6 +7281,15 @@
           } else {
             adviceTxt.textContent = t('fbHard1x');
           }
+          const offerBox = document.getElementById('release-offer-box');
+          if (offerBox) {
+            document.getElementById('release-offer-title').textContent = t('relOfferHardTitle');
+            document.getElementById('release-offer-sub').textContent = t('relOfferSub');
+            document.getElementById('btn-offer-start-release').textContent = t('relOfferTimerBtn');
+            document.getElementById('btn-offer-log-release').textContent = t('relOfferNoTimerBtn');
+            document.getElementById('btn-offer-log-release').disabled = false;
+            offerBox.classList.remove('hidden');
+          }
         }
         saveState();
         updateDashboard();
@@ -6990,6 +7300,7 @@
       function openOnboarding() {
         document.getElementById('onboarding-overlay').classList.remove('hidden');
         document.getElementById('start-dock').classList.add('hidden');
+        updateFloatingPillUI();
       }
       function closeOnboarding() {
         document.getElementById('onboarding-overlay').classList.add('hidden');
@@ -7073,13 +7384,6 @@
 
         const w = getActiveWorkout();
         const durUnit = getLang() === 'de' ? ' Min.' : ' min';
-        if (appState.discreet) {
-          document.getElementById('stat-active-spec').innerHTML = t('statSpecStealth', {
-            id: w.id === 'custom' ? t('tabCustom') : w.id,
-            dur: formatMinutes(estimateDurationSec(w)) + durUnit
-          });
-          return;
-        }
         document.getElementById('stat-active-spec').innerHTML = t('statSpecFull', {
           title: w.title,
           d: w.downSec || 0,
@@ -7181,6 +7485,10 @@
          locked), with seamless Date.now() fallback when muted/off.
          ========================================================= */
       const RING_CIRCUMFERENCE = 2 * Math.PI * 102;
+      const PULSE_DIAL_CX = 116;
+      const PULSE_DIAL_CY = 116;
+      const PULSE_DIAL_R = 102;
+      let pulseBlockInfo = null;
       let wakeLock = null;
       let playerSteps = [];
       let currentStepIdx = 0;
@@ -7209,11 +7517,124 @@
         } catch (e) {}
       }
 
+      function buildPulseDial() {
+        const segContainer = document.getElementById('pulse-dial-segments');
+        const dialGroup = document.getElementById('pulse-dial-group');
+        pulseBlockInfo = null;
+        if (segContainer) segContainer.innerHTML = '';
+        if (dialGroup) dialGroup.classList.add('hidden');
+
+        let accMs = 0;
+        let startMs = -1;
+        let totalMs = 0;
+        const segments = [];
+
+        for (let i = 0; i < playerSteps.length; i++) {
+          const st = playerSteps[i];
+          if (st.isPulseBlock) {
+            if (startMs < 0) startMs = accMs;
+            segments.push({
+              stepIdx: i,
+              type: st.type,
+              relStartMs: accMs - startMs,
+              durationMs: st.durationMs
+            });
+            totalMs += st.durationMs;
+          }
+          accMs += st.durationMs;
+        }
+
+        if (!segments.length || totalMs <= 0 || !segContainer) return;
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const pulseCount = Math.max(1, Math.round(segments.length / 2));
+        const baseHalfGapRad = (pulseCount >= 14 ? 1.5 : 2.2) / PULSE_DIAL_R;
+        const segEls = {};
+
+        segments.forEach((seg) => {
+          const aStart = (seg.relStartMs / totalMs) * Math.PI * 2;
+          const aEnd = ((seg.relStartMs + seg.durationMs) / totalMs) * Math.PI * 2;
+          const span = Math.max(0.01, aEnd - aStart);
+          const pad = Math.min(span * 0.18, baseHalfGapRad);
+          const a0 = aStart + pad;
+          const a1 = Math.max(a0 + 0.008, aEnd - pad);
+          const x0 = PULSE_DIAL_CX + PULSE_DIAL_R * Math.cos(a0);
+          const y0 = PULSE_DIAL_CY + PULSE_DIAL_R * Math.sin(a0);
+          const x1 = PULSE_DIAL_CX + PULSE_DIAL_R * Math.cos(a1);
+          const y1 = PULSE_DIAL_CY + PULSE_DIAL_R * Math.sin(a1);
+          const largeArc = (a1 - a0) > Math.PI ? 1 : 0;
+
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute(
+            'd',
+            'M ' + x0.toFixed(2) + ' ' + y0.toFixed(2) +
+            ' A ' + PULSE_DIAL_R + ' ' + PULSE_DIAL_R + ' 0 ' + largeArc + ' 1 ' +
+            x1.toFixed(2) + ' ' + y1.toFixed(2)
+          );
+          const isSqueeze = seg.type === 'pulse';
+          path.setAttribute('stroke', isSqueeze ? 'var(--phase-pulse)' : 'var(--phase-rest)');
+          path.setAttribute('stroke-width', isSqueeze ? '12' : '5.5');
+          path.setAttribute('class', 'pulse-seg is-upcoming');
+          segContainer.appendChild(path);
+          segEls[seg.stepIdx] = { el: path, isSqueeze: isSqueeze };
+        });
+
+        pulseBlockInfo = {
+          startMs: startMs,
+          totalMs: totalMs,
+          segments: segments,
+          segEls: segEls
+        };
+        updatePulseDialDot(startMs, 'pulse');
+      }
+
+      function updatePulseDialStates(activeStepIdx) {
+        if (!pulseBlockInfo) return;
+        pulseBlockInfo.segments.forEach((seg) => {
+          const entry = pulseBlockInfo.segEls[seg.stepIdx];
+          if (!entry) return;
+          const el = entry.el;
+          if (seg.stepIdx < activeStepIdx) {
+            el.setAttribute('class', 'pulse-seg is-done');
+            el.style.filter = '';
+          } else if (seg.stepIdx === activeStepIdx) {
+            el.setAttribute('class', 'pulse-seg is-active');
+            el.style.filter = entry.isSqueeze
+              ? 'drop-shadow(0 0 6px var(--phase-pulse))'
+              : 'drop-shadow(0 0 4px var(--phase-rest))';
+          } else {
+            el.setAttribute('class', 'pulse-seg is-upcoming');
+            el.style.filter = '';
+          }
+        });
+      }
+
+      function updatePulseDialDot(elapsedTotalMs, stepType) {
+        if (!pulseBlockInfo) return;
+        const frac = Math.max(0, Math.min(1, (elapsedTotalMs - pulseBlockInfo.startMs) / Math.max(1, pulseBlockInfo.totalMs)));
+        const theta = frac * Math.PI * 2;
+        const cx = (PULSE_DIAL_CX + PULSE_DIAL_R * Math.cos(theta)).toFixed(2);
+        const cy = (PULSE_DIAL_CY + PULSE_DIAL_R * Math.sin(theta)).toFixed(2);
+        const color = stepType === 'pulse' ? 'var(--phase-pulse)' : 'var(--phase-rest)';
+        const halo = document.getElementById('pulse-dial-halo');
+        const dot = document.getElementById('pulse-dial-dot');
+        if (halo) {
+          halo.setAttribute('cx', cx);
+          halo.setAttribute('cy', cy);
+          halo.setAttribute('fill', color);
+        }
+        if (dot) {
+          dot.setAttribute('cx', cx);
+          dot.setAttribute('cy', cy);
+          dot.setAttribute('stroke', color);
+        }
+      }
+
       function getPhaseColor(type) {
         if (type === 'soft' || type === 'brake') return 'var(--phase-soft)';
         if (type === 'contract') return 'var(--phase-contract)';
         if (type === 'pulsePrep') return 'var(--phase-pulse)';
-        if (type === 'rest' || type === 'setRest') return 'var(--phase-rest)';
+        if (type === 'rest' || type === 'setRest' || type === 'releaseInhale' || type === 'releaseHold') return 'var(--phase-rest)';
         if (type === 'pulse') return 'var(--phase-pulse)';
         return 'var(--phase-prep)';
       }
@@ -7222,7 +7643,7 @@
         if (type === 'soft' || type === 'brake') return 'var(--phase-soft-bg)';
         if (type === 'contract') return 'var(--phase-contract-bg)';
         if (type === 'pulsePrep') return 'var(--phase-pulse-bg)';
-        if (type === 'rest' || type === 'setRest') return 'var(--phase-rest-bg)';
+        if (type === 'rest' || type === 'setRest' || type === 'releaseInhale' || type === 'releaseHold') return 'var(--phase-rest-bg)';
         if (type === 'pulse') return 'var(--phase-pulse-bg)';
         return 'var(--phase-prep-bg)';
       }
@@ -7233,7 +7654,7 @@
         const nextStep = playerSteps[currentStepIdx + 1];
         const color = getPhaseColor(step.type);
         const discreet = false;
-        const minimalStealth = discreet && !!appState.stealthMinimal;
+        const minimalStealth = false;
 
         const w = getActiveWorkout();
         const compactTitle = w.title.includes('–')
@@ -7256,8 +7677,30 @@
         const overlay = document.getElementById('player-overlay');
         if (overlay) overlay.style.setProperty('--ambient-tint', getAmbientBgColor(step.type));
 
+        const inPulseDial = !!(step.isPulseBlock && pulseBlockInfo);
+        const ringFgEl = document.getElementById('ring-fg');
+        const dialGroupEl = document.getElementById('pulse-dial-group');
+        if (ringFgEl) ringFgEl.classList.toggle('hidden', inPulseDial);
+        if (dialGroupEl) dialGroupEl.classList.toggle('hidden', !inPulseDial);
+
+        const timerEl = document.getElementById('phase-timer');
+        if (inPulseDial) {
+          updatePulseDialStates(currentStepIdx);
+          if (timerEl) {
+            timerEl.classList.add('pulse-counter');
+            timerEl.innerHTML =
+              '<span class="pulse-cur">' + step.pulseIndex + '</span>' +
+              '<span class="pulse-slash">/</span>' +
+              '<span class="pulse-tot">' + step.pulseTotal + '</span>';
+          }
+        } else if (timerEl) {
+          timerEl.classList.remove('pulse-counter');
+        }
+
         const core = document.getElementById('organic-core');
-        const coreClass = (step.type === 'setRest' || step.type === 'prep' || step.type === 'pulsePrep') ? 'rest' : (step.type === 'brake' ? 'soft' : step.type);
+        const coreClass = inPulseDial
+          ? (step.type === 'pulse' ? 'pulse' : 'pulse-rest')
+          : ((step.type === 'releaseInhale' || step.type === 'releaseHold') ? 'inhale' : ((step.type === 'setRest' || step.type === 'prep' || step.type === 'pulsePrep') ? 'rest' : (step.type === 'brake' ? 'soft' : step.type)));
         core.className = 'organic-core phase-' + coreClass;
         const sc1 = document.getElementById('sculp-ring-1');
         const sc2 = document.getElementById('sculp-ring-2');
@@ -7267,8 +7710,15 @@
         if (sc2) { sc2.style.transform = 'scale(' + scale2.toFixed(3) + ')'; sc2.setAttribute('stroke', color); }
 
         const nextEl = document.getElementById('player-next-up');
-        if (nextStep) {
-          const sec = (nextStep.durationMs / 1000).toFixed(nextStep.durationMs % 1000 === 0 ? 0 : 1);
+        if (inPulseDial) {
+          const remPulses = Math.max(0, (step.pulseTotal || 0) - (step.pulseIndex || 0));
+          if (remPulses > 0) {
+            nextEl.textContent = remPulses === 1 ? t('pulseRemOne') : t('pulseRemMany', { n: remPulses });
+          } else {
+            nextEl.textContent = t('lastPhase');
+          }
+        } else if (nextStep) {
+          const sec = String(Math.max(1, Math.round(nextStep.durationMs / 1000)));
           const nextLbl = discreet ? (nextStep.stealthLabel || nextStep.label) : nextStep.label;
           nextEl.textContent = t('nextUp', { lbl: nextLbl, s: sec });
         } else {
@@ -7326,11 +7776,14 @@
         const cur = playerSteps[currentStepIdx];
         const remainingStepMs = Math.max(0, cur.durationMs - stepElapsedMs);
         const remainingSec = Math.ceil(remainingStepMs / 1000);
-        const progress = Math.min(1, stepElapsedMs / cur.durationMs);
-        const offset = RING_CIRCUMFERENCE * progress;
-
-        document.getElementById('ring-fg').style.strokeDashoffset = offset.toFixed(2);
-        document.getElementById('phase-timer').textContent = remainingSec;
+        if (cur.isPulseBlock && pulseBlockInfo) {
+          updatePulseDialDot(elapsedTotalMs, cur.type);
+        } else {
+          const progress = Math.min(1, stepElapsedMs / cur.durationMs);
+          const offset = RING_CIRCUMFERENCE * progress;
+          document.getElementById('ring-fg').style.strokeDashoffset = offset.toFixed(2);
+          document.getElementById('phase-timer').textContent = remainingSec;
+        }
 
         const remainingTotalSec = Math.ceil(Math.max(0, totalWorkoutMs - elapsedTotalMs) / 1000);
         const overallPct = Math.min(100, (elapsedTotalMs / Math.max(1, totalWorkoutMs)) * 100);
@@ -7400,6 +7853,7 @@
         }
 
         buildStaticGraphPath();
+        buildPulseDial();
 
         document.getElementById('btn-player-pause').textContent = t('pause');
         document.getElementById('player-active-view').classList.remove('hidden');
@@ -7420,7 +7874,7 @@
         applyStepUI();
         updateGraphScroll(0, playerSteps[0], 0, getPhaseColor(playerSteps[0].type));
 
-        setupMediaSession(appState.discreet ? 'Fokus-Session' : w.title);
+        setupMediaSession('Vorn');
 
         if (rafId !== null) cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(tickPlayer);
@@ -7473,6 +7927,7 @@
             updateEdgeRails(st.type, getInterpolatedLevel(st, stepElapsedMs), !!st.ramp);
           }
         }
+        updateFloatingPillUI();
       }
 
       function skipCurrentStep() {
@@ -7513,7 +7968,14 @@
           clearMediaSession();
         }
 
-        recordCompletedSession();
+        const wasRelease = activeReleaseSession;
+        activeReleaseSession = false;
+
+        if (wasRelease) {
+          recordReleaseCompletion();
+        } else {
+          recordCompletedSession();
+        }
 
         const todayKey = getTodayKey();
         triggerVibrate([80, 60, 120]);
@@ -7524,19 +7986,50 @@
         document.getElementById('player-bottom-controls').classList.add('hidden');
         document.querySelectorAll('.fb-btn').forEach((b) => b.classList.remove('selected'));
         document.getElementById('fb-advice-box').classList.add('hidden');
+        document.getElementById('complete-feedback-card').classList.toggle('hidden', wasRelease);
         document.getElementById('player-complete-view').classList.remove('hidden');
-        document.getElementById('complete-sub').textContent =
-          t('doneSub', { done: appState.history[todayKey], goal: appState.dailyGoal });
+
+        const offerBox = document.getElementById('release-offer-box');
+        if (wasRelease) {
+          document.getElementById('complete-sub').textContent = t('relDoneSub');
+          if (offerBox) offerBox.classList.add('hidden');
+        } else {
+          const todayDone = appState.history[todayKey] || 0;
+          document.getElementById('complete-sub').textContent =
+            t('doneSub', { done: todayDone, goal: appState.dailyGoal });
+          const goalReached = todayDone >= (appState.dailyGoal || 1);
+          if (offerBox) {
+            if (goalReached) {
+              document.getElementById('release-offer-title').textContent = t('relOfferGoalTitle');
+              document.getElementById('release-offer-sub').textContent = t('relOfferSub');
+              document.getElementById('btn-offer-start-release').textContent = t('relOfferTimerBtn');
+              document.getElementById('btn-offer-log-release').textContent = t('relOfferNoTimerBtn');
+              document.getElementById('btn-offer-log-release').disabled = false;
+              offerBox.classList.remove('hidden');
+            } else {
+              offerBox.classList.add('hidden');
+            }
+          }
+        }
+
         const isSunday = new Date().getDay() === 0;
-        const showQuickBackup = isSunday || (appState.totalSessions > 0 && appState.totalSessions % 10 === 0);
+        const showQuickBackup = !wasRelease && (isSunday || (appState.totalSessions > 0 && appState.totalSessions % 10 === 0));
         document.getElementById('btn-complete-backup').classList.toggle('hidden', !showQuickBackup);
-        if (stealthActive) showStealthComplete();
+        if (stealthActive) showStealthComplete(wasRelease);
+        updateFloatingPillUI();
       }
 
       function stopWorkout() {
         workoutSessionActive = false;
         isPaused = false;
         playerSteps = [];
+        pulseBlockInfo = null;
+        const dgStop = document.getElementById('pulse-dial-group');
+        const rfStop = document.getElementById('ring-fg');
+        const ptStop = document.getElementById('phase-timer');
+        if (dgStop) dgStop.classList.add('hidden');
+        if (rfStop) rfStop.classList.remove('hidden');
+        if (ptStop) ptStop.classList.remove('pulse-counter');
         totalWorkoutMs = 0;
         currentStepIdx = 0;
         stepElapsedMs = 0;
@@ -7545,6 +8038,7 @@
         if (bgIntervalId !== null) { clearInterval(bgIntervalId); bgIntervalId = null; }
         useAudioClock = false;
         activeTrialLevelId = null;
+        activeReleaseSession = false;
         releaseWakeLock();
         hideEdgeRails();
         stopWorkoutAudioTrack();
@@ -7567,8 +8061,10 @@
           version: APP_VERSION,
           exportedAt: new Date().toISOString(),
           totalSessions: appState.totalSessions,
+          totalReleases: appState.totalReleases || 0,
           levelCompletions: appState.levelCompletions,
           history: appState.history,
+          releaseHistory: appState.releaseHistory || {},
           dailyGoal: appState.dailyGoal,
           selectedMode: appState.selectedMode,
           selectedLevelId: appState.selectedLevelId,
@@ -7579,8 +8075,10 @@
           effortStreak: appState.effortStreak,
           settings: {
             theme: appState.theme,
-            discreet: appState.discreet,
-            stealthMinimal: appState.stealthMinimal,
+            stealthSkin: appState.stealthSkin,
+            stealthOnLaunch: !!appState.stealthOnLaunch,
+            stealthWaName: appState.stealthWaName || '',
+            stealthTeamsName: appState.stealthTeamsName || '',
             soundProfile: appState.soundProfile,
             volume: appState.volume,
             countdownTicks: appState.countdownTicks,
@@ -7636,21 +8134,28 @@
             const data = JSON.parse(String(reader.result || ''));
             if (!data || typeof data.history !== 'object') throw new Error('Invalid');
             appState.totalSessions = Number(data.totalSessions) || 0;
+            appState.totalReleases = Number(data.totalReleases) || 0;
             appState.levelCompletions = data.levelCompletions || {};
             appState.history = data.history || {};
+            appState.releaseHistory = data.releaseHistory || {};
             if (data.dailyGoal) appState.dailyGoal = Number(data.dailyGoal);
-            if (data.selectedMode) appState.selectedMode = data.selectedMode;
+            if (data.selectedMode) appState.selectedMode = data.selectedMode === 'release' ? 'level' : data.selectedMode;
             if (data.selectedLevelId) appState.selectedLevelId = Number(data.selectedLevelId);
             if (data.unlockedLevelId) appState.unlockedLevelId = Number(data.unlockedLevelId);
             if (data.lang) appState.lang = data.lang;
-            if (data.customWorkout) appState.customWorkout = Object.assign({}, appState.customWorkout, data.customWorkout);
+            if (data.customWorkout) {
+              appState.customWorkout = Object.assign({}, appState.customWorkout, data.customWorkout);
+              appState.customWorkout.pulseSec = Math.max(1, Math.round(Number(appState.customWorkout.pulseSec) || 1));
+            }
             if (data.maintenanceIndex !== undefined) appState.maintenanceIndex = Number(data.maintenanceIndex) || 0;
             if (data.effortStreak) appState.effortStreak = data.effortStreak;
             if (data.settings && typeof data.settings === 'object') {
               const s = data.settings;
               if (s.theme) appState.theme = s.theme;
-              if (s.discreet !== undefined) appState.discreet = !!s.discreet;
-              if (s.stealthMinimal !== undefined) appState.stealthMinimal = !!s.stealthMinimal;
+              if (s.stealthSkin && STEALTH_SKIN_ORDER.includes(s.stealthSkin)) appState.stealthSkin = s.stealthSkin;
+              if (s.stealthOnLaunch !== undefined) appState.stealthOnLaunch = !!s.stealthOnLaunch;
+              if (typeof s.stealthWaName === 'string') appState.stealthWaName = s.stealthWaName;
+              if (typeof s.stealthTeamsName === 'string') appState.stealthTeamsName = s.stealthTeamsName;
               if (s.soundProfile) appState.soundProfile = s.soundProfile;
               if (s.volume !== undefined) appState.volume = Number(s.volume);
               if (s.countdownTicks !== undefined) appState.countdownTicks = !!s.countdownTicks;
@@ -7927,7 +8432,7 @@
         }
       }
 
-      const STEALTH_SKIN_ORDER = ['messenger', 'teams', 'chart', 'feed', 'reader'];
+      const STEALTH_SKIN_ORDER = ['teams', 'messenger', 'feed', 'reader', 'chart'];
 
       window.fallbackStealthImg = function (imgEl, seed) {
         if (!imgEl || imgEl.dataset.fbDone) return;
@@ -7962,7 +8467,7 @@
         const baseHeights = [7, 11, 15, 9, 17, 12, 19, 14, 10, 18, 13, 16, 8, 14, 17, 11, 15, 9, 12, 7];
         const bars = baseHeights.map((h) => '<span class="chat-wave-bar" data-base-h="' + h + '" style="height:' + Math.max(5, Math.round(h * 0.45)) + 'px;"></span>').join('');
         const senderLabel = prefix === 'wa'
-          ? ((isDe ? 'Sprachnachricht · ' : 'Voice message · ') + ((appState.stealthWaName || '').trim() || 'Alex M.'))
+          ? ((isDe ? 'Sprachnachricht · ' : 'Voice message · ') + escapeHtml((appState.stealthWaName || '').trim() || 'Alex M.'))
           : (isDe ? 'Audio-Notiz · Lukas Weber' : 'Audio clip · Daniel Brooks');
         const speedLabel = STEALTH_VOICE_SPEEDS[stealthVoiceSpeedIdx % STEALTH_VOICE_SPEEDS.length];
         return (
@@ -8024,7 +8529,7 @@
               '<div class="chat-bubble out wa-tail-out">Bin gerade noch an den letzten Folien, komme in ca. 20 Minuten los.<span class="wa-inline-meta">14:14 <span class="wa-check">✓✓</span></span></div>' +
               '<div class="chat-bubble in wa-tail-in">Alles klar, kein Stress. Sollen wir danach noch kurz einkaufen?<span class="wa-inline-meta">14:15</span></div>' +
               '<div class="chat-bubble out wa-tail-out">' +
-                '<div class="wa-quote"><div class="wa-quote-author">' + ((appState.stealthWaName || '').trim() || 'Alex M.') + '</div><div class="wa-quote-txt">Sollen wir danach noch kurz einkaufen?</div></div>' +
+                '<div class="wa-quote"><div class="wa-quote-author">' + escapeHtml((appState.stealthWaName || '').trim() || 'Alex M.') + '</div><div class="wa-quote-txt">Sollen wir danach noch kurz einkaufen?</div></div>' +
                 'Ja, passt perfekt. Brauchen wir noch Kaffeebohnen oder Hafermilch?<span class="wa-inline-meta">14:16 <span class="wa-check">✓✓</span></span>' +
               '</div>' +
               '<div class="chat-bubble in wa-tail-in">Kaffeebohnen wären super, der Rest ist noch da.<span class="wa-inline-meta">14:17</span></div>' +
@@ -8041,7 +8546,7 @@
               '<div class="chat-bubble out wa-tail-out">Wrapping up the last slides now, leaving in about 20 min.<span class="wa-inline-meta">2:14 PM <span class="wa-check">✓✓</span></span></div>' +
               '<div class="chat-bubble in wa-tail-in">Sounds good, no rush. Want to grab coffee on the way?<span class="wa-inline-meta">2:15 PM</span></div>' +
               '<div class="chat-bubble out wa-tail-out">' +
-                '<div class="wa-quote"><div class="wa-quote-author">' + ((appState.stealthWaName || '').trim() || 'Alex M.') + '</div><div class="wa-quote-txt">Want to grab coffee on the way?</div></div>' +
+                '<div class="wa-quote"><div class="wa-quote-author">' + escapeHtml((appState.stealthWaName || '').trim() || 'Alex M.') + '</div><div class="wa-quote-txt">Want to grab coffee on the way?</div></div>' +
                 'Sure thing — do we need anything else from the store?<span class="wa-inline-meta">2:16 PM <span class="wa-check">✓✓</span></span>' +
               '</div>' +
               '<div class="chat-bubble in wa-tail-in">Just coffee beans, we are good on everything else.<span class="wa-inline-meta">2:17 PM</span></div>' +
@@ -8085,7 +8590,7 @@
       }
 
       function renderStealthSkinLayout() {
-        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'messenger';
+        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
         const isDe = getLang() === 'de';
         const ov = document.getElementById('stealth-overlay');
         STEALTH_SKIN_ORDER.forEach((s) => {
@@ -8185,19 +8690,6 @@
         updateStealthIdleUI();
       }
 
-      function cycleStealthSkin(delta) {
-        const cur = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'messenger';
-        const idx = STEALTH_SKIN_ORDER.indexOf(cur);
-        const nextIdx = (idx + delta + STEALTH_SKIN_ORDER.length) % STEALTH_SKIN_ORDER.length;
-        appState.stealthSkin = STEALTH_SKIN_ORDER[nextIdx];
-        saveState();
-        renderStealthSkinLayout();
-        updateStealthMetaThemeColor();
-        if (isWorkoutRunning() && !isPaused) {
-          syncWorkoutFromWallClock();
-        }
-      }
-
       function updateStealthIdleUI() {
         const isDe = getLang() === 'de';
         const running = isWorkoutRunning() && !isPaused;
@@ -8268,6 +8760,7 @@
           document.getElementById('reader-rail-l').style.transform = 'translate3d(0, 100%, 0)';
           document.getElementById('reader-rail-r').style.transform = 'translate3d(0, 100%, 0)';
         }
+        updateFloatingPillUI();
       }
 
       function updateStealthMetaThemeColor() {
@@ -8279,7 +8772,7 @@
           return;
         }
         const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'messenger';
+        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
         const lightMap = { messenger: '#F6F6F6', teams: '#FFFFFF', chart: '#FFFFFF', feed: '#FFFFFF', reader: '#FFFFFF' };
         const darkMap = { messenger: '#1F2C34', teams: '#29292E', chart: '#0B0D10', feed: '#000000', reader: '#121212' };
         metaEl.setAttribute('content', (isDark ? darkMap : lightMap)[skin] || '#FFFFFF');
@@ -8291,20 +8784,21 @@
         const isDe = getLang() === 'de';
         const waName = (appState.stealthWaName || '').trim() || 'Alex M.';
         const teamsName = (appState.stealthTeamsName || '').trim() || (isDe ? 'Projekt-Sync' : 'Project Sync');
+        const curSkin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
         const rows = [
-          { skin: 'messenger', av: waName.slice(0, 2).toUpperCase(), bg: '#2B5876', name: waName, time: '14:18', msg: isDe ? 'Top, bringe ich mit. Bis gleich!' : 'Got it — see you shortly!' },
           { skin: 'teams', av: 'PS', bg: '#4F52B2', name: teamsName, time: '14:11', msg: isDe ? 'Sarah Klein: Super, ich habe die Agenda ergänzt.' : 'Hannah Meyer: Updated tomorrow’s agenda.' },
-          { skin: 'chart', av: 'ETF', bg: '#1E5C7B', name: 'VRN Global Core · XETRA', time: '14:05', msg: '140,00 € · +0,84 %' },
+          { skin: 'messenger', av: waName.slice(0, 2).toUpperCase(), bg: '#2B5876', name: waName, time: '14:18', msg: isDe ? 'Top, bringe ich mit. Bis gleich!' : 'Got it — see you shortly!' },
           { skin: 'feed', av: 'NA', bg: '#5D4037', name: 'nordic.architecture', time: '2h', msg: isDe ? 'Neuer Beitrag im Architektur-Feed' : 'New post in Architecture Feed' },
-          { skin: 'reader', av: 'J14', bg: '#2E7D6F', name: isDe ? 'Journal · Ausgabe 14' : 'Journal · Issue 14', time: '4 Min.', msg: isDe ? 'Stille Materialien in modernen Arbeitsräumen' : 'Quiet Materials in Modern Workspaces' }
+          { skin: 'reader', av: 'J14', bg: '#2E7D6F', name: isDe ? 'Journal · Ausgabe 14' : 'Journal · Issue 14', time: '4 Min.', msg: isDe ? 'Stille Materialien in modernen Arbeitsräumen' : 'Quiet Materials in Modern Workspaces' },
+          { skin: 'chart', av: 'ETF', bg: '#1E5C7B', name: 'VRN Global Core · XETRA', time: '14:05', msg: '140,00 € · +0,84 %' }
         ];
         listEl.innerHTML =
           '<div class="fake-list-search">' + (isDe ? '🔍 Suchen oder Chat wechseln…' : '🔍 Search or switch view…') + '</div>' +
           rows.map((r) =>
             '<div class="fake-list-row" data-pick-skin="' + r.skin + '">' +
-              '<div class="fake-list-av" style="background:' + r.bg + ';">' + r.av + '</div>' +
+              '<div class="fake-list-av" style="background:' + r.bg + ';">' + escapeHtml(r.av) + '</div>' +
               '<div class="fake-list-body">' +
-                '<div class="fake-list-top"><span class="fake-list-name">' + r.name + '</span><span class="fake-list-time">' + r.time + '</span></div>' +
+                '<div class="fake-list-top"><span class="fake-list-name">' + escapeHtml(r.name) + (r.skin === curSkin ? ' ✓' : '') + '</span><span class="fake-list-time">' + escapeHtml(r.time) + '</span></div>' +
                 '<div class="fake-list-msg">' + r.msg + '</div>' +
               '</div>' +
             '</div>'
@@ -8316,9 +8810,11 @@
             listEl.classList.add('hidden');
             renderStealthSkinLayout();
             updateStealthMetaThemeColor();
+            updateFloatingPillUI();
           });
         });
         listEl.classList.remove('hidden');
+        updateFloatingPillUI();
       }
 
       function enterStealthMode() {
@@ -8367,17 +8863,21 @@
       }
 
       function getStealthPhaseColor(type) {
-        if (type === 'pulse') return '#E86A42';
-        if (type === 'pulsePrep') return '#E86A42';
-        if (type === 'rest' || type === 'setRest' || type === 'prep') return '#5E839E';
+        if (type === 'pulse' || type === 'pulsePrep') return '#E86A42';
+        if (type === 'rest' || type === 'setRest' || type === 'prep' || type === 'releaseInhale' || type === 'releaseHold') return '#5E839E';
         return '#2FA67E';
       }
 
       function updateStealthLiveFrame(elapsedTotalMs, step, stepElapsed, remainingSec, overallPct) {
         if (!stealthActive) return;
-        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'messenger';
+        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
         const isDe = getLang() === 'de';
-        const lvl = getInterpolatedLevel(step, stepElapsed);
+        let lvl = getInterpolatedLevel(step, stepElapsed);
+        if (step.type === 'releaseInhale') {
+          lvl = Math.min(0.6, (stepElapsed / Math.max(1, step.durationMs)) * 0.6);
+        } else if (step.type === 'releaseHold') {
+          lvl = 0.6;
+        }
         const pctInt = Math.round(lvl * 100);
         const color = getStealthPhaseColor(step.type);
         const nextStep = playerSteps[currentStepIdx + 1];
@@ -8470,7 +8970,7 @@
         }
       }
 
-      function showStealthComplete() {
+      function showStealthComplete(wasRelease) {
         if (!stealthActive) return;
         const isDe = getLang() === 'de';
         updateStealthIdleUI();
@@ -8486,12 +8986,16 @@
         });
         const eb = document.getElementById('stealth-effort-bar');
         if (eb) {
-          document.getElementById('stealth-effort-lbl').textContent = isDe ? 'Gespeichert ✓' : 'Saved ✓';
-          document.getElementById('seff-easy').textContent = isDe ? 'Leicht' : 'Easy';
-          document.getElementById('seff-good').textContent = isDe ? 'Passt' : 'Good';
-          document.getElementById('seff-hard').textContent = isDe ? 'Intensiv' : 'Hard';
-          eb.querySelectorAll('.stealth-eff-btn').forEach((b) => b.classList.remove('selected'));
-          eb.classList.remove('hidden');
+          if (wasRelease) {
+            eb.classList.add('hidden');
+          } else {
+            document.getElementById('stealth-effort-lbl').textContent = isDe ? 'Gespeichert ✓' : 'Saved ✓';
+            document.getElementById('seff-easy').textContent = isDe ? 'Leicht' : 'Easy';
+            document.getElementById('seff-good').textContent = isDe ? 'Passt' : 'Good';
+            document.getElementById('seff-hard').textContent = isDe ? 'Intensiv' : 'Hard';
+            eb.querySelectorAll('.stealth-eff-btn').forEach((b) => b.classList.remove('selected'));
+            eb.classList.remove('hidden');
+          }
         }
       }
 
@@ -8577,6 +9081,9 @@
             if ((appState.levelCompletions[activeKey] || 0) > 0) {
               appState.levelCompletions[activeKey] -= 1;
             }
+            if (appState.selectedMode === 'maintenance') {
+              appState.maintenanceIndex = ((appState.maintenanceIndex || 0) - 1 + MAINTENANCE_ROTATION_IDS.length) % MAINTENANCE_ROTATION_IDS.length;
+            }
             saveState();
             updateDashboard();
           }
@@ -8647,7 +9154,7 @@
         });
 
         const switchLevelTab = (tabName) => {
-          ['levels', 'maintenance', 'release', 'custom'].forEach((t) => {
+          ['levels', 'maintenance', 'custom'].forEach((t) => {
             document.getElementById('tab-' + t).classList.toggle('active', t === tabName);
             document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
           });
@@ -8656,15 +9163,25 @@
         };
         document.getElementById('tab-levels').addEventListener('click', () => switchLevelTab('levels'));
         document.getElementById('tab-maintenance').addEventListener('click', () => switchLevelTab('maintenance'));
-        document.getElementById('tab-release').addEventListener('click', () => switchLevelTab('release'));
         document.getElementById('tab-custom').addEventListener('click', () => switchLevelTab('custom'));
 
-        document.getElementById('btn-start-release').addEventListener('click', () => {
-          appState.selectedMode = 'release';
-          saveState();
-          updateDashboard();
-          closeSheet('sheet-levels');
-          startWorkout();
+        document.getElementById('btn-hero-release').addEventListener('click', () => {
+          startReleaseSession();
+        });
+
+        document.getElementById('btn-offer-start-release').addEventListener('click', () => {
+          startReleaseSession();
+        });
+
+        document.getElementById('btn-offer-log-release').addEventListener('click', () => {
+          recordReleaseCompletion();
+          const btn = document.getElementById('btn-offer-log-release');
+          btn.textContent = t('relLoggedBadge');
+          btn.disabled = true;
+          setTimeout(() => {
+            const offerBox = document.getElementById('release-offer-box');
+            if (offerBox) offerBox.classList.add('hidden');
+          }, 950);
         });
 
         document.getElementById('chk-maintenance-mode').addEventListener('change', (e) => {
@@ -8821,50 +9338,90 @@
           });
         });
 
-        document.getElementById('btn-stealth-exit').addEventListener('click', (e) => {
+        const toggleFakeList = (e) => {
           e.stopPropagation();
           const fl = document.getElementById('stealth-fake-list');
           if (fl && !fl.classList.contains('hidden')) {
             fl.classList.add('hidden');
+            updateFloatingPillUI();
           } else {
             openStealthFakeList();
           }
-        });
+        };
+        document.getElementById('btn-stealth-exit').addEventListener('click', toggleFakeList);
+        document.getElementById('btn-stealth-right-2').addEventListener('click', toggleFakeList);
 
-        // Unified Top-Right Master Play/Pause (Tap) + Long-Press Reset (Hold 700ms) across ALL 5 skins
-        (function initMasterPlayButton() {
-          const btn = document.getElementById('btn-stealth-master-play');
-          if (!btn) return;
-          let holdTimer = null;
+        function bindTapAndHold(el, holdMs, onTap, onHold) {
+          if (!el) return;
+          let timer = null;
           let didHold = false;
-          const startHold = () => {
+          let lastTouchEnd = 0;
+          const startHold = (isTouch) => {
+            if (!isTouch && Date.now() - lastTouchEnd < 650) return;
             didHold = false;
-            holdTimer = setTimeout(() => {
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(() => {
+              timer = null;
               didHold = true;
-              if (isWorkoutRunning()) {
-                stopWorkout();
-                initStealthChartBaseline();
-                updateStealthIdleUI();
-              }
-            }, 700);
+              onHold();
+            }, holdMs);
           };
-          const cancelHold = () => {
-            if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+          const endHold = (isTouch) => {
+            if (isTouch) lastTouchEnd = Date.now();
+            if (timer) { clearTimeout(timer); timer = null; }
           };
-          btn.addEventListener('touchstart', startHold, { passive: true });
-          btn.addEventListener('touchend', cancelHold);
-          btn.addEventListener('touchcancel', cancelHold);
-          btn.addEventListener('mousedown', startHold);
-          btn.addEventListener('mouseup', cancelHold);
-          btn.addEventListener('mouseleave', cancelHold);
-          btn.addEventListener('click', (e) => {
+          el.addEventListener('touchstart', () => startHold(true), { passive: true });
+          el.addEventListener('touchend', () => endHold(true));
+          el.addEventListener('touchcancel', () => endHold(true));
+          el.addEventListener('mousedown', () => startHold(false));
+          el.addEventListener('mouseup', () => endHold(false));
+          el.addEventListener('mouseleave', () => endHold(false));
+          el.addEventListener('click', (e) => {
             e.stopPropagation();
             if (didHold) { didHold = false; return; }
+            onTap(e);
+          });
+        }
+
+        // v36/v37: Omnipresent Floating Control Pill (‹ ▶ ›)
+        bindTapAndHold(
+          document.getElementById('pill-btn-prev'),
+          450,
+          () => stepViewPill(-1),
+          () => { if (stealthActive) exitStealthMode(); }
+        );
+        const pillPlayBtn = document.getElementById('pill-btn-play');
+        if (pillPlayBtn) {
+          pillPlayBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleStealthWorkout();
+          });
+        }
+        const pillNextBtn = document.getElementById('pill-btn-next');
+        if (pillNextBtn) {
+          pillNextBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            stepViewPill(1);
+          });
+        }
+
+        // Unified Top-Right Master Play/Pause (Tap) + Long-Press Reset (Hold 700ms) across ALL 5 skins
+        bindTapAndHold(
+          document.getElementById('btn-stealth-master-play'),
+          700,
+          () => {
             const eb = document.getElementById('stealth-effort-bar');
             if (eb) eb.classList.add('hidden');
             toggleStealthWorkout();
-          });
-        })();
+          },
+          () => {
+            if (isWorkoutRunning()) {
+              stopWorkout();
+              initStealthChartBaseline();
+              updateStealthIdleUI();
+            }
+          }
+        );
 
         document.querySelectorAll('[data-stealth-effort]').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -8878,13 +9435,18 @@
           });
         });
 
+        let stealthNameSaveTimer = null;
+        const scheduleStealthNameSave = () => {
+          if (stealthNameSaveTimer) clearTimeout(stealthNameSaveTimer);
+          stealthNameSaveTimer = setTimeout(() => saveState(), 300);
+        };
         document.getElementById('inp-stealth-wa-name').addEventListener('input', (e) => {
           appState.stealthWaName = e.target.value;
-          saveState();
+          scheduleStealthNameSave();
         });
         document.getElementById('inp-stealth-teams-name').addEventListener('input', (e) => {
           appState.stealthTeamsName = e.target.value;
-          saveState();
+          scheduleStealthNameSave();
         });
 
         document.getElementById('btn-export-ics').addEventListener('click', () => {
@@ -8969,19 +9531,13 @@
             lastTap = now;
           });
         });
-        document.querySelectorAll('#feed-chips .feed-chip').forEach((chip) => {
-          chip.addEventListener('click', () => {
-            document.querySelectorAll('#feed-chips .feed-chip').forEach((c) => c.classList.remove('active'));
-            chip.classList.add('active');
-          });
-        });
 
         document.getElementById('btn-reader-toggle').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-reader-bm').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-chat-toggle').addEventListener('click', toggleStealthWorkout);
 
         // Unified Horizontal Swipe Navigation:
-        // - In Stealth: Swipe Right -> Standard View | Swipe Left -> Next Stealth Skin
+        // - In Stealth: Swipe Right -> Standard View
         // - In Standard View (Player or Dashboard): Swipe Left -> Stealth Mode
         (function initStealthSwipe() {
           const ov = document.getElementById('stealth-overlay');
@@ -8997,12 +9553,8 @@
               if (ignore || !e.changedTouches || !e.changedTouches.length) return;
               const dx = e.changedTouches[0].clientX - sx;
               const dy = e.changedTouches[0].clientY - sy;
-              if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.35) {
-                if (dx > 0) {
-                  exitStealthMode();
-                } else {
-                  cycleStealthSkin(1);
-                }
+              if (dx > 58 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+                exitStealthMode();
               }
             }, { passive: true });
           }
@@ -9088,8 +9640,16 @@
             msg.classList.remove('hidden');
           } else {
             appState.totalSessions = 0;
+            appState.totalReleases = 0;
             appState.levelCompletions = {};
             appState.history = {};
+            appState.releaseHistory = {};
+            appState.effortStreak = { type: null, count: 0 };
+            appState.maintenanceIndex = 0;
+            appState.unlockedLevelId = 4;
+            appState.selectedLevelId = 4;
+            appState.selectedMode = 'level';
+            appState.lastBackupSessionCount = 0;
             saveState();
             updateDashboard();
             resetStep = false;
