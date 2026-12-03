@@ -887,11 +887,54 @@
       width: 100%;
       background-color: var(--phase-rest-bg);
       border: 1px solid rgba(74, 144, 184, 0.28);
-      border-radius: 16px;
-      padding: 12px 13px;
-      margin-bottom: 14px;
+      border-radius: 15px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
       text-align: left;
     }
+    .complete-backup-link {
+      display: inline-block;
+      margin-top: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .onb-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .onb-lang-pill {
+      display: inline-flex;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .onb-lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .onb-lang-btn.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .chat-input-fake { cursor: pointer; }
     .release-offer-title {
       font-size: 13px;
       font-weight: 800;
@@ -2285,7 +2328,7 @@
 
     .chat-skin.theme-teams { background-color: #F5F5F5; color: #242424; }
 
-    .chat-messages { flex: 1; padding: 12px 12px 62px; display: flex; flex-direction: column; gap: 8px; }
+    .chat-messages { flex: 1; padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 8px; }
 
     /* v41: Live Incoming Stealth Chat Messages (Variante B) */
     .chat-live-feed {
@@ -2307,6 +2350,200 @@
       font-weight: 850;
       color: inherit;
       letter-spacing: -0.01em;
+    }
+
+    /* v44: Early Pre-Announcement & Active State on Live Chat Bubbles */
+    .chat-bubble.chat-state-upcoming,
+    .teams-row.chat-state-upcoming .teams-bubble {
+      opacity: 0.78;
+      border-left: 2.5px dashed rgba(128, 138, 148, 0.55);
+      transition: opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .chat-bubble.chat-state-active,
+    .teams-row.chat-state-active .teams-bubble {
+      opacity: 1;
+      border-left: 3px solid var(--chat-phase-color, #2FA67E);
+      transition: opacity 0.18s ease, border-color 0.18s ease;
+    }
+
+    .chat-bubble.chat-state-past,
+    .teams-row.chat-state-past .teams-bubble {
+      opacity: 1;
+      border-left-width: 0;
+    }
+
+    .chat-cue-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1.5px 6.5px;
+      border-radius: 999px;
+      margin-right: 6px;
+      vertical-align: 1px;
+      background-color: rgba(128, 138, 148, 0.16);
+      color: #54656F;
+      transition: background-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+
+    .chat-state-active .chat-cue-tag {
+      background-color: rgba(47, 166, 126, 0.16);
+      color: var(--chat-phase-color, #1E7E5B);
+    }
+
+    .chat-state-past .chat-cue-tag {
+      display: none;
+    }
+
+    .chat-cue-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background-color: currentColor;
+      display: none;
+    }
+
+    .chat-state-active .chat-cue-dot {
+      display: inline-block;
+    }
+
+    /* v44: Dashboard Quick-Action Chips, Overtraining Hint, Toast & Reminder Inputs */
+    .quick-chips-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-chip-btn {
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+      font-weight: 750;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .quick-chip-btn:active { transform: scale(0.96); }
+
+    .quick-chip-btn.is-release {
+      background-color: var(--phase-rest-bg);
+      border-color: rgba(74, 144, 184, 0.28);
+      color: var(--phase-rest);
+    }
+
+    .quick-chip-btn.is-release.done {
+      opacity: 0.85;
+      border-color: transparent;
+    }
+
+    .overtrain-note {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background-color: var(--phase-rest-bg);
+      color: var(--phase-rest);
+      font-size: 12px;
+      font-weight: 650;
+      line-height: 1.38;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .overtrain-btn {
+      border: none;
+      background-color: var(--phase-rest);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 750;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .reminder-times-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .reminder-time-inp {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      text-align: center;
+    }
+
+    .stat-balance-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background-color: var(--phase-rest-bg);
+      border: 1px solid rgba(74, 144, 184, 0.22);
+      border-radius: 14px;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--phase-rest);
+    }
+
+    .fb-btn.locked-out {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    .app-toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 220;
+      max-width: min(420px, calc(100vw - 28px));
+      padding: 11px 16px;
+      border-radius: 14px;
+      background-color: var(--surface);
+      border: 1px solid var(--primary);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .app-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .app-toast.is-err {
+      border-color: var(--phase-pulse);
+      color: var(--phase-pulse);
     }
 
     .chat-pulse-live-row {
@@ -3115,92 +3352,7 @@
 
 
 
-    /* v36: Omnipresent Floating Control Pill (‹ ▶ ›) */
-    .floating-ctrl-pill {
-      position: fixed;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: calc(86px + env(safe-area-inset-bottom));
-      z-index: 128;
-      height: 36px;
-      padding: 0 5px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 2px;
-      background-color: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      color: var(--text-main);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
-      opacity: 0.88;
-      transition: bottom 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
-      user-select: none;
-    }
-
-    .floating-ctrl-pill:active {
-      opacity: 1;
-    }
-
-    .floating-ctrl-pill.pos-player {
-      bottom: calc(114px + env(safe-area-inset-bottom));
-    }
-
-    .floating-ctrl-pill.pos-stealth {
-      bottom: calc(64px + env(safe-area-inset-bottom));
-      background-color: rgba(255, 255, 255, 0.84);
-      border-color: rgba(0, 0, 0, 0.10);
-      color: #111315;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
-    }
-
-    .floating-pill-btn {
-      width: 30px;
-      height: 28px;
-      border: none;
-      border-radius: 999px;
-      background: transparent;
-      color: inherit;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      font-weight: 850;
-      cursor: pointer;
-      padding: 0;
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
-    }
-
-    .floating-pill-btn:active {
-      transform: scale(0.90);
-      background-color: rgba(128, 128, 128, 0.16);
-    }
-
-    .floating-pill-btn.play-center {
-      width: 34px;
-      background-color: rgba(128, 128, 128, 0.12);
-    }
-
-    .floating-pill-btn.play-center.running {
-      background-color: rgba(0, 168, 68, 0.16);
-      color: #00A844;
-    }
-
-    .floating-pill-btn.play-center.paused {
-      background-color: rgba(232, 106, 66, 0.18);
-      color: #E86A42;
-    }
-
-    .floating-pill-sep {
-      width: 1px;
-      height: 14px;
-      background-color: currentColor;
-      opacity: 0.14;
-      pointer-events: none;
-    }
-
-    /* Consolidated Automatic iOS Dark Mode for Stealth Skins & Floating Pill */
+    /* Consolidated Automatic iOS Dark Mode for Stealth Skins */
     @media (prefers-color-scheme: dark) {
       #stealth-overlay {
         --mkt-grid: rgba(255, 255, 255, 0.07);
@@ -3372,12 +3524,6 @@
       }
     
 
-      .floating-ctrl-pill.pos-stealth {
-        background-color: rgba(28, 34, 42, 0.82);
-        border-color: rgba(255, 255, 255, 0.12);
-        color: #E9EDEF;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.36);
-      }
       .chat-typing-bubble {
         background-color: #1F2C34;
         box-shadow: none;
@@ -3397,11 +3543,20 @@
         background-color: rgba(94, 131, 158, 0.24);
         color: #8FB8D6;
       }
+      .chat-cue-tag {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #B0BEC5;
+      }
+      .chat-state-active .chat-cue-tag {
+        background-color: rgba(47, 166, 126, 0.22);
+        color: #5ED6AC;
+      }
     
     }
   </style>
 </head>
 <body data-theme="obsidian">
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
   <!-- Peripheral Side-Rail Light Elevator (Option 1) -->
   <div id="edge-rails" aria-hidden="true">
     <div class="edge-bottom-rest"></div>
@@ -3467,7 +3622,7 @@
     <!-- v13: Version Update / Restore Prompt Banner -->
     <div class="nudge-banner hidden" id="update-restore-banner">
       <div>
-        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v41</strong>
+        <strong id="update-restore-title" data-i18n="updateTitle">Updated to v45</strong>
         <span id="update-restore-text" data-i18n="updateBody">Your settings were preserved. Would you like to load a backup from Files?</span>
       </div>
       <div class="nudge-actions">
@@ -3520,14 +3675,15 @@
       </div>
       <div class="hero-goal-row">
         <button class="link-btn" id="btn-open-goal" style="min-height:30px;padding:2px 0;">Edit Goal ›</button>
-        <div style="display:inline-flex;align-items:center;gap:6px;">
-          <button class="hero-release-pill hidden" id="btn-hero-release">🌿 2 Min. Lösen</button>
-          <button class="quick-log-btn" id="btn-quick-log" title="Quick log session">+1 Session</button>
-        </div>
+        <button class="quick-log-btn" id="btn-quick-log" title="Quick log session">+1 Session</button>
+      </div>
+      <div class="overtrain-note hidden" id="overtrain-note">
+        <span id="overtrain-text">High tension today — 2-min contrast release recommended.</span>
+        <button class="overtrain-btn" id="btn-overtrain-release">🌿 Start</button>
       </div>
     </section>
 
-    <!-- Card 2: Active Workout (v19 Streamlined) -->
+    <!-- Card 2: Active Workout (v44 with 1-Tap Quick-Action Chips) -->
     <section class="card">
       <div class="program-head-clean">
         <span class="program-kicker" id="dash-mode-chip">Level 4/10</span>
@@ -3551,6 +3707,11 @@
       <div class="program-meta-clean">
         <div class="workout-sub tabular" id="dash-workout-sub">0/10 · ~2:00 min</div>
         <button class="details-link-clean" id="btn-workout-info">Details ›</button>
+      </div>
+
+      <div class="quick-chips-row">
+        <button class="quick-chip-btn" id="btn-quick-random">⚡ Zufall (Stufe 7)</button>
+        <button class="quick-chip-btn is-release" id="btn-hero-release">🌿 2 Min. Lösen</button>
       </div>
     </section>
 
@@ -3741,7 +3902,8 @@
             <span data-i18n="custEstDur">Estimated Duration</span>
             <span class="tabular" id="custom-duration">~2:10 min</span>
           </div>
-          <button class="btn-primary-full" id="btn-save-custom" data-i18n="custSaveBtn">Apply Custom Protocol</button>
+          <button class="btn-primary-full" id="btn-save-start-custom" data-i18n="custSaveStartBtn">Apply &amp; Start Now</button>
+          <button class="btn-secondary-full" id="btn-save-custom" data-i18n="custSaveBtn">Save Without Starting</button>
         </div>
       </div>
     </div>
@@ -3798,7 +3960,13 @@
   <!-- Onboarding Overlay (First Start / Recalibration) -->
   <div id="onboarding-overlay" class="hidden">
     <div class="onb-box">
-      <div class="onb-kicker">Quick Calibration</div>
+      <div class="onb-top-row">
+        <div class="onb-kicker" style="margin-bottom:0;">Quick Calibration</div>
+        <div class="onb-lang-pill" id="onb-lang-group">
+          <button class="onb-lang-btn" data-onb-lang="de">DE</button>
+          <button class="onb-lang-btn" data-onb-lang="en">EN</button>
+        </div>
+      </div>
       <h2 class="onb-title">Where are you starting?</h2>
       <p class="onb-sub">Pick your baseline — your starting level unlocks immediately, and higher levels unlock as you progress.</p>
 
@@ -3810,9 +3978,9 @@
         <div class="onb-opt-title" data-i18n="onbOpt2Title">Occasional Training</div>
         <div class="onb-opt-desc" data-i18n="onbOpt2Desc">Starts at Control 3 — staged elevator control &amp; first pulses.</div>
       </button>
-      <button class="onb-opt" data-onb-level="6">
-        <div class="onb-opt-title" data-i18n="onbOpt3Title">Experienced</div>
-        <div class="onb-opt-desc" data-i18n="onbOpt3Desc">Starts at Stamina 6 — 5-stage precision &amp; endurance.</div>
+      <button class="onb-opt" data-onb-level="all">
+        <div class="onb-opt-title" data-i18n="onbOpt3Title">Experienced / Switching Apps</div>
+        <div class="onb-opt-desc" data-i18n="onbOpt3Desc">Unlocks all 10 levels immediately — starts with Random Target (Level 7).</div>
       </button>
       <button class="onb-opt" data-onb-level="maintenance">
         <div class="onb-opt-title" data-i18n="onbOpt4Title">Ongoing Maintenance Plan</div>
@@ -3856,8 +4024,12 @@
           </div>
           <div class="stat-card">
             <div class="stat-num tabular" id="stat-best-streak">0</div>
-            <div class="stat-lbl" data-i18n="statBestLbl">Best streak (days)</div>
+            <div class="stat-lbl" data-i18n="statBestLbl">Best active streak (≥1/d)</div>
           </div>
+        </div>
+        <div class="stat-balance-row tabular" id="stat-release-balance">
+          <span id="stat-release-lbl">🌿 Contrast Release (Downtraining)</span>
+          <span id="stat-release-val">0 total · 0 today</span>
         </div>
         <div class="setting-heading" id="lbl-badges-heading" style="margin-top:4px;">Mastery Badges</div>
         <div class="badges-grid" id="badges-grid"></div>
@@ -3927,6 +4099,7 @@
         <div class="setting-section">
           <div class="setting-heading" data-i18n="setStealthHead">Stealth Camouflage (Eye Icon)</div>
           <div class="pill-group" id="stealth-skin-group">
+            <button class="pill-opt" data-skin="auto" data-i18n="skinAuto">Auto</button>
             <button class="pill-opt" data-skin="teams" data-i18n="skinTeams">Team-Chat</button>
             <button class="pill-opt" data-skin="messenger" data-i18n="skinMessenger">Messenger</button>
             <button class="pill-opt" data-skin="feed" data-i18n="skinFeed">Social Feed</button>
@@ -4026,7 +4199,12 @@
 
         <div class="setting-section">
           <div class="setting-heading" data-i18n="setReminderHead">Daily Reminders (iOS Calendar)</div>
-          <div class="control-sub" style="margin-bottom:8px;" data-i18n="setReminderSub">Export discreet daily calendar alerts (.ics) for 09:00, 14:00 &amp; 19:00.</div>
+          <div class="control-sub" style="margin-bottom:8px;" data-i18n="setReminderSub">Choose up to 3 daily times and export discreet calendar alerts (.ics).</div>
+          <div class="reminder-times-grid">
+            <input type="time" class="reminder-time-inp" id="rem-time-0" value="09:00" aria-label="Reminder 1" />
+            <input type="time" class="reminder-time-inp" id="rem-time-1" value="14:00" aria-label="Reminder 2" />
+            <input type="time" class="reminder-time-inp" id="rem-time-2" value="19:00" aria-label="Reminder 3" />
+          </div>
           <button class="btn-secondary-full" style="margin-top:0;" id="btn-export-ics" data-i18n="setExportIcsBtn">Add Calendar Reminders (.ics)…</button>
         </div>
 
@@ -4050,7 +4228,7 @@
           <div class="info-note hidden" id="reset-msg"></div>
         </div>
 
-        <div class="app-version-footer tabular" id="app-version-footer">Vorn v41 · Offline PWA</div>
+        <div class="app-version-footer tabular" id="app-version-footer">Vorn v45 · Offline PWA</div>
       </div>
     </div>
   </div>
@@ -4080,7 +4258,7 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
         <div class="stealth-top-avatar hidden" id="stealth-top-avatar" style="background:linear-gradient(135deg,#2B5876,#4E4376);">
-          <img id="stealth-avatar-img" src="https://picsum.photos/id/64/120/120" alt="" onerror="this.style.display='none'" />
+          <img id="stealth-avatar-img" src="https://picsum.photos/id/64/120/120" alt="" onerror="this.dataset.loadErr='1';this.style.display='none';var s=document.getElementById('stealth-avatar-initials');if(s)s.style.display='inline';" />
           <span id="stealth-avatar-initials" style="display:none;">AM</span>
           <span class="stealth-presence-dot hidden" id="stealth-presence-dot"></span>
         </div>
@@ -4193,12 +4371,12 @@
           </svg>
         </div>
 
-        <div class="mkt-tabs">
-          <button class="mkt-tab active" id="btn-mkt-1d">1T</button>
-          <button class="mkt-tab">1W</button>
-          <button class="mkt-tab">1M</button>
-          <button class="mkt-tab">1J</button>
-          <button class="mkt-tab" id="btn-mkt-max">MAX</button>
+        <div class="mkt-tabs" id="mkt-tabs">
+          <button class="mkt-tab active" id="btn-mkt-1d" data-mkt-tf="1d">1T</button>
+          <button class="mkt-tab" data-mkt-tf="1w">1W</button>
+          <button class="mkt-tab" data-mkt-tf="1m">1M</button>
+          <button class="mkt-tab" data-mkt-tf="1y">1J</button>
+          <button class="mkt-tab" id="btn-mkt-max" data-mkt-tf="max">MAX</button>
         </div>
 
         <div class="mkt-trade-row">
@@ -4482,7 +4660,7 @@
     <!-- Sticky Chat Input Bar for Messenger & Teams -->
     <div class="chat-input-bar hidden" id="chat-input-bar">
       <button class="chat-plus-btn" id="btn-chat-plus" aria-label="Attach">+</button>
-      <div class="chat-input-fake">
+      <div class="chat-input-fake" id="chat-input-fake" role="button" tabindex="0">
         <div class="chat-input-left">
           <span id="chat-input-placeholder">Nachricht</span>
         </div>
@@ -4668,7 +4846,8 @@
         </div>
 
         <button class="btn-primary-full" id="btn-complete-done">Zurück zur Übersicht</button>
-        <button class="btn-secondary-full hidden" id="btn-complete-backup">Backup jetzt in „Dateien“ sichern</button>
+        <button class="btn-secondary-full" id="btn-complete-repeat">Noch eine Einheit starten</button>
+        <button class="complete-backup-link hidden" id="btn-complete-backup">Backup in „Dateien“ sichern</button>
       </div>
     </div>
 
@@ -4680,22 +4859,9 @@
       <div class="overall-bar"><div class="overall-fill" id="overall-fill"></div></div>
       <div class="player-controls">
         <button class="ctrl-btn ctrl-primary" id="btn-player-pause">Pause</button>
-        <button class="ctrl-btn ctrl-soft" id="btn-player-skip" data-i18n="nextBtn">Skip</button>
+        <button class="ctrl-btn ctrl-soft" id="btn-player-skip" data-i18n="nextBtn">Phase ⏭</button>
       </div>
     </div>
-  </div>
-
-  <!-- Omnipresent Floating Control Pill (v36) -->
-  <div class="floating-ctrl-pill" id="floating-ctrl-pill" role="toolbar" aria-label="View &amp; Timer Switcher">
-    <button class="floating-pill-btn" id="pill-btn-prev" aria-label="Zurück / Standardansicht">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <span class="floating-pill-sep"></span>
-    <button class="floating-pill-btn play-center" id="pill-btn-play" aria-label="Start / Pause">▶</button>
-    <span class="floating-pill-sep"></span>
-    <button class="floating-pill-btn" id="pill-btn-next" aria-label="Nächste Ansicht">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
   </div>
 
   <script>
@@ -4799,9 +4965,9 @@
       ];
 
       const PRESETS = {
-        elev4: { pattern: 'elevator4', downSec: 3, contractSec: 8, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 1 },
-        elev5: { pattern: 'elevator5', downSec: 3, contractSec: 10, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 1 },
-        random4: { pattern: 'random4', downSec: 3, contractSec: 8, restSec: 6, reps: 6, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 1 }
+        elev4: { pattern: 'elevator4', downSec: 3, contractSec: 8, stageFocus: 0, brakeSec: 2, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 6, pulseSec: 1 },
+        elev5: { pattern: 'elevator5', downSec: 3, contractSec: 10, stageFocus: 0, brakeSec: 2, restSec: 6, reps: 5, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 1 },
+        random4: { pattern: 'random4', downSec: 3, contractSec: 8, stageFocus: 0, brakeSec: 0, restSec: 6, reps: 6, sets: 1, setRestSec: 12, pulses: 8, pulseSec: 1 }
       };
 
       const THEME_META = {
@@ -4831,7 +4997,7 @@
           offlineActive: 'Offline mode active',
           installTitle: 'Install as App',
           installBody: 'In Safari, tap <strong>Share</strong> → <strong>Add to Home Screen</strong> for full-screen mode &amp; reliable storage.',
-          updateTitle: 'Updated to v41',
+          updateTitle: 'Updated to v45',
           updateBody: 'Your settings were preserved. Would you like to load a backup from Files?',
           updateImportBtn: 'Load Backup…',
           backupRemTitle: 'Save Progress',
@@ -4870,7 +5036,7 @@
           monthNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
           pause: 'Pause',
           resume: 'Resume',
-          nextBtn: 'Skip',
+          nextBtn: 'Phase ⏭',
           remaining: 'Left',
           nextUp: 'Next: {lbl} · {s}s',
           nextInSec: 'in {s}s',
@@ -4882,6 +5048,7 @@
           doneTitle: 'Session Complete!',
           doneSub: 'Completed today: {done} of {goal} sessions.',
           backOverview: 'Back to Dashboard',
+          repeatSession: 'Start Another Session',
           backupNow: 'Save Backup to Files',
           effortTitle: 'How did this session feel?',
           effortEasy: 'Too Easy',
@@ -4941,7 +5108,8 @@
           custPulsesLbl: 'Fast Pulses',
           custPulsesSub: 'Explosive finish',
           custEstDur: 'Estimated Duration',
-          custSaveBtn: 'Apply Custom Protocol',
+          custSaveStartBtn: 'Apply & Start Now',
+          custSaveBtn: 'Save Without Starting',
           // Goal & Preview
           goalSheetTitle: 'Set Daily Goal',
           goalSheetSub: 'Recommended: 2–3 compact sessions (2–4 min each) spread across your day.',
@@ -4950,6 +5118,7 @@
           previewTitleStealth: 'Sequence & Focus',
           previewCurveLbl: 'Single-Rep Tension Profile',
           previewStep1: '{s}s settle & full release',
+          previewStep1Direct: 'Direct start (0s lead-in)',
           previewStep2: '{reps}× {sets} set(s) ({c}s tension / {r}s rest)',
           previewStep3Pulses: '{p} explosive fast pulses to finish',
           previewStep3None: 'Calm finish without pulses',
@@ -4973,8 +5142,8 @@
           onbOpt1Desc: 'Starts at Foundation 1 — awareness, release & 50% control.',
           onbOpt2Title: 'Occasional Training',
           onbOpt2Desc: 'Starts at Control 3 — staged elevator control & first pulses.',
-          onbOpt3Title: 'Experienced',
-          onbOpt3Desc: 'Starts at Stamina 6 — 5-stage precision & endurance.',
+          onbOpt3Title: 'Experienced / Switching Apps',
+          onbOpt3Desc: 'Unlocks all 10 levels immediately — starts with Random Target (Level 7).',
           onbOpt4Title: 'Ongoing Maintenance Plan',
           onbOpt4Desc: 'Maintain your level with automatic profile rotation and zero pressure.',
           onbRhythmLbl: 'Daily Rhythm (Sessions per Day)',
@@ -4989,7 +5158,7 @@
           statTotalLbl: 'Total sessions',
           statTodayLbl: 'Sessions today',
           statAvgLbl: 'Avg / day (28d)',
-          statBestLbl: 'Best streak (days)',
+          statBestLbl: 'Best active streak (≥1/d)',
           statSpecStealth: '<strong>Active Profile:</strong> Focus Program {id}<br><strong>Duration:</strong> ~{dur}',
           statSpecFull: '<strong>Active Program:</strong> {title}<br><strong>Sequence:</strong> {d}s release → {tag}{pulses}',
           statSpecPulses: ' → {p} fast pulses.',
@@ -4998,6 +5167,7 @@
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Color Theme',
           setStealthHead: 'Stealth Camouflage (Eye Icon)',
+          skinAuto: 'Auto',
           skinMessenger: 'Messenger',
           skinTeams: 'Team Chat',
           skinChart: 'Market Chart',
@@ -5008,40 +5178,51 @@
           setSignalsHead: 'Audio & Light Elevator',
           releaseStartBtn: '🌿 Optional: 2-Min Contrast Release (Downtraining)',
           releaseTitle: '2-Min Contrast Release',
-          releaseTagline: 'Descending contrast: 40% → 25% → 15% → 24s deep settle',
+          releaseTagline: '4s settle + descending contrast (40 → 30 → 20 → 10%)',
+          relPrepCue: 'Settle in & exhale calmly — first gentle contrast next',
           relTapBadge: 'Contrast',
           relDropLbl: 'Release',
           relDropBadge: 'Deep Drop',
           relFinalLbl: 'Settle',
           relFinalBadge: 'Rest Tone',
           relStage1Meta: 'Coarse Contrast · {i}/2',
-          relStage2Meta: 'Fine Contrast · {i}/2',
-          relStage3Meta: 'Micro Contrast · {i}/2',
+          relStage2Meta: 'Medium Contrast · {i}/2',
+          relStage3Meta: 'Fine Contrast · {i}/2',
+          relStage4Meta: 'Micro Contrast · {i}/2',
           relFinalMeta: 'Final Settle',
-          relTapCue40: 'Brief, gentle 40% engagement — feel the contrast',
-          relTapCue25: 'Soft 25% tap — keep abs & glutes loose',
-          relTapCue15: 'Whisper-light 15% touch — barely engage',
+          relTapCue40: 'Brief 40% engagement — feel the contrast clearly',
+          relTapCue30: 'Gentle 30% tap — keep abs & glutes loose',
+          relTapCue20: 'Soft 20% touch — light & effortless',
+          relTapCue10: 'Whisper-light 10% micro-tap — barely engage',
           relCue1: 'Drop completely — let jaw & shoulders fall heavy',
-          relCue2: 'Release deeper — soften jaw, neck & shoulders',
+          relCue2: 'Release deeper — soften neck & shoulders',
           relCue3: 'Soften your belly — breathe calmly and low',
           relCue4: 'With every exhale, sink a little deeper',
           relCue5: 'Unload glutes & thighs — let the pelvis settle',
           relCue6: 'Let pelvic floor soften downward — zero pushing',
+          relCue7: 'Almost weightless — release the last bit of tone',
           relFinalCue: 'Feel the quiet resting tone — zero residual tension',
           graphSettleBadge: 'SETTLE',
+          pPrePulseBadge: 'Pre-Pulse',
+          pPrePulseCue: '{n} fast pulses next — get ready',
           relOfferGoalTitle: 'Daily goal reached — optional release?',
           relOfferHardTitle: 'Intense session — optional release?',
-          relOfferSub: '2 min of descending contrast release (40 → 25 → 15 → 0%) melts residual tension — or skip anytime.',
+          relOfferSub: '2 min of descending contrast release (40 → 30 → 20 → 10%) melts residual tension — or skip anytime.',
           relOfferTimerBtn: '▶ 2-Min Timer',
           relOfferNoTimerBtn: '✓ Done without timer',
           relLoggedBadge: '✓ Logged as released for today',
           relDoneSub: '2-min contrast release complete — resting tone restored.',
           heroRelPill: '🌿 2-Min Release',
           heroRelDone: '🌿 Released ✓',
+          quickRandomPill: '⚡ Random (L7)',
+          overtrainHint: 'High tension today — 2-min contrast release recommended.',
+          overtrainBtn: '🌿 Start',
+          statRelLbl: '🌿 Contrast Release',
+          statRelVal: '{tot} total · {day} today',
           setWaNameLbl: 'Messenger Contact',
           setTeamsNameLbl: 'Team Chat Title',
           setReminderHead: 'Daily Reminders (iOS Calendar)',
-          setReminderSub: 'Export discreet daily calendar alerts (.ics) for 09:00, 14:00 &amp; 19:00.',
+          setReminderSub: 'Choose up to 3 daily times and export discreet calendar alerts (.ics).',
           setExportIcsBtn: 'Add Calendar Reminders (.ics)…',
           soundSoft: 'Soft',
           soundWarm: 'Warm',
@@ -5116,6 +5297,7 @@
           // Feedback Advice
           fbMaintHard: 'Saved. Feel free to take just 1–2 lighter sessions tomorrow.',
           fbMaintOk: 'Saved. Your next maintenance rotation is queued up.',
+          fbQuickOk: 'Saved. Your regular training plan remains unchanged.',
           fbEasy2x: '2× easy in a row — jump straight to {lvl}?',
           fbEasyBtn: 'Level Up',
           fbEasy1x: 'Strong! Counts double toward your level progress.',
@@ -5215,7 +5397,7 @@
           offlineActive: 'Offline-Modus aktiv',
           installTitle: 'Als App installieren',
           installBody: 'In Safari unten auf <strong>Teilen</strong> → <strong>Zum Home-Bildschirm</strong> tippen für Vollbild &amp; sicheren Speicher.',
-          updateTitle: 'Auf v41 aktualisiert',
+          updateTitle: 'Auf v45 aktualisiert',
           updateBody: 'Deine Einstellungen wurden übernommen. Möchtest du ein Backup aus „Dateien“ laden?',
           updateImportBtn: 'Backup laden…',
           backupRemTitle: 'Fortschritt sichern',
@@ -5254,7 +5436,7 @@
           monthNames: ['Jan.', 'Feb.', 'Mär.', 'Apr.', 'Mai', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'],
           pause: 'Pause',
           resume: 'Fortsetzen',
-          nextBtn: 'Weiter',
+          nextBtn: 'Phase ⏭',
           remaining: 'Restzeit',
           nextUp: 'Nächste: {lbl} · {s}s',
           nextInSec: 'in {s}s',
@@ -5266,6 +5448,7 @@
           doneTitle: 'Geschafft!',
           doneSub: 'Heute absolviert: {done} von {goal} Einheiten.',
           backOverview: 'Zurück zur Übersicht',
+          repeatSession: 'Noch eine Einheit starten',
           backupNow: 'Backup jetzt in „Dateien“ sichern',
           effortTitle: 'Wie hat sich diese Einheit angefühlt?',
           effortEasy: 'Zu leicht',
@@ -5325,7 +5508,8 @@
           custPulsesLbl: 'Schnelle Pulse',
           custPulsesSub: 'Reaktivität am Ende',
           custEstDur: 'Geschätzte Gesamtdauer',
-          custSaveBtn: 'Eigene Übung übernehmen',
+          custSaveStartBtn: 'Übernehmen & Starten',
+          custSaveBtn: 'Nur übernehmen',
           // Goal & Preview
           goalSheetTitle: 'Tagesziel festlegen',
           goalSheetSub: 'Empfohlen sind 2–3 kompakte Einheiten (je 2–4 Min.) über den Tag verteilt.',
@@ -5334,6 +5518,7 @@
           previewTitleStealth: 'Ablauf & Fokus',
           previewCurveLbl: 'Spannungsverlauf einer Wiederholung',
           previewStep1: '{s}s Ankommen & bewusstes Lösen',
+          previewStep1Direct: 'Direktstart ohne Vorlauf (0s)',
           previewStep2: '{reps}× {sets} Satz/Sätze ({c}s Spannung / {r}s Pause)',
           previewStep3Pulses: '{p} schnelle Schnellkraft-Pulse zum Abschluss',
           previewStep3None: 'Ruhiger Ausklang ohne Pulse',
@@ -5357,8 +5542,8 @@
           onbOpt1Desc: 'Startet mit Basis 1 – Wahrnehmung, Lockerung & 50-%-Kontrolle.',
           onbOpt2Title: 'Gelegentlich trainiert',
           onbOpt2Desc: 'Startet mit Aufbau 3 – Stufen-Kontrolle (Fahrstuhl) & erste Pulse.',
-          onbOpt3Title: 'Bereits trainiert',
-          onbOpt3Desc: 'Startet mit Fortgeschritten 6 – 5-Stufen-Präzision & Kraftausdauer.',
+          onbOpt3Title: 'Erfahren / Umsteiger (alle 10 Stufen frei)',
+          onbOpt3Desc: 'Schaltet alle 10 Stufen sofort frei – startet mit Zufalls-Fahrstuhl (Stufe 7).',
           onbOpt4Title: 'Dauerhafter Erhaltungsplan',
           onbOpt4Desc: 'Niveau halten mit automatischer Profil-Rotation ohne Steigerungsdruck.',
           onbRhythmLbl: 'Tagesrhythmus (Einheiten pro Tag)',
@@ -5373,7 +5558,7 @@
           statTotalLbl: 'Sessions gesamt',
           statTodayLbl: 'Sessions heute',
           statAvgLbl: 'Ø / Tag (28 Tage)',
-          statBestLbl: 'Beste Serie (Tage)',
+          statBestLbl: 'Beste Aktiv-Serie (≥1/Tag)',
           statSpecStealth: '<strong>Aktives Profil:</strong> Fokus-Programm {id}<br><strong>Dauer:</strong> ca. {dur}',
           statSpecFull: '<strong>Aktives Programm:</strong> {title}<br><strong>Ablauf:</strong> {d}s Ankommen & Lösen → {tag}{pulses}',
           statSpecPulses: ' → {p} Schnellkraft-Pulse.',
@@ -5382,6 +5567,7 @@
           setLangHead: 'Language / Sprache',
           setThemeHead: 'Farbthema',
           setStealthHead: 'Stealth-Tarnung (Auge-Symbol)',
+          skinAuto: 'Auto',
           skinMessenger: 'Messenger',
           skinTeams: 'Team-Chat',
           skinChart: 'Börsen-Chart',
@@ -5392,40 +5578,51 @@
           setSignalsHead: 'Signale & Licht-Fahrstuhl',
           releaseStartBtn: '🌿 Optional: 2-Min.-Kontrast-Lösen (Downtraining)',
           releaseTitle: '2-Min. Kontrast-Lösen',
-          releaseTagline: 'Absteigend: 40 % → 25 % → 15 % → 24s Ausklang',
+          releaseTagline: '4s Vorlauf + absteigend 40 → 30 → 20 → 10 %',
+          relPrepCue: 'Kurz ankommen & ruhig ausatmen – gleich der erste Kontrast',
           relTapBadge: 'Kontrast',
           relDropLbl: 'Tief lösen',
           relDropBadge: 'Loslassen',
           relFinalLbl: 'Ausklang',
           relFinalBadge: 'Ruhetonus',
           relStage1Meta: 'Grober Kontrast · {i}/2',
-          relStage2Meta: 'Feiner Kontrast · {i}/2',
-          relStage3Meta: 'Mikro-Kontrast · {i}/2',
+          relStage2Meta: 'Mittlerer Kontrast · {i}/2',
+          relStage3Meta: 'Feiner Kontrast · {i}/2',
+          relStage4Meta: 'Mikro-Kontrast · {i}/2',
           relFinalMeta: 'Ausklang',
-          relTapCue40: 'Kurz & sanft auf 40 % antippen – Kontrast spüren',
-          relTapCue25: 'Leicht auf 25 % antippen – Bauch & Po locker',
-          relTapCue15: 'Hauchfein auf 15 % antippen – minimal spannen',
+          relTapCue40: 'Kurz auf 40 % antippen – Kontrast deutlich spüren',
+          relTapCue30: 'Sanft auf 30 % antippen – Bauch & Po bleiben locker',
+          relTapCue20: 'Leicht auf 20 % antippen – weich & unangestrengt',
+          relTapCue10: 'Hauchfein auf 10 % antippen – minimal spannen',
           relCue1: 'Sofort fallen lassen – Kiefer & Schultern schwer',
           relCue2: 'Tiefer nachgeben – Nacken & Schultern lösen',
           relCue3: 'Bauch weich machen – ruhig in den Bauch atmen',
           relCue4: 'Mit jedem Ausatmen weicher werden',
           relCue5: 'Gesäß & Oberschenkel entlasten – Becken sinkt',
           relCue6: 'Beckenboden schwer sinken lassen – kein Pressen',
-          relFinalCue: 'Ruhetonus ohne Gegenspannung nachspüren',
+          relCue7: 'Fast schwerelos – letzten Resttonus abgeben',
+          relFinalCue: 'Ruhetonus ohne Gegenspannung kurz nachspüren',
           graphSettleBadge: 'AUSKLANG',
+          pPrePulseBadge: 'Vor Pulsen',
+          pPrePulseCue: 'Gleich starten {n} schnelle Pulse – bereit machen',
           relOfferGoalTitle: 'Tagesziel erreicht – optionales Lösen?',
           relOfferHardTitle: 'Intensive Einheit – optionales Lösen?',
-          relOfferSub: '2 Min. absteigendes Kontrast-Lösen (40 → 25 → 15 → 0 %) baut Restspannung gezielt ab – oder einfach überspringen.',
+          relOfferSub: '2 Min. absteigendes Kontrast-Lösen (40 → 30 → 20 → 10 %) baut Restspannung gezielt ab – oder einfach überspringen.',
           relOfferTimerBtn: '▶ 2 Min. mit Timer',
           relOfferNoTimerBtn: '✓ Ohne Timer erledigt',
           relLoggedBadge: '✓ Für heute als gelöst vermerkt',
           relDoneSub: '2-Min.-Kontrast-Lösen abgeschlossen – der Beckenboden ist wieder auf Ruhetonus.',
           heroRelPill: '🌿 2 Min. Lösen',
           heroRelDone: '🌿 Gelöst ✓',
+          quickRandomPill: '⚡ Zufall (Stufe 7)',
+          overtrainHint: 'Viel Spannung heute – 2 Min. Kontrast-Lösen empfohlen.',
+          overtrainBtn: '🌿 Starten',
+          statRelLbl: '🌿 Kontrast-Lösen',
+          statRelVal: '{tot} gesamt · {day} heute',
           setWaNameLbl: 'Messenger-Kontakt',
           setTeamsNameLbl: 'Team-Chat-Titel',
           setReminderHead: 'Tägliche Erinnerungen (iOS Kalender)',
-          setReminderSub: 'Exportiert unauffällige tägliche Kalender-Erinnerungen (.ics) für 09:00, 14:00 &amp; 19:00 Uhr.',
+          setReminderSub: 'Wähle bis zu 3 Uhrzeiten und exportiere unauffällige Kalender-Erinnerungen (.ics).',
           setExportIcsBtn: 'Kalender-Erinnerungen (.ics) laden…',
           soundSoft: 'Sanft',
           soundWarm: 'Warm',
@@ -5500,6 +5697,7 @@
           // Feedback Advice
           fbMaintHard: 'Gespeichert. Nimm dir morgen gerne nur 1–2 lockere Einheiten.',
           fbMaintOk: 'Gespeichert. Die nächste Erhaltungs-Rotation wartet schon auf dich.',
+          fbQuickOk: 'Gespeichert. Dein regulärer Trainingsplan bleibt unverändert.',
           fbEasy2x: '2× in Folge leicht – direkt weiter zu {lvl}?',
           fbEasyBtn: 'Aufsteigen',
           fbEasy1x: 'Stark! Zählt doppelt auf deinen Stufen-Fortschritt.',
@@ -5615,7 +5813,7 @@
         return lvl.tagline;
       }
 
-      const APP_VERSION = 41;
+      const APP_VERSION = 45;
       const STORAGE_KEY = 'focus_timer_state_v6';
       let pendingUpdateRestorePrompt = false;
 
@@ -5625,8 +5823,7 @@
         lang: 'en',
         theme: 'obsidian',
         unlockedLevelId: 4,
-        discreet: false,
-        stealthSkin: 'teams',
+        stealthSkin: 'auto',
         stealthOnLaunch: false,
         stealthWaName: 'Alex M.',
         stealthTeamsName: '',
@@ -5661,7 +5858,8 @@
         volume: 0.6,
         countdownTicks: true,
         lightMode: 'strong', // 'off' | 'soft' | 'strong'
-        vibrate: true
+        vibrate: true,
+        reminderTimes: ['09:00', '14:00', '19:00']
       };
 
       let appState = loadState();
@@ -5683,7 +5881,12 @@
             localStorage.getItem('focus_timer_state_v5') ||
             localStorage.getItem('focus_timer_state_v4') ||
             localStorage.getItem('focus_timer_state_v3');
-          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          if (!raw) {
+            const fresh = JSON.parse(JSON.stringify(defaultState));
+            const navLang = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language.toLowerCase() : 'en';
+            fresh.lang = navLang.startsWith('de') ? 'de' : 'en';
+            return fresh;
+          }
           const parsed = JSON.parse(raw);
           const merged = Object.assign({}, defaultState, parsed, {
             customWorkout: Object.assign({}, defaultState.customWorkout, parsed.customWorkout || {}),
@@ -5702,7 +5905,13 @@
             merged.customWorkout.setRestSec = Math.max(5, Math.round(Number(merged.customWorkout.setRestSec) || 12));
             merged.customWorkout.pulseSec = Math.max(1, Math.round(Number(merged.customWorkout.pulseSec) || 1));
           }
-          if (!parsed.lang) merged.lang = 'en';
+          if (!parsed.lang) {
+            const navLang = (typeof navigator !== 'undefined' && navigator.language) ? navigator.language.toLowerCase() : 'en';
+            merged.lang = navLang.startsWith('de') ? 'de' : 'en';
+          }
+          if (!Array.isArray(merged.reminderTimes) || merged.reminderTimes.length !== 3) {
+            merged.reminderTimes = ['09:00', '14:00', '19:00'];
+          }
           if (merged.selectedMode === 'release') merged.selectedMode = 'level';
           if (!parsed.unlockedLevelId) merged.unlockedLevelId = Math.max(4, Number(merged.selectedLevelId) || 4);
           if (merged.totalSessions > 0) merged.onboarded = true;
@@ -5820,6 +6029,17 @@
         appState.updatedAt = Date.now();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
         mirrorStateToVault(JSON.parse(JSON.stringify(appState)));
+      }
+
+      let appToastTimer = null;
+      function showAppToast(msg, isError) {
+        const el = document.getElementById('app-toast');
+        if (!el || !msg) return;
+        el.textContent = msg;
+        el.classList.toggle('is-err', !!isError);
+        el.classList.add('show');
+        if (appToastTimer) clearTimeout(appToastTimer);
+        appToastTimer = setTimeout(() => el.classList.remove('show'), 3400);
       }
 
       /* =========================================================
@@ -5969,9 +6189,22 @@
       }
 
       let activeReleaseSession = false;
+      let activeQuickLevelId = null;
+      let lastCompletedQuickLevelId = null;
 
       function startReleaseSession() {
+        activeTrialLevelId = null;
+        activeQuickLevelId = null;
         activeReleaseSession = true;
+        startWorkout();
+      }
+
+      function startQuickRandomSession() {
+        activeTrialLevelId = null;
+        activeQuickLevelId = null;
+        lastCompletedQuickLevelId = null;
+        activeReleaseSession = false;
+        activeQuickLevelId = 7;
         startWorkout();
       }
 
@@ -5992,16 +6225,32 @@
             title: t('releaseTitle'),
             tagline: t('releaseTagline'),
             pattern: 'soft',
-            downSec: 0,
+            downSec: 4,
             contractSec: 2,
-            restSec: 14,
-            reps: 6,
+            restSec: 12,
+            reps: 8,
             sets: 1,
             setRestSec: 0,
             pulses: 0,
             pulseSec: 1,
             isPureRelease: true
           };
+        }
+        if (activeTrialLevelId) {
+          const trialLvl = LEVELS.find((l) => l.id === activeTrialLevelId) || LEVELS[0];
+          return Object.assign({}, trialLvl, {
+            title: getLevelTitle(trialLvl),
+            tagline: getLevelTagline(trialLvl),
+            isTrial: true
+          });
+        }
+        if (activeQuickLevelId) {
+          const qLvl = LEVELS.find((l) => l.id === activeQuickLevelId) || LEVELS[6];
+          return Object.assign({}, qLvl, {
+            title: getLevelTitle(qLvl),
+            tagline: getLevelTagline(qLvl),
+            isQuickRandom: true
+          });
         }
         if (appState.selectedMode === 'maintenance') {
           const base = getMaintenanceLevel();
@@ -6031,12 +6280,11 @@
             tagline: (mapNames[cw.pattern] || t('customPhase')) + ' · ' + cw.reps + '×' + cw.sets + (cw.pulses > 0 ? ' + ' + cw.pulses + ' ' + (getLang() === 'de' ? 'Pulse' : 'Pulses') : '')
           }, cw);
         }
-        const targetId = activeTrialLevelId || appState.selectedLevelId;
-        const baseLvl = LEVELS.find((l) => l.id === targetId) || LEVELS[0];
+        const baseLvl = LEVELS.find((l) => l.id === appState.selectedLevelId) || LEVELS[0];
         return Object.assign({}, baseLvl, {
           title: getLevelTitle(baseLvl),
           tagline: getLevelTagline(baseLvl),
-          isTrial: !!activeTrialLevelId
+          isTrial: false
         });
       }
 
@@ -6077,10 +6325,11 @@
             type: 'prep',
             level: 0,
             ramp: false,
+            noTicks: !!w.isPureRelease,
             coreBadge: t('pArriveBadge'),
             label: t('pArriveLbl'),
             stealthLabel: t('pArriveStealth'),
-            cue: t('pArriveCue'),
+            cue: w.isPureRelease ? t('relPrepCue') : t('pArriveCue'),
             stealthCue: t('pArriveStealthCue'),
             durationMs: downSec * 1000,
             meta: t('pPrepMeta')
@@ -6090,17 +6339,19 @@
         const pattern = w.pattern || 'standard';
 
         if (w.isPureRelease) {
-          // Descending Contrast-Release (Post-Isometric Relaxation):
-          // 2x (40% 2s -> 0% 12s) + 2x (25% 2s -> 0% 14s) + 2x (15% 2s -> 0% 16s) + 1x (0% 24s) = 120s (2:00)
+          // Descending Contrast-Release (Post-Isometric Relaxation) — exact 2:00 (120s):
+          // 4s prep + 2x(40% 2s->11s) + 2x(30% 2s->12s) + 2x(20% 2s->13s) + (10% 2s->13s) + (10% 2s->15s Ausklang)
           const contrastPlan = [
-            { pct: 40, restSec: 12, metaKey: 'relStage1Meta', idx: 1, tapCue: 'relTapCue40', dropCue: 'relCue1' },
-            { pct: 40, restSec: 12, metaKey: 'relStage1Meta', idx: 2, tapCue: 'relTapCue40', dropCue: 'relCue2' },
-            { pct: 25, restSec: 14, metaKey: 'relStage2Meta', idx: 1, tapCue: 'relTapCue25', dropCue: 'relCue3' },
-            { pct: 25, restSec: 14, metaKey: 'relStage2Meta', idx: 2, tapCue: 'relTapCue25', dropCue: 'relCue4' },
-            { pct: 15, restSec: 16, metaKey: 'relStage3Meta', idx: 1, tapCue: 'relTapCue15', dropCue: 'relCue5' },
-            { pct: 15, restSec: 16, metaKey: 'relStage3Meta', idx: 2, tapCue: 'relTapCue15', dropCue: 'relCue6' }
+            { pct: 40, restSec: 11, metaKey: 'relStage1Meta', idx: 1, tapCue: 'relTapCue40', dropCue: 'relCue1', isFinal: false },
+            { pct: 40, restSec: 11, metaKey: 'relStage1Meta', idx: 2, tapCue: 'relTapCue40', dropCue: 'relCue2', isFinal: false },
+            { pct: 30, restSec: 12, metaKey: 'relStage2Meta', idx: 1, tapCue: 'relTapCue30', dropCue: 'relCue3', isFinal: false },
+            { pct: 30, restSec: 12, metaKey: 'relStage2Meta', idx: 2, tapCue: 'relTapCue30', dropCue: 'relCue4', isFinal: false },
+            { pct: 20, restSec: 13, metaKey: 'relStage3Meta', idx: 1, tapCue: 'relTapCue20', dropCue: 'relCue5', isFinal: false },
+            { pct: 20, restSec: 13, metaKey: 'relStage3Meta', idx: 2, tapCue: 'relTapCue20', dropCue: 'relCue6', isFinal: false },
+            { pct: 10, restSec: 13, metaKey: 'relStage4Meta', idx: 1, tapCue: 'relTapCue10', dropCue: 'relCue7', isFinal: false },
+            { pct: 10, restSec: 15, metaKey: 'relStage4Meta', idx: 2, tapCue: 'relTapCue10', dropCue: 'relFinalCue', isFinal: true }
           ];
-          contrastPlan.forEach((c) => {
+          contrastPlan.forEach((c, cIdx) => {
             const cMeta = t(c.metaKey, { i: c.idx });
             steps.push({
               type: 'releaseTap',
@@ -6116,31 +6367,19 @@
               meta: cMeta
             });
             steps.push({
-              type: 'releaseRest',
+              type: c.isFinal ? 'releaseFinal' : 'releaseRest',
               level: 0,
               ramp: false,
               noTicks: true,
-              coreBadge: t('relDropBadge'),
-              label: t('relDropLbl'),
+              relIdx: cIdx,
+              coreBadge: c.isFinal ? t('relFinalBadge') : t('relDropBadge'),
+              label: c.isFinal ? t('relFinalLbl') : t('relDropLbl'),
               stealthLabel: t('pRestStealth'),
               cue: t(c.dropCue),
               stealthCue: t('pRestStealthCue'),
               durationMs: c.restSec * 1000,
-              meta: cMeta
+              meta: c.isFinal ? t('relFinalMeta') : cMeta
             });
-          });
-          steps.push({
-            type: 'releaseFinal',
-            level: 0,
-            ramp: false,
-            noTicks: true,
-            coreBadge: t('relFinalBadge'),
-            label: t('relFinalLbl'),
-            stealthLabel: t('pRestStealth'),
-            cue: t('relFinalCue'),
-            stealthCue: t('pRestStealthCue'),
-            durationMs: 24000,
-            meta: t('relFinalMeta')
           });
           return steps;
         }
@@ -6390,14 +6629,14 @@
         }
 
         if (w.pulses > 0) {
-          steps.push({
-            type: 'pulsePrep', level: 0, ramp: false,
-            coreBadge: t('pPulsePrepBadge'),
-            label: t('pPulsePrepLbl'), stealthLabel: t('pRestStealth'),
-            cue: t('pPulsePrepCue'),
-            stealthCue: t('pRestStealthCue'),
-            durationMs: 2000, meta: t('pTransMeta')
-          });
+          // Use the final rest of the main block directly as preparation — no extra 2s dead wait before Pulse 1
+          const prevStep = steps[steps.length - 1];
+          if (prevStep && (prevStep.type === 'rest' || prevStep.type === 'setRest' || prevStep.type === 'prep')) {
+            prevStep.prePulse = true;
+            prevStep.nextPulseCount = w.pulses;
+            prevStep.coreBadge = t('pPrePulseBadge');
+            prevStep.cue = t('pPrePulseCue', { n: w.pulses });
+          }
           const pMs = Math.max(1, Math.round(w.pulseSec || 1)) * 1000;
           for (let p = 1; p <= w.pulses; p++) {
             steps.push({
@@ -6448,7 +6687,13 @@
         const todayKey = getTodayKey();
         appState.history[todayKey] = (appState.history[todayKey] || 0) + 1;
         appState.totalSessions += 1;
-        if (appState.selectedMode === 'maintenance') {
+        if (activeTrialLevelId) {
+          const tKey = String(activeTrialLevelId);
+          appState.levelCompletions[tKey] = (appState.levelCompletions[tKey] || 0) + 1;
+        } else if (activeQuickLevelId) {
+          const qKey = String(activeQuickLevelId);
+          appState.levelCompletions[qKey] = (appState.levelCompletions[qKey] || 0) + 1;
+        } else if (appState.selectedMode === 'maintenance') {
           appState.levelCompletions['maintenance'] = (appState.levelCompletions['maintenance'] || 0) + 1;
           appState.maintenanceIndex = ((appState.maintenanceIndex || 0) + 1) % MAINTENANCE_ROTATION_IDS.length;
         } else {
@@ -6600,7 +6845,14 @@
         mixNoteIntoBuffer(buf, sr, startSec, freq * 3.0, durSec * 0.30, 'sine', gainAmp * 0.10);
       }
 
-      function mixCueIntoBuffer(buf, sr, startSec, type, levelFrac, profile) {
+      function levelToTargetFreq(levelFrac, isWarm) {
+        const clamped = Math.max(0.05, Math.min(1, Number(levelFrac) || 0.25));
+        const root = isWarm ? 233.08 : 246.94; // Bb3 (warm) / B3 (soft & clear)
+        // Smooth 16-semitone musical span: 20% ~297Hz, 25% ~311Hz, 50% ~392Hz, 75% ~494Hz, 100% ~622Hz
+        return root * Math.pow(2, (clamped * 16) / 12);
+      }
+
+      function mixCueIntoBuffer(buf, sr, startSec, type, levelFrac, profile, prevLevelFrac) {
         const isClear = profile === 'clear';
         const isWarm = profile === 'warm';
         const wave = isClear ? 'triangle' : 'sine';
@@ -6611,45 +6863,52 @@
 
         if (type === 'tick') {
           mixNoteIntoBuffer(buf, sr, startSec, isClear ? 660 : (isWarm ? 480 : 520), 0.06, 'sine', 0.24);
-        } else if (type === 'soft' || type === 'contract') {
-          const baseFreq = (isWarm ? 293.66 : 330) + (levelFrac || 0.5) * 260;
-          playNote(startSec, baseFreq, isWarm ? 0.28 : 0.18, 0.50);
-          if ((levelFrac || 0) >= 0.75) {
-            playNote(startSec + 0.09, baseFreq * 1.25, isWarm ? 0.34 : 0.24, 0.48);
+        } else if (type === 'soft' || type === 'contract' || type === 'brake') {
+          // v44: Universal 2-tone directional & height signal for ALL tension levels (20%..100%)
+          // Note 2 always lands on the exact target height; Note 1 approaches from below (UP) or above (DOWN).
+          const lvl = Math.max(0.1, Math.min(1, Number(levelFrac) || 0.5));
+          const prevL = prevLevelFrac !== undefined ? Number(prevLevelFrac) : (type === 'brake' ? 1.0 : 0);
+          const isDown = type === 'brake' || (lvl < prevL - 0.02);
+          const delta = Math.abs(lvl - prevL);
+          const ratio = delta >= 0.45 ? 1.335 : (delta >= 0.22 ? 1.25 : 1.19);
+          const fTarget = levelToTargetFreq(lvl, isWarm);
+          const fLead = isDown ? (fTarget * ratio) : (fTarget / ratio);
+
+          playNote(startSec, fLead, isWarm ? 0.16 : 0.12, 0.42);
+          playNote(startSec + 0.09, fTarget, isWarm ? 0.30 : 0.23, 0.52);
+          // Subtle bright shimmer on 100% peak ceiling so maximum hold is unmistakably distinct
+          if (lvl >= 0.98 && !isDown) {
+            mixNoteIntoBuffer(buf, sr, startSec + 0.09, fTarget * 2.0, 0.16, 'sine', 0.10);
           }
-        } else if (type === 'brake') {
-          // Distinct downward-gliding 2-step cue so controlled descent (e.g. 100% -> 50%) is immediately recognizable blind
-          const hiFreq = isWarm ? 493.88 : 523.25;
-          const loFreq = isWarm ? 392.00 : 415.30;
-          playNote(startSec, hiFreq, 0.14, 0.46);
-          playNote(startSec + 0.10, loFreq, 0.24, 0.48);
         } else if (type === 'releaseTap') {
-          // Ultra-soft descending-pitch contrast cue (40% -> 25% -> 15%)
-          const tapFreq = 293.66 + (levelFrac || 0.25) * 240;
-          mixWarmBellNote(buf, sr, startSec, tapFreq, 0.26, 0.36);
+          // Ultra-soft ascending 2-tone warm bell whose target pitch steps gently down (40% -> 30% -> 20% -> 10%)
+          const fTarget = levelToTargetFreq(levelFrac || 0.25, true);
+          mixWarmBellNote(buf, sr, startSec, fTarget / 1.18, 0.13, 0.28);
+          mixWarmBellNote(buf, sr, startSec + 0.09, fTarget, 0.26, 0.36);
         } else if (type === 'releaseRest') {
           // Warm low release drop cue
-          mixWarmBellNote(buf, sr, startSec, 349.23, 0.22, 0.34);
-          mixWarmBellNote(buf, sr, startSec + 0.12, 293.66, 0.34, 0.36);
+          mixWarmBellNote(buf, sr, startSec, 311.13, 0.20, 0.34);
+          mixWarmBellNote(buf, sr, startSec + 0.11, 233.08, 0.34, 0.36);
         } else if (type === 'releaseFinal') {
-          // Deep settling cadence for the 24s final Ausklang
-          mixWarmBellNote(buf, sr, startSec, 329.63, 0.26, 0.32);
-          mixWarmBellNote(buf, sr, startSec + 0.16, 261.63, 0.48, 0.34);
+          // Deep settling cadence for final Ausklang
+          mixWarmBellNote(buf, sr, startSec, 293.66, 0.24, 0.32);
+          mixWarmBellNote(buf, sr, startSec + 0.15, 220.00, 0.48, 0.34);
         } else if (type === 'rest') {
-          playNote(startSec, isClear ? 440 : 392, 0.20, 0.46);
-          playNote(startSec + 0.10, isClear ? 349.23 : 329.63, 0.28, 0.46);
+          // Clearly below even 20%/25% so 0% release is unmistakably the ground floor
+          playNote(startSec, isClear ? 311.13 : 293.66, 0.16, 0.44);
+          playNote(startSec + 0.095, isClear ? 246.94 : 220.00, 0.28, 0.46);
         } else if (type === 'setRest') {
           // Distinct warm 3-note descending cadence for set transitions
-          playNote(startSec, isClear ? 587.33 : 523.25, 0.18, 0.44);
-          playNote(startSec + 0.13, isClear ? 440.0 : 392.0, 0.20, 0.44);
-          playNote(startSec + 0.26, isClear ? 349.23 : 329.63, 0.36, 0.46);
+          playNote(startSec, isClear ? 493.88 : 440.0, 0.16, 0.44);
+          playNote(startSec + 0.12, isClear ? 369.99 : 329.63, 0.18, 0.44);
+          playNote(startSec + 0.24, isClear ? 246.94 : 220.00, 0.34, 0.46);
         } else if (type === 'pulsePrep') {
           // Distinct crisp 3-pip ascending staccato signaling transition to fast pulses
           playNote(startSec, isClear ? 493.88 : 440.0, 0.075, 0.48);
           playNote(startSec + 0.095, isClear ? 622.25 : 554.37, 0.075, 0.50);
           playNote(startSec + 0.19, isClear ? 739.99 : 659.25, 0.11, 0.54);
         } else if (type === 'pulse') {
-          playNote(startSec, isClear ? 740 : (isWarm ? 523.25 : 587.33), 0.12, 0.54);
+          playNote(startSec, isClear ? 740 : (isWarm ? 554.37 : 622.25), 0.12, 0.54);
         } else if (type === 'complete') {
           playNote(startSec, 523.25, 0.24, 0.48);
           playNote(startSec + 0.12, 659.25, 0.24, 0.48);
@@ -6672,13 +6931,28 @@
           const durSec = st.durationMs / 1000;
           const endSec = accSec + durSec;
 
+          const prevLvl = i > 0 ? (steps[i - 1].level || 0) : 0;
           if (i > 0) {
-            mixCueIntoBuffer(buf, sr, accSec, st.type, st.level, profile);
-          } else if (st.type === 'releaseTap') {
-            mixCueIntoBuffer(buf, sr, 0.04, st.type, st.level, profile);
+            mixCueIntoBuffer(buf, sr, accSec, st.type, st.level, profile, prevLvl);
+          } else if (st.type !== 'prep') {
+            mixCueIntoBuffer(buf, sr, 0.04, st.type, st.level, profile, 0);
           }
 
-          if (ticksOn && !st.noTicks && st.type !== 'pulse' && st.durationMs >= 4000) {
+          if (st.prePulse) {
+            // Normal -3s/-2s ticks if enabled, then crisp ascending 3-pip transition cue at -1.0s directly before Pulse 1
+            if (ticksOn && !st.noTicks && st.durationMs >= 4000) {
+              [3, 2].forEach((secLeft) => {
+                const tickSec = endSec - secLeft;
+                if (tickSec > accSec + 0.2) {
+                  mixCueIntoBuffer(buf, sr, tickSec, 'tick', 0, profile);
+                }
+              });
+            }
+            const cueSec = endSec - 1.0;
+            if (cueSec > accSec + 0.15) {
+              mixCueIntoBuffer(buf, sr, cueSec, 'pulsePrep', 1.0, profile);
+            }
+          } else if (ticksOn && !st.noTicks && st.type !== 'pulse' && st.durationMs >= 4000) {
             [3, 2, 1].forEach((secLeft) => {
               const tickSec = endSec - secLeft;
               if (tickSec > accSec + 0.2) {
@@ -6755,13 +7029,13 @@
         const buf = new Float32Array(Math.ceil(durSec * sr));
 
         if (type === 'demo') {
-          mixCueIntoBuffer(buf, sr, 0.02, 'soft', 0.25, profile);
-          mixCueIntoBuffer(buf, sr, 0.46, 'soft', 0.50, profile);
-          mixCueIntoBuffer(buf, sr, 0.92, 'contract', 1.0, profile);
-          mixCueIntoBuffer(buf, sr, 1.42, 'brake', 0.50, profile);
-          mixCueIntoBuffer(buf, sr, 1.92, 'rest', 0, profile);
+          mixCueIntoBuffer(buf, sr, 0.02, 'soft', 0.25, profile, 0);
+          mixCueIntoBuffer(buf, sr, 0.48, 'soft', 0.50, profile, 0.25);
+          mixCueIntoBuffer(buf, sr, 0.96, 'contract', 1.0, profile, 0.50);
+          mixCueIntoBuffer(buf, sr, 1.46, 'brake', 0.50, profile, 1.0);
+          mixCueIntoBuffer(buf, sr, 1.96, 'rest', 0, profile, 0.50);
         } else {
-          mixCueIntoBuffer(buf, sr, 0.01, type, pctBucket / 100, profile);
+          mixCueIntoBuffer(buf, sr, 0.01, type, pctBucket / 100, profile, 0);
         }
 
         fxWavCache[key] = encodeWavBlobUrl(buf, sr);
@@ -6902,7 +7176,6 @@
          5. DASHBOARD RENDERING & INCOGNITO TEXTS
          ========================================================= */
       function updateDashboard() {
-        const discreet = false;
         const lang = getLang();
         document.documentElement.lang = lang;
         applyStaticTranslations();
@@ -6910,18 +7183,18 @@
         renderPwaStatus();
 
         document.title = 'Vorn';
-        document.getElementById('hdr-kicker').textContent = discreet ? t('kickerStealth') : t('kicker');
+        document.getElementById('hdr-kicker').textContent = t('kicker');
         document.getElementById('hdr-title').textContent = t('welcome');
-        document.getElementById('hdr-sub').textContent = discreet ? t('subStealth') : t('sub');
+        document.getElementById('hdr-sub').textContent = t('sub');
         document.getElementById('btn-open-levels').textContent = t('programsBtn');
         document.getElementById('btn-open-goal').textContent = t('editGoal');
         document.getElementById('btn-quick-log').textContent = t('quickLog');
         document.getElementById('lbl-today-short').textContent = t('todayShort');
         document.getElementById('btn-workout-info').textContent = t('details') + ' ›';
-        document.getElementById('lbl-daily-activity').textContent = discreet ? t('dailyActivityStealth') : t('dailyActivity');
+        document.getElementById('lbl-daily-activity').textContent = t('dailyActivity');
         document.getElementById('btn-open-stats').textContent = t('statsBtn');
-        document.getElementById('btn-discreet').classList.toggle('active', discreet);
-        document.getElementById('btn-player-discreet').classList.toggle('active', discreet);
+        document.getElementById('btn-discreet').classList.toggle('active', stealthActive);
+        document.getElementById('btn-player-discreet').classList.toggle('active', stealthActive);
 
         // Continuity labels
         const contCardLabel = document.querySelector('#cont-box-streak').closest('.card').querySelector('.card-label');
@@ -6938,21 +7211,28 @@
         document.getElementById('btn-onb-finish').textContent = t('onbFinish');
         document.getElementById('btn-onb-import').textContent = t('onbImport');
         document.getElementById('btn-onb-skip').textContent = t('onbSkip');
+        document.querySelectorAll('#onb-lang-group .onb-lang-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.onbLang === lang);
+        });
         document.querySelector('.complete-title').textContent = t('doneTitle');
         document.querySelector('.feedback-title').textContent = t('effortTitle');
         document.getElementById('btn-complete-done').textContent = t('backOverview');
+        document.getElementById('btn-complete-repeat').textContent = t('repeatSession');
         document.getElementById('btn-complete-backup').textContent = t('backupNow');
 
         const active = getActiveWorkout();
         const durText = formatMinutes(estimateDurationSec(active)) + (lang === 'de' ? ' Min.' : ' min');
-        const cleanTitle = (function(raw) {
-          const parts = raw.split(/\s+[–—-]\s+/);
-          const core = parts.length > 1 ? parts.slice(1).join(' – ') : raw;
-          return core.replace(/\s*\([^)]*\)?/g, '').trim();
-        })(active.title);
-        document.getElementById('dash-workout-title').textContent = discreet
-          ? (appState.selectedMode === 'custom' ? 'Custom Rhythm' : 'Focus Program ' + active.id)
-          : cleanTitle;
+        const cleanTitle = (function(raw, isMaint) {
+          let base = raw;
+          if (isMaint && base.includes('·')) {
+            base = base.split('·').slice(1).join('·').trim();
+          } else {
+            const parts = base.split(/\s+[–—-]\s+/);
+            base = parts.length > 1 ? parts.slice(1).join(' – ') : base;
+          }
+          return base.replace(/\s*\([^)]*\)?/g, '').trim();
+        })(active.title, appState.selectedMode === 'maintenance');
+        document.getElementById('dash-workout-title').textContent = cleanTitle;
         document.getElementById('dash-sparkline').innerHTML = getSparklineSVG(active.pattern || 'standard');
 
         const modeChip = document.getElementById('dash-mode-chip');
@@ -6963,16 +7243,14 @@
         const lvlUpBtn = document.getElementById('btn-level-up');
 
         if (appState.selectedMode === 'maintenance') {
-          modeChip.textContent = discreet ? t('stealthPhase') : t('maintPhase');
+          modeChip.textContent = t('maintPhase');
           modeChip.className = 'program-kicker maintenance';
           progWrap.classList.add('hidden');
           lvlBanner.classList.add('hidden');
           document.getElementById('dash-workout-sub').textContent =
             'Rotation ' + ((appState.maintenanceIndex % MAINTENANCE_ROTATION_IDS.length) + 1) + '/' + MAINTENANCE_ROTATION_IDS.length + ' · ~' + durText;
         } else if (appState.selectedMode === 'level') {
-          modeChip.textContent = discreet
-            ? t('stealthPhase')
-            : (lang === 'de' ? 'Stufe ' + active.id + '/10' : 'Level ' + active.id + '/10');
+          modeChip.textContent = (lang === 'de' ? 'Stufe ' + active.id + '/10' : 'Level ' + active.id + '/10');
           modeChip.className = 'program-kicker';
           const target = active.targetSessions || 10;
           const pctLvl = Math.min(100, Math.round((doneInLevel / target) * 100));
@@ -7009,7 +7287,7 @@
         const todayCount = appState.history[getTodayKey()] || 0;
         const goal = appState.dailyGoal;
         const remaining = Math.max(0, goal - todayCount);
-        document.getElementById('dash-rank-pill').textContent = discreet ? 'Focus' : getUserRank();
+        document.getElementById('dash-rank-pill').textContent = getUserRank();
         document.getElementById('dash-goal-text').textContent = remaining === 0
           ? t('dailyGoalDone')
           : (remaining === 1 ? t('sessionsLeftOne') : t('sessionsLeftMany', { n: remaining }));
@@ -7024,13 +7302,24 @@
           heroRingFg.style.strokeDashoffset = (heroCirc * (1 - heroFrac)).toFixed(2);
         }
 
+        const releasedToday = (appState.releaseHistory && appState.releaseHistory[getTodayKey()]) || 0;
         const heroRelBtn = document.getElementById('btn-hero-release');
         if (heroRelBtn) {
-          const releasedToday = (appState.releaseHistory && appState.releaseHistory[getTodayKey()]) || 0;
-          const showHeroRel = todayCount >= goal || releasedToday > 0;
-          heroRelBtn.classList.toggle('hidden', !showHeroRel);
           heroRelBtn.classList.toggle('done', releasedToday > 0);
           heroRelBtn.textContent = releasedToday > 0 ? t('heroRelDone') : t('heroRelPill');
+        }
+        const qRandBtn = document.getElementById('btn-quick-random');
+        if (qRandBtn) {
+          qRandBtn.textContent = t('quickRandomPill');
+        }
+        const overtrainEl = document.getElementById('overtrain-note');
+        if (overtrainEl) {
+          const showOvertrain = todayCount >= Math.max(4, (goal || 3) + 2) && releasedToday === 0;
+          overtrainEl.classList.toggle('hidden', !showOvertrain);
+          if (showOvertrain) {
+            document.getElementById('overtrain-text').textContent = t('overtrainHint');
+            document.getElementById('btn-overtrain-release').textContent = t('overtrainBtn');
+          }
         }
 
         // Continuity Tiles
@@ -7076,10 +7365,10 @@
           }
         }
 
-        // 3. Version Update Restore Prompt
+        // 3. Version Update Restore Prompt (only when local data is empty)
         const updateBanner = document.getElementById('update-restore-banner');
         if (updateBanner) {
-          updateBanner.classList.toggle('hidden', !pendingUpdateRestorePrompt);
+          updateBanner.classList.toggle('hidden', !pendingUpdateRestorePrompt || (appState.totalSessions || 0) > 0);
         }
       }
 
@@ -7134,61 +7423,10 @@
       /* =========================================================
          6. SHEETS & SWIPE-DOWN GESTURE
          ========================================================= */
-      function updateFloatingPillUI() {
-        const pill = document.getElementById('floating-ctrl-pill');
-        if (!pill) return;
-        const anySheetOpen = document.querySelector('.sheet-backdrop.open') !== null;
-        const onbEl = document.getElementById('onboarding-overlay');
-        const onbOpen = onbEl && !onbEl.classList.contains('hidden');
-        const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden');
-        const completeOpen = playerOpen && !document.getElementById('player-complete-view').classList.contains('hidden');
-        const fakeListEl = document.getElementById('stealth-fake-list');
-        const fakeListOpen = stealthActive && fakeListEl && !fakeListEl.classList.contains('hidden');
-
-        pill.classList.toggle('hidden', anySheetOpen || onbOpen || completeOpen || fakeListOpen);
-        pill.classList.toggle('pos-stealth', stealthActive);
-        pill.classList.toggle('pos-player', !stealthActive && playerOpen);
-
-        const running = isWorkoutRunning() && !isPaused;
-        const paused = isWorkoutRunning() && isPaused;
-        const playBtn = document.getElementById('pill-btn-play');
-        if (playBtn) {
-          playBtn.textContent = running ? '❚❚' : '▶';
-          playBtn.classList.toggle('running', running);
-          playBtn.classList.toggle('paused', paused);
-        }
-      }
-
-      function stepViewPill(delta) {
-        if (!stealthActive) {
-          appState.stealthSkin = delta > 0
-            ? STEALTH_SKIN_ORDER[0]
-            : STEALTH_SKIN_ORDER[STEALTH_SKIN_ORDER.length - 1];
-          saveState();
-          enterStealthMode();
-          return;
-        }
-        const cur = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
-        const idx = STEALTH_SKIN_ORDER.indexOf(cur);
-        const nextIdx = idx + delta;
-        if (nextIdx < 0 || nextIdx >= STEALTH_SKIN_ORDER.length) {
-          exitStealthMode();
-        } else {
-          appState.stealthSkin = STEALTH_SKIN_ORDER[nextIdx];
-          saveState();
-          renderStealthSkinLayout();
-          updateStealthMetaThemeColor();
-          if (isWorkoutRunning() && !isPaused) {
-            syncWorkoutFromWallClock();
-          }
-        }
-      }
-
       function updateDockVisibility() {
         const anySheetOpen = document.querySelector('.sheet-backdrop.open') !== null;
         const playerOpen = !document.getElementById('player-overlay').classList.contains('hidden') || !document.getElementById('stealth-overlay').classList.contains('hidden');
         document.getElementById('start-dock').classList.toggle('hidden', anySheetOpen || playerOpen);
-        updateFloatingPillUI();
       }
 
       function openSheet(id) {
@@ -7284,6 +7522,7 @@
               '<span class="level-sessions-tag tabular">' + doneCount + '/' + targetCount + '</span>' +
               '</div>';
             btn.addEventListener('click', () => {
+              activeQuickLevelId = null;
               if (isLocked) {
                 activeTrialLevelId = lvl.id;
                 closeSheet('sheet-levels');
@@ -7291,7 +7530,7 @@
                 return;
               }
               activeTrialLevelId = null;
-        activeReleaseSession = false;
+              activeReleaseSession = false;
               appState.selectedMode = 'level';
               appState.selectedLevelId = lvl.id;
               saveState();
@@ -7357,17 +7596,21 @@
         const inpTeams = document.getElementById('inp-stealth-teams-name');
         if (inpWa) inpWa.value = appState.stealthWaName || '';
         if (inpTeams) inpTeams.value = appState.stealthTeamsName || '';
-        const curSkin = appState.stealthSkin || 'teams';
+        const curSkinPref = (appState.stealthSkin === 'auto' || STEALTH_SKIN_ORDER.includes(appState.stealthSkin)) ? appState.stealthSkin : 'auto';
         document.querySelectorAll('#stealth-skin-group .pill-opt').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.skin === curSkin);
+          btn.classList.toggle('active', btn.dataset.skin === curSkinPref);
         });
         const legEl = document.getElementById('stealth-skin-legend');
         if (legEl) {
           const isDe = getLang() === 'de';
+          const resolvedNow = resolveStealthSkin();
           const swipeHint = isDe
-            ? ' <strong>Steuer-Pille unten (‹ ▶ ›):</strong> Wechselt jederzeit zwischen <em>Standard ↔ Teams ↔ WhatsApp ↔ Instagram ↔ Artikel ↔ Chart</em> (<em>‹</em> gedrückt halten = sofort Standard). <strong>Wischen:</strong> Nach rechts = Standard, nach links = Stealth.'
-            : ' <strong>Floating Pill (‹ ▶ ›):</strong> Always visible to switch <em>Standard ↔ Teams ↔ Messenger ↔ Feed ↔ Reader ↔ Chart</em> (hold <em>‹</em> = instant Standard). <strong>Swipe:</strong> Right = Standard, Left = Stealth.';
+            ? ' <strong>1:1-Wischen:</strong> Nach links = direkt tarnen, nach rechts = direkt zurück. Spontaner Skin-Wechsel jederzeit über <em>‹</em> oben links im Stealth-Modus.'
+            : ' <strong>1:1 Swipe:</strong> Swipe left = instant camouflage, swipe right = straight back. Switch skins anytime via top-left <em>‹</em> inside Stealth.';
           const legends = {
+            auto: (isDe
+              ? '<strong>Smart Auto (Büro / Freizeit):</strong> Mo–Fr 08–18 Uhr automatisch <em>Team-Chat</em>, abends &amp; am Wochenende <em>Messenger</em> (aktuell: <em>' + (resolvedNow === 'teams' ? 'Team-Chat' : 'Messenger') + '</em>). Live-Instruktionen kommen als natürliche Chat-Nachrichten.'
+              : '<strong>Smart Auto (Work / Leisure):</strong> Mon–Fri 08:00–18:00 opens <em>Team Chat</em>, evenings &amp; weekends open <em>Messenger</em> (active now: <em>' + (resolvedNow === 'teams' ? 'Team Chat' : 'Messenger') + '</em>). Live cues arrive as natural incoming messages.') + swipeHint,
             messenger: (isDe
               ? '<strong>Start/Pause:</strong> Tippe auf <em>▶</em> oben rechts, das <em>Mikrofon</em> oder die Sprachnachricht. <strong>Live-Chat:</strong> Jede Aktion erscheint als natürliche eingehende Nachricht mit fetter Prozentzahl; <em>schreibt…</em> kündigt den nächsten Wechsel an.'
               : '<strong>Start/Pause:</strong> Tap <em>▶</em> top-right, the <em>Mic</em>, or the voice bar. <strong>Live Chat:</strong> Each cue arrives as a natural incoming message with bold percentage; <em>typing…</em> previews the next switch.') + swipeHint,
@@ -7375,7 +7618,7 @@
               ? '<strong>Start/Pause:</strong> Tippe auf <em>▶</em> oben rechts, das <em>Mikrofon</em> oder die Audio-Notiz. <strong>Live-Chat:</strong> Kollegen senden jede Phase als getarntes Projekt-Update mit fetter Prozentzahl; <em>schreibt…</em> kündigt Wechsel an.'
               : '<strong>Start/Pause:</strong> Tap <em>▶</em> top-right, the <em>Mic</em>, or the audio bar. <strong>Live Chat:</strong> Teammates send each cue as a natural project update with bold percentage; <em>typing…</em> previews transitions.') + swipeHint,
             chart: (isDe
-              ? '<strong>Start/Pause:</strong> Tippe auf <em>LIVE</em> oder <em>1D</em> (<em>MAX</em> stoppt bei Pause). <strong>Chiffre:</strong> Delta = Stufe (+0,25 % bis +1,00 %), <em>Nächster Tick</em> = Countdown.'
+              ? '<strong>Start/Pause:</strong> Tippe auf <em>LIVE</em> oder <em>1T</em> (<em>MAX</em> stoppt bei Pause). <strong>Chiffre:</strong> Delta = Stufe (+0,25 % bis +1,00 %), <em>Nächster Tick</em> = Countdown.'
               : '<strong>Start/Pause:</strong> Tap <em>LIVE</em> or <em>1D</em> (<em>MAX</em> resets when paused). <strong>Cipher:</strong> Delta = exact stage (+0.25% to +1.00%), <em>Next Tick</em> = countdown.') + swipeHint,
             feed: (isDe
               ? '<strong>Start/Pause:</strong> Tippe auf ein <em>Lesezeichen</em>. <strong>Chiffre:</strong> 5 Story-Balken oben &amp; Karussell-Punkte = Stufe, Herz = schnelle Pulse, Badge oben = Countdown.'
@@ -7384,7 +7627,7 @@
               ? '<strong>Start/Pause:</strong> Tippe auf <em>▶ Lesezeit</em> oder <em>Lesezeichen</em> unten rechts. <strong>Chiffre:</strong> Randbalken + 5 Punkte &amp; % unten = Spannung, <em>§ X</em> = Countdown.'
               : '<strong>Start/Pause:</strong> Tap <em>▶ read time</em> or bottom-right <em>Bookmark</em>. <strong>Cipher:</strong> Margin rails + 5 bottom dots &amp; % = tension, <em>§ X</em> = countdown.') + swipeHint
           };
-          legEl.innerHTML = legends[curSkin] || legends.chart;
+          legEl.innerHTML = legends[curSkinPref] || legends.auto;
         }
         document.querySelectorAll('#sound-profile-group .pill-opt').forEach((btn) => {
           btn.classList.toggle('active', btn.dataset.sound === appState.soundProfile);
@@ -7408,20 +7651,23 @@
         if (carbonLbl) carbonLbl.textContent = carbonOpen ? t('carbonUnlocked') : t('carbonLocked');
         const helpBtnSpan = document.querySelector('#btn-open-help span');
         if (helpBtnSpan) helpBtnSpan.textContent = t('helpBtnLbl');
+        const remTimes = Array.isArray(appState.reminderTimes) ? appState.reminderTimes : ['09:00', '14:00', '19:00'];
+        [0, 1, 2].forEach((idx) => {
+          const inp = document.getElementById('rem-time-' + idx);
+          if (inp) inp.value = remTimes[idx] || '';
+        });
         const verEl = document.getElementById('app-version-footer');
         if (verEl) verEl.textContent = 'Vorn v' + APP_VERSION + ' · Offline PWA';
       }
 
       function renderHelpSheet() {
-        const discreet = false;
-        document.getElementById('help-sheet-title').textContent = discreet ? t('helpTitleStealth') : t('helpTitle');
-        document.getElementById('help-sheet-body').innerHTML = discreet ? t('helpHtmlStealth') : t('helpHtml');
+        document.getElementById('help-sheet-title').textContent = t('helpTitle');
+        document.getElementById('help-sheet-body').innerHTML = t('helpHtml');
       }
 
       function renderPreviewSheet() {
         const w = getActiveWorkout();
-        const discreet = false;
-        document.getElementById('preview-title').textContent = discreet ? t('previewTitleStealth') : t('previewTitle');
+        document.getElementById('preview-title').textContent = t('previewTitle');
 
         const pathMap = {
           soft: 'M4 52 L34 52 L34 30 L170 30 L170 52 L296 52',
@@ -7436,7 +7682,8 @@
         document.getElementById('preview-curve-path').setAttribute('d', pathMap[w.pattern] || pathMap.standard);
 
         const list = document.getElementById('preview-steps-list');
-        const step1Desc = t('previewStep1', { s: w.downSec || 3 });
+        const dSec = w.downSec !== undefined ? Number(w.downSec) : 3;
+        const step1Desc = dSec > 0 ? t('previewStep1', { s: dSec }) : t('previewStep1Direct');
         const mainDesc = t('previewStep2', { reps: w.reps, sets: w.sets, c: w.contractSec, r: w.restSec });
         const pulseDesc = w.pulses > 0 ? t('previewStep3Pulses', { p: w.pulses }) : t('previewStep3None');
         list.innerHTML =
@@ -7445,9 +7692,7 @@
           '<div class="preview-step-row"><span class="preview-step-num">3</span><span>' + pulseDesc + '</span></div>';
 
         const dict = I18N[getLang()] || I18N.en;
-        document.getElementById('preview-tech-tip').textContent = discreet
-          ? t('tipStealth')
-          : (dict.tips[w.pattern] || dict.tips.standard);
+        document.getElementById('preview-tech-tip').textContent = dict.tips[w.pattern] || dict.tips.standard;
       }
 
       function renderMaintenancePanel() {
@@ -7461,7 +7706,15 @@
       }
 
       let pendingFeedbackAction = null;
+      let effortFeedbackSubmitted = false;
       function handleEffortFeedback(effort) {
+        if (effortFeedbackSubmitted) return;
+        effortFeedbackSubmitted = true;
+        document.querySelectorAll('.fb-btn').forEach((b) => {
+          const isSel = b.dataset.effort === effort;
+          b.classList.toggle('selected', isSel);
+          b.classList.toggle('locked-out', !isSel);
+        });
         if (activeTrialLevelId && (effort === 'good' || effort === 'easy')) {
           if (activeTrialLevelId > (appState.unlockedLevelId || 1)) {
             appState.unlockedLevelId = activeTrialLevelId;
@@ -7490,6 +7743,24 @@
         adviceBox.classList.remove('hidden');
         actionBtn.classList.add('hidden');
         pendingFeedbackAction = null;
+
+        if (lastCompletedQuickLevelId) {
+          adviceTxt.textContent = effort === 'hard' ? t('fbMaintHard') : t('fbQuickOk');
+          if (effort === 'hard') {
+            const offerBox = document.getElementById('release-offer-box');
+            if (offerBox) {
+              document.getElementById('release-offer-title').textContent = t('relOfferHardTitle');
+              document.getElementById('release-offer-sub').textContent = t('relOfferSub');
+              document.getElementById('btn-offer-start-release').textContent = t('relOfferTimerBtn');
+              document.getElementById('btn-offer-log-release').textContent = t('relOfferNoTimerBtn');
+              document.getElementById('btn-offer-log-release').disabled = false;
+              offerBox.classList.remove('hidden');
+            }
+          }
+          saveState();
+          updateDashboard();
+          return;
+        }
 
         if (appState.effortStreak && appState.effortStreak.type === effort) {
           appState.effortStreak.count += 1;
@@ -7546,9 +7817,26 @@
       let onbSelectedLevel = '3';
       let onbSelectedGoal = 3;
       function openOnboarding() {
+        if (appState.selectedMode === 'maintenance') {
+          onbSelectedLevel = 'maintenance';
+        } else {
+          const curLvl = Number(appState.selectedLevelId) || 3;
+          if ((appState.unlockedLevelId || 1) >= 10 || curLvl >= 6) onbSelectedLevel = 'all';
+          else onbSelectedLevel = curLvl <= 2 ? '1' : '3';
+        }
+        onbSelectedGoal = [1, 2, 3].includes(Number(appState.dailyGoal)) ? Number(appState.dailyGoal) : 3;
+        document.querySelectorAll('.onb-opt').forEach((b) => {
+          b.classList.toggle('selected', b.dataset.onbLevel === onbSelectedLevel);
+        });
+        document.querySelectorAll('.onb-rhythm-btn').forEach((b) => {
+          b.classList.toggle('selected', Number(b.dataset.onbGoal) === onbSelectedGoal);
+        });
+        const curLang = getLang();
+        document.querySelectorAll('#onb-lang-group .onb-lang-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.onbLang === curLang);
+        });
         document.getElementById('onboarding-overlay').classList.remove('hidden');
         document.getElementById('start-dock').classList.add('hidden');
-        updateFloatingPillUI();
       }
       function closeOnboarding() {
         document.getElementById('onboarding-overlay').classList.add('hidden');
@@ -7626,6 +7914,11 @@
 
         document.getElementById('stat-avg-week').textContent = getLang() === 'de' ? (sum28 / 28).toFixed(1).replace('.', ',') : (sum28 / 28).toFixed(1);
         document.getElementById('stat-best-streak').textContent = getBestStreak(1);
+        const relToday = (appState.releaseHistory && appState.releaseHistory[getTodayKey()]) || 0;
+        const relLblEl = document.getElementById('stat-release-lbl');
+        const relValEl = document.getElementById('stat-release-val');
+        if (relLblEl) relLblEl.textContent = t('statRelLbl');
+        if (relValEl) relValEl.textContent = t('statRelVal', { tot: appState.totalReleases || 0, day: relToday });
         document.getElementById('lbl-badges-heading').textContent = t('badgesHeading');
         document.getElementById('lbl-heatmap-heading').textContent = t('heatmapHeading');
         renderBadgesGrid();
@@ -7660,8 +7953,6 @@
         let pulseLineD = '';
         let pulseStartX = null;
         let pulseEndX = null;
-        let pulsePrepStartX = null;
-        let pulsePrepEndX = null;
         let releaseFinalStartX = null;
         let releaseFinalEndX = null;
         const setTransitions = [];
@@ -7672,10 +7963,6 @@
           const xEnd = GRAPH_CURSOR_X + (tSec + durSec) * GRAPH_PX_PER_SEC;
           const yTarget = levelToY(st.level || 0);
 
-          if (st.type === 'pulsePrep') {
-            pulsePrepStartX = xStart;
-            pulsePrepEndX = xEnd;
-          }
           if (st.type === 'setRest') {
             setTransitions.push({ xStart: xStart, xEnd: xEnd, nextSet: st.nextSetIndex || 2 });
           }
@@ -7752,15 +8039,10 @@
           };
 
           if (pulseStartX !== null && pulseEndX !== null) {
-            const bandX = pulsePrepStartX !== null ? pulsePrepStartX : pulseStartX;
-            const bandW = Math.max(4, pulseEndX - bandX);
+            const bandW = Math.max(4, pulseEndX - pulseStartX);
             mHtml +=
-              '<rect x="' + bandX.toFixed(1) + '" y="17" width="' + bandW.toFixed(1) + '" height="49" rx="4" fill="var(--phase-pulse)" fill-opacity="0.08" />';
-            if (pulsePrepStartX !== null && pulsePrepEndX !== null) {
-              mHtml +=
-                '<rect x="' + pulsePrepStartX.toFixed(1) + '" y="63.5" width="' + Math.max(2, pulsePrepEndX - pulsePrepStartX).toFixed(1) + '" height="3" rx="1.5" fill="var(--phase-pulse)" fill-opacity="0.55" />';
-            }
-            addTransitionMarker(bandX, t('graphPulseBadge'), 'var(--phase-pulse)');
+              '<rect x="' + pulseStartX.toFixed(1) + '" y="17" width="' + bandW.toFixed(1) + '" height="49" rx="4" fill="var(--phase-pulse)" fill-opacity="0.08" />';
+            addTransitionMarker(pulseStartX, t('graphPulseBadge'), 'var(--phase-pulse)');
           }
 
           setTransitions.forEach((tr) => {
@@ -7997,26 +8279,24 @@
         if (!step) return;
         const nextStep = playerSteps[currentStepIdx + 1];
         const color = getPhaseColor(step.type);
-        const discreet = false;
-        const minimalStealth = false;
-
         const w = getActiveWorkout();
-        const compactTitle = w.title.includes('–')
-          ? w.title.split('–')[1].replace(/\s*\([^)]*\)/g, '').trim()
-          : w.title.replace(/\s*\([^)]*\)/g, '').trim();
-        document.getElementById('player-level-title').textContent = discreet ? t('kickerStealth') : compactTitle;
+        const compactTitle = (function(raw, isMaint) {
+          let base = raw;
+          if (isMaint && base.includes('·')) base = base.split('·').slice(1).join('·').trim();
+          else if (base.includes('–')) base = base.split('–')[1].trim();
+          return base.replace(/\s*\([^)]*\)/g, '').trim();
+        })(w.title, !!w.isMaintenance);
+        document.getElementById('player-level-title').textContent = compactTitle;
 
-        document.getElementById('player-step-info').textContent = discreet ? t('pStealthMeta') : step.meta;
-        document.getElementById('phase-label').textContent = discreet ? (step.stealthLabel || step.label) : step.label;
+        document.getElementById('player-step-info').textContent = step.meta;
+        document.getElementById('phase-label').textContent = step.label;
         document.getElementById('phase-label').style.color = color;
-        document.getElementById('core-intensity').textContent = minimalStealth ? '' : (step.coreBadge || '');
-        document.getElementById('player-cue').textContent = minimalStealth
-          ? ''
-          : (discreet ? (step.stealthCue || step.cue) : step.cue);
+        document.getElementById('core-intensity').textContent = step.coreBadge || '';
+        document.getElementById('player-cue').textContent = step.cue;
         document.getElementById('ring-fg').style.stroke = color;
 
-        document.getElementById('profile-graph-card').classList.toggle('hidden', minimalStealth);
-        document.getElementById('player-next-up').classList.toggle('hidden', minimalStealth);
+        document.getElementById('profile-graph-card').classList.remove('hidden');
+        document.getElementById('player-next-up').classList.remove('hidden');
 
         const overlay = document.getElementById('player-overlay');
         if (overlay) overlay.style.setProperty('--ambient-tint', getAmbientBgColor(step.type));
@@ -8070,9 +8350,9 @@
         } else if (nextStep) {
           lastNextUpSec = initRemSec;
           const nextColor = getPhaseColor(nextStep.type);
-          const nextLbl = (step.type === 'pulsePrep' && nextStep.pulseTotal)
+          const nextLbl = (step.prePulse && nextStep.pulseTotal)
             ? t('nextPulsesCount', { n: nextStep.pulseTotal })
-            : (discreet ? (nextStep.stealthLabel || nextStep.label) : nextStep.label);
+            : nextStep.label;
           nextEl.innerHTML =
             '<span class="nu-time tabular" id="nu-sec">' + t('nextInSec', { s: initRemSec }) + '</span>' +
             '<span class="nu-arrow">→</span>' +
@@ -8188,7 +8468,11 @@
         pausedAccumulatedMs = 0;
         pauseStartedWallMs = 0;
         workoutSessionActive = true;
+        effortFeedbackSubmitted = false;
+        lastCompletedQuickLevelId = null;
         isPaused = false;
+        const ebStart = document.getElementById('stealth-effort-bar');
+        if (ebStart) ebStart.classList.add('hidden');
         playerMuted = appState.soundProfile === 'off';
         useAudioClock = false;
 
@@ -8237,7 +8521,7 @@
           setStealthChatTyping('messenger', false);
           setStealthChatTyping('teams', false);
           updateStealthIdleUI();
-          const curSkin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
+          const curSkin = resolveStealthSkin();
           if ((curSkin === 'messenger' || curSkin === 'teams') && playerSteps[0]) {
             pushStealthChatStepMessage(curSkin, playerSteps[0], 0, true);
           }
@@ -8300,10 +8584,16 @@
           }
           if (playerSteps[currentStepIdx]) {
             const st = playerSteps[currentStepIdx];
-            updateEdgeRails(st.type, getInterpolatedLevel(st, stepElapsedMs), !!st.ramp);
+            if (!stealthActive) {
+              updateEdgeRails(st.type, getInterpolatedLevel(st, stepElapsedMs), !!st.ramp);
+            }
           }
         }
-        updateFloatingPillUI();
+        if (isPaused) {
+          setStealthChatTyping('messenger', false);
+          setStealthChatTyping('teams', false);
+        }
+        if (stealthActive) updateStealthIdleUI();
       }
 
       function skipCurrentStep() {
@@ -8317,6 +8607,24 @@
         workoutStartWallMs -= jumpMs;
         if (useAudioClock && workoutAudio && currentWorkoutWavUrl) {
           try { workoutAudio.currentTime = Math.min((totalWorkoutMs + 100) / 1000, nextStepStartMs / 1000); } catch (e) {}
+        }
+        syncWorkoutFromWallClock();
+      }
+
+      function skipToPulseBlock() {
+        if (isPaused || !playerSteps.length) return;
+        const pulseIdx = playerSteps.findIndex((s, idx) => idx > currentStepIdx && s.isPulseBlock);
+        if (pulseIdx < 0) {
+          skipCurrentStep();
+          return;
+        }
+        const elapsedTotalMs = getCurrentElapsedWorkoutMs();
+        let targetMs = 0;
+        for (let i = 0; i < pulseIdx; i++) targetMs += playerSteps[i].durationMs;
+        const jumpMs = Math.max(0, targetMs - elapsedTotalMs);
+        workoutStartWallMs -= jumpMs;
+        if (useAudioClock && workoutAudio && currentWorkoutWavUrl) {
+          try { workoutAudio.currentTime = Math.min((totalWorkoutMs + 100) / 1000, targetMs / 1000); } catch (e) {}
         }
         syncWorkoutFromWallClock();
       }
@@ -8347,11 +8655,14 @@
         const wasRelease = activeReleaseSession;
         activeReleaseSession = false;
 
+        const completedQuickId = activeQuickLevelId;
         if (wasRelease) {
           recordReleaseCompletion();
         } else {
           recordCompletedSession();
         }
+        lastCompletedQuickLevelId = completedQuickId || null;
+        activeQuickLevelId = null;
 
         const todayKey = getTodayKey();
         triggerVibrate([80, 60, 120]);
@@ -8360,7 +8671,11 @@
         document.getElementById('player-remaining-total').textContent = t('remaining') + ': 0:00';
         document.getElementById('player-active-view').classList.add('hidden');
         document.getElementById('player-bottom-controls').classList.add('hidden');
-        document.querySelectorAll('.fb-btn').forEach((b) => b.classList.remove('selected'));
+        effortFeedbackSubmitted = false;
+        document.querySelectorAll('.fb-btn').forEach((b) => {
+          b.classList.remove('selected');
+          b.classList.remove('locked-out');
+        });
         document.getElementById('fb-advice-box').classList.add('hidden');
         document.getElementById('complete-feedback-card').classList.toggle('hidden', wasRelease);
         document.getElementById('player-complete-view').classList.remove('hidden');
@@ -8391,8 +8706,9 @@
         const isSunday = new Date().getDay() === 0;
         const showQuickBackup = !wasRelease && (isSunday || (appState.totalSessions > 0 && appState.totalSessions % 10 === 0));
         document.getElementById('btn-complete-backup').classList.toggle('hidden', !showQuickBackup);
+        const repBtn = document.getElementById('btn-complete-repeat');
+        if (repBtn) repBtn.classList.toggle('hidden', wasRelease);
         if (stealthActive) showStealthComplete(wasRelease);
-        updateFloatingPillUI();
       }
 
       function stopWorkout() {
@@ -8460,7 +8776,8 @@
             volume: appState.volume,
             countdownTicks: appState.countdownTicks,
             lightMode: appState.lightMode,
-            vibrate: appState.vibrate
+            vibrate: appState.vibrate,
+            reminderTimes: appState.reminderTimes || ['09:00', '14:00', '19:00']
           }
         }, null, 2);
 
@@ -8529,7 +8846,7 @@
             if (data.settings && typeof data.settings === 'object') {
               const s = data.settings;
               if (s.theme) appState.theme = s.theme;
-              if (s.stealthSkin && STEALTH_SKIN_ORDER.includes(s.stealthSkin)) appState.stealthSkin = s.stealthSkin;
+              if (s.stealthSkin && (s.stealthSkin === 'auto' || STEALTH_SKIN_ORDER.includes(s.stealthSkin))) appState.stealthSkin = s.stealthSkin;
               if (s.stealthOnLaunch !== undefined) appState.stealthOnLaunch = !!s.stealthOnLaunch;
               if (typeof s.stealthWaName === 'string') appState.stealthWaName = s.stealthWaName;
               if (typeof s.stealthTeamsName === 'string') appState.stealthTeamsName = s.stealthTeamsName;
@@ -8538,6 +8855,7 @@
               if (s.countdownTicks !== undefined) appState.countdownTicks = !!s.countdownTicks;
               if (s.lightMode) appState.lightMode = normalizeLightMode(s.lightMode);
               if (s.vibrate !== undefined) appState.vibrate = !!s.vibrate;
+              if (Array.isArray(s.reminderTimes) && s.reminderTimes.length === 3) appState.reminderTimes = s.reminderTimes.slice(0, 3);
             }
             appState.onboarded = true;
             appState.appVersion = APP_VERSION;
@@ -8551,9 +8869,13 @@
             } else {
               updateDashboard();
             }
-            msg.textContent = t('bkRestored', { f: file.name });
+            const okTxt = t('bkRestored', { f: file.name });
+            msg.textContent = okTxt;
+            showAppToast(okTxt, false);
           } catch (e) {
-            msg.textContent = t('bkInvalid');
+            const errTxt = t('bkInvalid');
+            msg.textContent = errTxt;
+            showAppToast(errTxt, true);
           }
           event.target.value = '';
         };
@@ -8720,7 +9042,7 @@
       };
 
       function isWorkoutRunning() {
-        return rafId !== null && playerSteps.length > 0;
+        return workoutSessionActive && playerSteps.length > 0;
       }
 
       let stealthChartNoise = 0;
@@ -8810,6 +9132,21 @@
       }
 
       const STEALTH_SKIN_ORDER = ['teams', 'messenger', 'feed', 'reader', 'chart'];
+      let stealthSessionOverrideSkin = null;
+
+      function resolveStealthSkin() {
+        if (stealthSessionOverrideSkin && STEALTH_SKIN_ORDER.includes(stealthSessionOverrideSkin)) {
+          return stealthSessionOverrideSkin;
+        }
+        const pref = appState.stealthSkin || 'auto';
+        if (pref === 'auto' || !STEALTH_SKIN_ORDER.includes(pref)) {
+          const now = new Date();
+          const day = now.getDay(); // 0=Sun .. 6=Sat
+          const hr = now.getHours();
+          return (day >= 1 && day <= 5 && hr >= 8 && hr < 18) ? 'teams' : 'messenger';
+        }
+        return pref;
+      }
 
       window.fallbackStealthImg = function (imgEl, seed) {
         if (!imgEl || imgEl.dataset.fbDone) return;
@@ -8973,6 +9310,7 @@
           );
         }
         lastStealthChatStepIdx = -1;
+        lastStealthChatPreIdx = -1;
         lastStealthChatSkin = skin;
         if (isWorkoutRunning() && playerSteps[currentStepIdx]) {
           pushStealthChatStepMessage(skin, playerSteps[currentStepIdx], currentStepIdx, true);
@@ -8981,6 +9319,7 @@
       }
 
       let lastStealthChatStepIdx = -1;
+      let lastStealthChatPreIdx = -1;
       let lastStealthChatSkin = null;
       let stealthChatTypingVisible = false;
 
@@ -8994,6 +9333,14 @@
         return h12 + ':' + mm + (hh >= 12 ? ' PM' : ' AM');
       }
 
+      function getInitials(str, fallback) {
+        const clean = String(str || '').trim();
+        if (!clean) return fallback || 'PS';
+        const parts = clean.split(/[\s\-·_]+/).filter(Boolean);
+        if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+        return clean.slice(0, 2).toUpperCase();
+      }
+
       function scrollStealthChatBottom() {
         const scrollArea = document.getElementById('stealth-scroll-area');
         if (scrollArea) {
@@ -9003,6 +9350,7 @@
 
       function clearStealthChatLiveFeed() {
         lastStealthChatStepIdx = -1;
+        lastStealthChatPreIdx = -1;
         stealthChatTypingVisible = false;
         ['wa-live-feed', 'teams-live-feed'].forEach((id) => {
           const el = document.getElementById(id);
@@ -9027,9 +9375,12 @@
         const isDe = getLang() === 'de';
         const isTeams = skin === 'teams';
         const pct = Math.round((step.level || 0) * 100);
-        const pctTag = '<span class="chat-live-val">' + (isDe ? (pct + ' %') : (pct + '%')) + '</span>';
-        const zeroTag = '<span class="chat-live-val">' + (isDe ? '0 %' : '0%') + '</span>';
-        const fullTag = '<span class="chat-live-val">' + (isDe ? '100 %' : '100%') + '</span>';
+        const prevStep = stepIdx > 0 ? playerSteps[stepIdx - 1] : null;
+        const prevPct = prevStep ? Math.round((prevStep.level || 0) * 100) : 0;
+        const dirArrow = pct > prevPct ? '↑ ' : (pct < prevPct ? '↓ ' : '');
+        const pctTag = '<span class="chat-live-val">' + dirArrow + (isDe ? (pct + ' %') : (pct + '%')) + '</span>';
+        const zeroTag = '<span class="chat-live-val">' + (prevPct > 0 ? '↓ ' : '') + (isDe ? '0 %' : '0%') + '</span>';
+        const fullTag = '<span class="chat-live-val">' + (prevPct < 100 ? '↑ ' : '') + (isDe ? '100 %' : '100%') + '</span>';
         const pick = (arr) => arr[Math.abs(stepIdx) % arr.length];
 
         if (step.type === 'prep') {
@@ -9055,14 +9406,15 @@
         }
 
         if (step.type === 'releaseRest') {
-          const restIdx = Math.floor(stepIdx / 2);
+          const restIdx = step.relIdx !== undefined ? step.relIdx : Math.floor(stepIdx / 2);
           const deList = [
             'Und zurück auf ' + zeroTag + ' – Schultern &amp; Kiefer einfach fallen lassen.',
             'Wieder ' + zeroTag + ' – Nacken locker, gar keinen Stress.',
             'Ganz entspannt bei ' + zeroTag + ' – ruhig in den Bauch atmen.',
             zeroTag + ' – mit dem Ausatmen noch etwas weiter runterfahren.',
             'Komplett auf ' + zeroTag + ' – bequem sitzen, Beine ganz locker.',
-            zeroTag + ' – einfach alles schwer nach unten sinken lassen.'
+            zeroTag + ' – einfach alles schwer nach unten sinken lassen.',
+            'Fast schwerelos bei ' + zeroTag + ' – letzten Rest einfach abgeben.'
           ];
           const enList = [
             'Drop back to ' + zeroTag + ' — let jaw &amp; shoulders fall heavy.',
@@ -9070,9 +9422,10 @@
             'Easy at ' + zeroTag + ' — calm low breath, keep your belly soft.',
             zeroTag + ' — let go a little deeper with every exhale.',
             'Full ' + zeroTag + ' — sit heavy, keep legs completely loose.',
-            zeroTag + ' — let everything settle downward, zero pushing.'
+            zeroTag + ' — let everything settle downward, zero pushing.',
+            'Nearly weightless at ' + zeroTag + ' — release the last bit of tone.'
           ];
-          return (isDe ? deList : enList)[Math.min(5, Math.max(0, restIdx))];
+          return (isDe ? deList : enList)[Math.min(6, Math.max(0, restIdx))];
         }
 
         if (step.type === 'releaseFinal') {
@@ -9084,20 +9437,6 @@
           return isDe
             ? 'Alles komplett auf ' + zeroTag + ' – jetzt einfach kurz gar nichts tun und nachspüren.'
             : 'Fully down to ' + zeroTag + ' — just stay quiet and let it settle.';
-        }
-
-        if (step.type === 'pulsePrep') {
-          const nextSt = playerSteps[stepIdx + 1];
-          const pCnt = (nextSt && nextSt.pulseTotal) ? nextSt.pulseTotal : 6;
-          const cntTag = '<span class="chat-live-val">' + pCnt + '</span>';
-          if (isTeams) {
-            return isDe
-              ? 'Gleich kommen ' + cntTag + ' kurze Checks im schnellen Takt.'
-              : 'Coming up next: ' + cntTag + ' quick checks in rapid rhythm.';
-          }
-          return isDe
-            ? 'Gleich ' + cntTag + ' kurze Pings hintereinander – bereit?'
-            : cntTag + ' quick pings coming right up — ready?';
         }
 
         if (step.type === 'setRest') {
@@ -9115,7 +9454,7 @@
           if (isTeams) {
             return isDe
               ? pick([
-                  'Fahren kontrolliert auf ' + pctTag + ' runter – nicht abrupt abbrechen.',
+                  'Kontrolliert auf ' + pctTag + ' abbremsen – nicht abrupt abbrechen.',
                   'Kurz bei ' + pctTag + ' abfangen, bevor wir ganz rausgehen.'
                 ])
               : pick([
@@ -9132,6 +9471,18 @@
                 'Ease down to ' + pctTag + ' — don’t drop it all at once.',
                 'Quick stop at ' + pctTag + ' on the way down.'
               ]);
+        }
+
+        if (step.prePulse) {
+          const cntTag = '<span class="chat-live-val">' + (step.nextPulseCount || 6) + '</span>';
+          if (isTeams) {
+            return isDe
+              ? 'Zurück auf ' + zeroTag + ' – danach direkt ' + cntTag + ' kurze Checks im schnellen Takt.'
+              : 'Back to ' + zeroTag + ' — right after this: ' + cntTag + ' quick checks in rapid rhythm.';
+          }
+          return isDe
+            ? 'Kurz ' + zeroTag + ' Pause – danach direkt ' + cntTag + ' kurze Pings hintereinander.'
+            : 'Quick ' + zeroTag + ' breather — then ' + cntTag + ' rapid pings right away.';
         }
 
         if (step.type === 'rest') {
@@ -9170,21 +9521,21 @@
           if ((step.level || 0) >= 0.55) {
             if (isTeams) {
               return isDe
-                ? 'Fahren die Last fließend hoch Richtung ' + fullTag + '.'
+                ? 'Last fließend hoch Richtung ' + fullTag + '.'
                 : 'Ramping load smoothly up toward ' + fullTag + '.';
             }
             return isDe
-              ? 'Geht langsam hoch Richtung ' + fullTag + ' – schön gleichmäßig.'
+              ? 'Langsam hoch Richtung ' + fullTag + ' – schön gleichmäßig.'
               : 'Building smoothly up toward ' + fullTag + '.';
           }
           if (isTeams) {
             return isDe
-              ? 'Nehmen den Druck fließend wieder runter Richtung ' + zeroTag + '.'
+              ? 'Druck fließend wieder runter Richtung ' + zeroTag + '.'
               : 'Easing capacity smoothly back down toward ' + zeroTag + '.';
           }
           return isDe
-            ? 'Und wieder ganz weich runter Richtung ' + zeroTag + '.'
-            : 'And easing gently back down toward ' + zeroTag + '.';
+            ? 'Wieder ganz weich runter Richtung ' + zeroTag + '.'
+            : 'Easing gently back down toward ' + zeroTag + '.';
         }
 
         // Active tension holds (20..100%)
@@ -9192,28 +9543,28 @@
           if (isTeams) {
             return isDe
               ? pick([
-                  'Volle Auslastung (' + fullTag + ') – kurz stabil oben halten.',
+                  'Volle Auslastung (' + fullTag + ') – stabil oben halten.',
                   'Peak-Phase bei ' + fullTag + ', sauber durchziehen.',
-                  'Maximalwert ' + fullTag + ' erreicht, ruhig oben bleiben.',
-                  'Jetzt kurz ' + fullTag + ' Fokus auf den Abschnitt.'
+                  'Maximalwert ' + fullTag + ', ruhig oben bleiben.',
+                  'Kurz ' + fullTag + ' Fokus auf den Abschnitt.'
                 ])
               : pick([
                   'Full capacity (' + fullTag + ') — keep it steady at the top.',
                   'Peak window at ' + fullTag + ', hold clean.',
-                  'Hitting ' + fullTag + ' now — stay steady.',
+                  'Hitting ' + fullTag + ' — stay steady.',
                   'Short push at ' + fullTag + ' for this section.'
                 ]);
           }
           return isDe
             ? pick([
-                'Volle ' + fullTag + ' – kurz stabil oben halten!',
-                'Jetzt ganz rauf auf ' + fullTag + ' und ruhig atmen.',
+                'Volle ' + fullTag + ' – stabil oben halten!',
+                'Ganz rauf auf ' + fullTag + ' und ruhig atmen.',
                 'Spitze bei ' + fullTag + ' – kurz bleiben.',
                 'Kurz ' + fullTag + ' geben, gleich ist Pause.'
               ])
             : pick([
                 'Full ' + fullTag + ' — hold steady at the top!',
-                'All the way to ' + fullTag + ' now, keep breathing.',
+                'All the way to ' + fullTag + ', keep breathing.',
                 'Peak at ' + fullTag + ' — stay solid.',
                 'Quick ' + fullTag + ' push, break is right after.'
               ]);
@@ -9222,38 +9573,46 @@
         if (isTeams) {
           return isDe
             ? pick([
-                'Auslastung jetzt bei ' + pctTag + ' – stabil halten.',
-                'Sind im Plan bei ' + pctTag + ', kurz genau so lassen.',
-                'Zielwert für diesen Block liegt bei ' + pctTag + '.',
-                'Steuern wir sauber auf ' + pctTag + ' ein.'
+                'Auslastung auf ' + pctTag + ' – stabil halten.',
+                'Zielwert ' + pctTag + ', kurz genau so lassen.',
+                'Steuern sauber auf ' + pctTag + ' ein.',
+                'Im Plan bei ' + pctTag + ' halten.'
               ])
             : pick([
-                'Load is sitting at ' + pctTag + ' — hold steady here.',
-                'Tracking right on ' + pctTag + ', keep it right there.',
+                'Load to ' + pctTag + ' — hold steady here.',
+                'Tracking right on ' + pctTag + ', keep it there.',
                 'Target for this block is ' + pctTag + '.',
-                'Dialing this step cleanly to ' + pctTag + '.'
+                'Dialing cleanly to ' + pctTag + '.'
               ]);
         }
         return isDe
           ? pick([
-              'Bin bei ' + pctTag + ' – kurz genau so halten.',
-              'Halten wir hier locker bei ' + pctTag + '.',
-              'Jetzt ruhig auf ' + pctTag + ' einpendeln.',
-              'Stehen gerade bei ' + pctTag + ', kurz bleiben.'
+              'Auf ' + pctTag + ' – kurz genau so halten.',
+              'Halten wir locker bei ' + pctTag + '.',
+              'Ruhig auf ' + pctTag + ' einpendeln.',
+              'Stehen bei ' + pctTag + ', kurz bleiben.'
             ])
           : pick([
-              'At ' + pctTag + ' now — hold it steady.',
-              'Sitting nicely at ' + pctTag + ', keep it right there.',
+              'To ' + pctTag + ' — hold it steady.',
+              'Sitting nicely at ' + pctTag + ', keep it there.',
               'Dialing in ' + pctTag + ' for a moment.',
               'Right around ' + pctTag + ' — stay smooth.'
             ]);
       }
 
-      function appendStealthIncomingBubble(skin, bodyHtml, extraId) {
+      function appendStealthIncomingBubble(skin, bodyHtml, extraId, stepIdxAttr, initialState, phaseColor) {
         const feed = document.getElementById(skin === 'messenger' ? 'wa-live-feed' : 'teams-live-feed');
         if (!feed) return null;
         const isDe = getLang() === 'de';
         const nowTime = formatStealthClockNow();
+        const stateCls = initialState ? (' chat-state-' + initialState) : '';
+        const idxAttr = (stepIdxAttr !== undefined && stepIdxAttr !== null) ? (' data-step-idx="' + stepIdxAttr + '"') : '';
+        const colorStyle = phaseColor ? (' style="--chat-phase-color:' + phaseColor + ';"') : '';
+        const cueSpan = initialState
+          ? '<span class="chat-cue-tag tabular"><span class="chat-cue-dot"></span><span class="chat-cue-txt">' +
+              (initialState === 'active' ? (isDe ? 'Jetzt' : 'Now') : (isDe ? 'Gleich' : 'Next')) +
+            '</span></span>'
+          : '';
         let nodeHtml = '';
 
         if (skin === 'teams') {
@@ -9270,17 +9629,17 @@
               ];
           const s = senders[feed.children.length % senders.length];
           nodeHtml =
-            '<div class="teams-row chat-msg-in"' + (extraId ? ' id="' + extraId + '"' : '') + '>' +
+            '<div class="teams-row chat-msg-in' + stateCls + '"' + (extraId ? ' id="' + extraId + '"' : '') + idxAttr + colorStyle + '>' +
               '<div class="teams-avatar" style="background:' + s.bg + ';">' + s.init + '</div>' +
               '<div class="teams-bubble">' +
                 '<div class="teams-msg-head"><span class="teams-sender">' + s.name + '</span><span class="teams-time">' + nowTime + '</span></div>' +
-                '<div class="chat-live-body">' + bodyHtml + '</div>' +
+                '<div class="chat-live-body">' + cueSpan + bodyHtml + '</div>' +
               '</div>' +
             '</div>';
         } else {
           nodeHtml =
-            '<div class="chat-bubble in wa-tail-in chat-msg-in"' + (extraId ? ' id="' + extraId + '"' : '') + '>' +
-              '<span class="chat-live-body">' + bodyHtml + '</span>' +
+            '<div class="chat-bubble in wa-tail-in chat-msg-in' + stateCls + '"' + (extraId ? ' id="' + extraId + '"' : '') + idxAttr + colorStyle + '>' +
+              '<span class="chat-live-body">' + cueSpan + bodyHtml + '</span>' +
               '<span class="wa-inline-meta">' + nowTime + '</span>' +
             '</div>';
         }
@@ -9293,35 +9652,88 @@
         return feed.lastElementChild;
       }
 
-      function updateStealthLivePulseBubble(skin, step) {
+      function markStealthChatBubblesPast(skin, activeIdx) {
+        const feed = document.getElementById(skin === 'messenger' ? 'wa-live-feed' : 'teams-live-feed');
+        if (!feed) return;
+        feed.querySelectorAll('[data-step-idx]').forEach((el) => {
+          const idx = Number(el.dataset.stepIdx);
+          if (activeIdx === null || idx < activeIdx) {
+            el.classList.remove('chat-state-active', 'chat-state-upcoming');
+            el.classList.add('chat-state-past');
+          }
+        });
+      }
+
+      function promoteStealthBubbleActive(el, phaseColor) {
+        if (!el) return;
+        const isDe = getLang() === 'de';
+        el.classList.remove('chat-state-upcoming', 'chat-state-past');
+        el.classList.add('chat-state-active');
+        if (phaseColor) el.style.setProperty('--chat-phase-color', phaseColor);
+        const cueTxt = el.querySelector('.chat-cue-txt');
+        if (cueTxt) cueTxt.textContent = isDe ? 'Jetzt' : 'Now';
+      }
+
+      let stealthOutReplyIdx = 0;
+      function appendStealthOutgoingReply(skin) {
+        const feed = document.getElementById(skin === 'messenger' ? 'wa-live-feed' : 'teams-live-feed');
+        if (!feed) return;
+        const isDe = getLang() === 'de';
+        const nowTime = formatStealthClockNow();
+        const replies = skin === 'teams'
+          ? (isDe
+              ? ['Passt, bin dran.', 'Alles klar, schaue ich mir direkt an.', 'Verstanden, danke für das Update!']
+              : ['Got it, on it now.', 'Sounds good, reviewing right away.', 'Thanks for the update!'])
+          : (isDe
+              ? ['Alles klar 👍', 'Passt perfekt!', 'Super, melde mich gleich.']
+              : ['Sounds good 👍', 'Works for me!', 'Great, will text shortly.']);
+        const text = replies[stealthOutReplyIdx % replies.length];
+        stealthOutReplyIdx += 1;
+        const nodeHtml = skin === 'teams'
+          ? '<div class="teams-row out chat-msg-in"><div class="teams-bubble">' + text + '<div class="chat-meta">' + nowTime + ' <span class="teams-read-eye">👁</span></div></div></div>'
+          : '<div class="chat-bubble out wa-tail-out chat-msg-in">' + text + '<span class="wa-inline-meta">' + nowTime + ' <span class="wa-check">✓✓</span></span></div>';
+        feed.insertAdjacentHTML('beforeend', nodeHtml);
+        while (feed.children.length > 10) feed.removeChild(feed.firstElementChild);
+        scrollStealthChatBottom();
+      }
+
+      function updateStealthLivePulseBubble(skin, step, isPreview, previewSec) {
         const isDe = getLang() === 'de';
         const isTeams = skin === 'teams';
         const pId = (skin === 'messenger' ? 'wa' : 'teams') + '-live-pulse-bubble';
-        const isSqueeze = step.type === 'pulse';
-        const pCur = step.pulseIndex || 1;
+        const isSqueeze = !isPreview && step.type === 'pulse';
+        const pCur = isPreview ? 0 : (step.pulseIndex || 1);
         const pTot = step.pulseTotal || 1;
-        const pctWidth = Math.min(100, Math.round((pCur / Math.max(1, pTot)) * 100));
+        const pctWidth = isPreview ? 0 : Math.min(100, Math.round((pCur / Math.max(1, pTot)) * 100));
         const labelTxt = isTeams
           ? (isDe ? 'Schneller Abgleich' : 'Quick check')
           : (isDe ? 'Kurzer Ping' : 'Quick ping');
-        const stateTxt = isSqueeze
-          ? (isDe ? 'Aktiv' : 'Active')
-          : (isDe ? 'Locker' : 'Clear');
+        const stateTxt = isPreview
+          ? ((isDe ? 'in ' : 'in ') + Math.max(1, previewSec || 1) + 's')
+          : (isSqueeze ? (isDe ? 'Aktiv' : 'Active') : (isDe ? 'Locker' : 'Clear'));
 
         const innerHtml =
           '<div class="chat-pulse-live-row">' +
-            '<span>' + labelTxt + ' · <span class="chat-live-val tabular">' + pCur + ' / ' + pTot + '</span></span>' +
+            '<span>' + labelTxt + ' · <span class="chat-live-val tabular">' + (isPreview ? (pTot + '×') : (pCur + ' / ' + pTot)) + '</span></span>' +
             '<span class="chat-pulse-pill' + (isSqueeze ? '' : ' is-rest') + '"><span class="chat-pulse-dot"></span>' + stateTxt + '</span>' +
           '</div>' +
           '<div class="chat-pulse-track"><div class="chat-pulse-fill' + (isSqueeze ? '' : ' is-rest') + '" style="width:' + pctWidth + '%;"></div></div>';
 
         const existing = document.getElementById(pId);
         if (existing) {
+          existing.classList.toggle('chat-state-upcoming', !!isPreview);
+          existing.classList.toggle('chat-state-active', !isPreview);
+          existing.classList.remove('chat-state-past');
+          existing.style.setProperty('--chat-phase-color', '#E86A42');
           const bodyEl = existing.querySelector('.chat-live-body');
           if (bodyEl) bodyEl.innerHTML = innerHtml;
-          scrollStealthChatBottom();
         } else {
-          appendStealthIncomingBubble(skin, innerHtml, pId);
+          appendStealthIncomingBubble(skin, innerHtml, pId, null, isPreview ? 'upcoming' : 'active', '#E86A42');
+          const created = document.getElementById(pId);
+          if (created) {
+            const cueTag = created.querySelector('.chat-cue-tag');
+            if (cueTag) cueTag.remove();
+          }
         }
       }
 
@@ -9331,17 +9743,66 @@
         lastStealthChatStepIdx = stepIdx;
         lastStealthChatSkin = skin;
         setStealthChatTyping(skin, false);
+        markStealthChatBubblesPast(skin, stepIdx);
 
         if (step.isPulseBlock) {
-          updateStealthLivePulseBubble(skin, step);
+          updateStealthLivePulseBubble(skin, step, false, 0);
+          return;
+        }
+
+        const feed = document.getElementById(skin === 'messenger' ? 'wa-live-feed' : 'teams-live-feed');
+        const existing = feed && feed.querySelector('[data-step-idx="' + stepIdx + '"]');
+        const pColor = getStealthPhaseColor(step.type);
+        if (existing) {
+          promoteStealthBubbleActive(existing, pColor);
+          scrollStealthChatBottom();
           return;
         }
         const msgHtml = buildDisguisedChatText(skin, step, stepIdx);
-        appendStealthIncomingBubble(skin, msgHtml, null);
+        appendStealthIncomingBubble(skin, msgHtml, null, stepIdx, 'active', pColor);
+      }
+
+      function syncStealthChatPreview(skin, step, stepIdx, stepElapsed, nextStep) {
+        if (!step || !nextStep || isPaused || step.isPulseBlock) {
+          setStealthChatTyping(skin, false);
+          return;
+        }
+        const remainingMs = Math.max(0, step.durationMs - stepElapsed);
+        // Lead time: 2.5s before long steps end, or 350ms after short 2s rungs start (~1.65s reading head-start!)
+        const leadMs = step.durationMs <= 2800
+          ? Math.max(1200, step.durationMs - 350)
+          : Math.min(2500, step.durationMs - 500);
+
+        const nextIdx = stepIdx + 1;
+        const secUntilNext = Math.max(1, Math.ceil(remainingMs / 1000));
+        const isDe = getLang() === 'de';
+
+        if (remainingMs <= leadMs) {
+          setStealthChatTyping(skin, false);
+          if (nextStep.isPulseBlock) {
+            updateStealthLivePulseBubble(skin, nextStep, true, secUntilNext);
+            return;
+          }
+          const feed = document.getElementById(skin === 'messenger' ? 'wa-live-feed' : 'teams-live-feed');
+          let preEl = feed && feed.querySelector('[data-step-idx="' + nextIdx + '"]');
+          if (!preEl && lastStealthChatPreIdx !== nextIdx) {
+            lastStealthChatPreIdx = nextIdx;
+            const msgHtml = buildDisguisedChatText(skin, nextStep, nextIdx);
+            preEl = appendStealthIncomingBubble(skin, msgHtml, null, nextIdx, 'upcoming', getStealthPhaseColor(nextStep.type));
+          }
+          if (preEl) {
+            const cueTxt = preEl.querySelector('.chat-cue-txt');
+            if (cueTxt) cueTxt.textContent = (isDe ? 'Gleich · ' : 'Next · ') + secUntilNext + 's';
+          }
+        } else {
+          // Show subtle "typing…" right before the early preview bubble slides in (for phases >= 4.5s)
+          const showTyping = step.durationMs >= 4500 && remainingMs <= leadMs + 1300;
+          setStealthChatTyping(skin, showTyping);
+        }
       }
 
       function renderStealthSkinLayout() {
-        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
+        const skin = resolveStealthSkin();
         const isDe = getLang() === 'de';
         const ov = document.getElementById('stealth-overlay');
         STEALTH_SKIN_ORDER.forEach((s) => {
@@ -9366,7 +9827,10 @@
           : (isDe ? 'Nachricht' : 'Message');
         document.getElementById('btn-chat-plus').textContent = skin === 'teams' ? 'A✎' : '+';
 
-        // Adaptive topbar avatar & presence dot
+        const waCustom = (appState.stealthWaName || '').trim() || 'Alex M.';
+        const teamsCustom = (appState.stealthTeamsName || '').trim() || (isDe ? 'Projekt-Sync' : 'Project Sync');
+
+        // Adaptive topbar avatar & presence dot with dynamic initials
         const avEl = document.getElementById('stealth-top-avatar');
         const avImg = document.getElementById('stealth-avatar-img');
         const avTxt = document.getElementById('stealth-avatar-initials');
@@ -9375,11 +9839,15 @@
         if (presDot) presDot.classList.toggle('hidden', skin !== 'teams');
         if (skin === 'teams') {
           if (avImg) avImg.style.display = 'none';
-          if (avTxt) { avTxt.style.display = 'inline'; avTxt.textContent = 'PS'; }
+          if (avTxt) { avTxt.style.display = 'inline'; avTxt.textContent = getInitials(teamsCustom, 'PS'); }
           if (avEl) avEl.style.background = 'linear-gradient(135deg,#4F52B2,#6264A7)';
         } else {
-          if (avImg) avImg.style.display = 'block';
-          if (avTxt) { avTxt.style.display = 'none'; avTxt.textContent = 'AM'; }
+          const imgFailed = avImg && (avImg.dataset.loadErr === '1' || (avImg.complete && avImg.naturalWidth === 0));
+          if (avImg) avImg.style.display = imgFailed ? 'none' : 'block';
+          if (avTxt) {
+            avTxt.textContent = getInitials(waCustom, 'AM');
+            avTxt.style.display = imgFailed ? 'inline' : 'none';
+          }
           if (avEl) avEl.style.background = 'linear-gradient(135deg,#2B5876,#4E4376)';
         }
 
@@ -9387,9 +9855,6 @@
           document.getElementById('teams-tab-files').textContent = isDe ? 'Dateien' : 'Files';
           document.getElementById('teams-tab-more').textContent = isDe ? 'Mehr' : 'More';
         }
-
-        const waCustom = (appState.stealthWaName || '').trim() || 'Alex M.';
-        const teamsCustom = (appState.stealthTeamsName || '').trim() || (isDe ? 'Projekt-Sync' : 'Project Sync');
         const titles = {
           messenger: waCustom,
           teams: teamsCustom,
@@ -9511,7 +9976,6 @@
           document.getElementById('reader-rail-l').style.transform = 'translate3d(0, 100%, 0)';
           document.getElementById('reader-rail-r').style.transform = 'translate3d(0, 100%, 0)';
         }
-        updateFloatingPillUI();
       }
 
       function updateStealthMetaThemeColor() {
@@ -9523,7 +9987,7 @@
           return;
         }
         const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
+        const skin = resolveStealthSkin();
         const lightMap = { messenger: '#F6F6F6', teams: '#FFFFFF', chart: '#FFFFFF', feed: '#FFFFFF', reader: '#FFFFFF' };
         const darkMap = { messenger: '#1F2C34', teams: '#29292E', chart: '#0B0D10', feed: '#000000', reader: '#121212' };
         metaEl.setAttribute('content', (isDark ? darkMap : lightMap)[skin] || '#FFFFFF');
@@ -9535,14 +9999,22 @@
         const isDe = getLang() === 'de';
         const waName = (appState.stealthWaName || '').trim() || 'Alex M.';
         const teamsName = (appState.stealthTeamsName || '').trim() || (isDe ? 'Projekt-Sync' : 'Project Sync');
-        const curSkin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
+        const curSkin = resolveStealthSkin();
         const rows = [
-          { skin: 'teams', av: 'PS', bg: '#4F52B2', name: teamsName, time: '14:11', msg: isDe ? 'Sarah Klein: Super, ich habe die Agenda ergänzt.' : 'Hannah Meyer: Updated tomorrow’s agenda.' },
-          { skin: 'messenger', av: waName.slice(0, 2).toUpperCase(), bg: '#2B5876', name: waName, time: '14:18', msg: isDe ? 'Top, bringe ich mit. Bis gleich!' : 'Got it — see you shortly!' },
+          { skin: 'teams', av: getInitials(teamsName, 'PS'), bg: '#4F52B2', name: teamsName, time: '14:11', msg: isDe ? 'Sarah Klein: Super, ich habe die Agenda ergänzt.' : 'Hannah Meyer: Updated tomorrow’s agenda.' },
+          { skin: 'messenger', av: getInitials(waName, 'AM'), bg: '#2B5876', name: waName, time: '14:18', msg: isDe ? 'Top, bringe ich mit. Bis gleich!' : 'Got it — see you shortly!' },
           { skin: 'feed', av: 'NA', bg: '#5D4037', name: 'nordic.architecture', time: '2h', msg: isDe ? 'Neuer Beitrag im Architektur-Feed' : 'New post in Architecture Feed' },
           { skin: 'reader', av: 'J14', bg: '#2E7D6F', name: isDe ? 'Journal · Ausgabe 14' : 'Journal · Issue 14', time: '4 Min.', msg: isDe ? 'Stille Materialien in modernen Arbeitsräumen' : 'Quiet Materials in Modern Workspaces' },
           { skin: 'chart', av: 'ETF', bg: '#1E5C7B', name: 'VRN Global Core · XETRA', time: '14:05', msg: '140,00 € · +0,84 %' }
         ];
+        const relRowHtml =
+          '<div class="fake-list-row" id="fake-list-start-release" style="margin-top:6px;">' +
+            '<div class="fake-list-av" style="background:#5E839E;">2m</div>' +
+            '<div class="fake-list-body">' +
+              '<div class="fake-list-top"><span class="fake-list-name">' + (isDe ? 'Kurzer Abgleich (2 Min.)' : 'Quick Reset (2 min)') + '</span><span class="fake-list-time">' + (isDe ? 'Lösen' : 'Reset') + '</span></div>' +
+              '<div class="fake-list-msg">' + (isDe ? 'Kontrast-Lösen · 40 → 30 → 20 → 10 %' : 'Contrast release · 40 → 30 → 20 → 10%') + '</div>' +
+            '</div>' +
+          '</div>';
         listEl.innerHTML =
           '<div class="fake-list-search">' + (isDe ? '🔍 Suchen oder Chat wechseln…' : '🔍 Search or switch view…') + '</div>' +
           rows.map((r) =>
@@ -9553,23 +10025,34 @@
                 '<div class="fake-list-msg">' + r.msg + '</div>' +
               '</div>' +
             '</div>'
-          ).join('');
+          ).join('') +
+          relRowHtml;
         listEl.querySelectorAll('[data-pick-skin]').forEach((row) => {
           row.addEventListener('click', () => {
-            appState.stealthSkin = row.dataset.pickSkin;
-            saveState();
+            stealthSessionOverrideSkin = row.dataset.pickSkin;
+            if (appState.stealthSkin !== 'auto') {
+              appState.stealthSkin = row.dataset.pickSkin;
+              saveState();
+            }
             listEl.classList.add('hidden');
             renderStealthSkinLayout();
             updateStealthMetaThemeColor();
-            updateFloatingPillUI();
+            if (isWorkoutRunning() && !isPaused) syncWorkoutFromWallClock();
           });
         });
+        const relRow = document.getElementById('fake-list-start-release');
+        if (relRow) {
+          relRow.addEventListener('click', () => {
+            listEl.classList.add('hidden');
+            startReleaseSession();
+          });
+        }
         listEl.classList.remove('hidden');
-        updateFloatingPillUI();
       }
 
       function enterStealthMode() {
         stealthActive = true;
+        stealthSessionOverrideSkin = null;
         const fl = document.getElementById('stealth-fake-list');
         if (fl) fl.classList.add('hidden');
         const eb = document.getElementById('stealth-effort-bar');
@@ -9577,10 +10060,8 @@
         renderStealthSkinLayout();
         updateStealthMetaThemeColor();
         document.getElementById('stealth-overlay').classList.remove('hidden');
-        if (isWorkoutRunning()) {
-          document.getElementById('player-overlay').classList.add('hidden');
-          hideEdgeRails();
-        }
+        document.getElementById('player-overlay').classList.add('hidden');
+        hideEdgeRails();
         updateDockVisibility();
       }
 
@@ -9621,7 +10102,7 @@
 
       function updateStealthLiveFrame(elapsedTotalMs, step, stepElapsed, remainingSec, overallPct) {
         if (!stealthActive) return;
-        const skin = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
+        const skin = resolveStealthSkin();
         const isDe = getLang() === 'de';
         const lvl = getInterpolatedLevel(step, stepElapsed);
         const pctInt = Math.round(lvl * 100);
@@ -9651,14 +10132,13 @@
           const pEl = document.getElementById(prefix + '-voice-pct');
           if (pEl) pEl.textContent = pctInt + ' %';
           pushStealthChatStepMessage(skin, step, currentStepIdx, false);
-          const remainingStepMsLocal = Math.max(0, step.durationMs - stepElapsed);
-          const showTypingNow = !isPaused && !step.isPulseBlock && !!nextStep && step.durationMs >= 3000 && remainingStepMsLocal <= 1500;
-          setStealthChatTyping(skin, showTypingNow);
-          const statusTxt = showTypingNow
+          syncStealthChatPreview(skin, step, currentStepIdx, stepElapsed, nextStep);
+          const statusTxt = stealthChatTypingVisible
             ? (isDe ? 'schreibt…' : 'typing…')
-            : ((isDe ? 'online · ' : 'online · ') + remainingSec + 's');
+            : ('online · ' + remainingSec + 's');
           document.getElementById('stealth-topbar-pill').textContent = statusTxt;
-          document.getElementById('chat-input-next').textContent = nextStep ? (Math.round(nextLvl * 100) + '%') : '✓';
+          const nextArrow = nextStep ? (nextLvl > lvl + 0.04 ? '↑ ' : (nextLvl < lvl - 0.04 ? '↓ ' : '')) : '';
+          document.getElementById('chat-input-next').textContent = nextStep ? ('→ ' + nextArrow + Math.round(nextLvl * 100) + '%') : '✓';
         } else if (skin === 'chart') {
           const tk = STEALTH_TICKERS[stealthWatchlistIdx] || STEALTH_TICKERS[0];
           const now = Date.now();
@@ -9736,7 +10216,13 @@
         });
         setStealthChatTyping('messenger', false);
         setStealthChatTyping('teams', false);
-        const curSkinDone = STEALTH_SKIN_ORDER.includes(appState.stealthSkin) ? appState.stealthSkin : 'teams';
+        const curSkinDone = resolveStealthSkin();
+        markStealthChatBubblesPast('messenger', null);
+        markStealthChatBubblesPast('teams', null);
+        const waPB = document.getElementById('wa-live-pulse-bubble');
+        const tmPB = document.getElementById('teams-live-pulse-bubble');
+        if (waPB) { waPB.classList.remove('chat-state-active', 'chat-state-upcoming'); waPB.classList.add('chat-state-past'); }
+        if (tmPB) { tmPB.classList.remove('chat-state-active', 'chat-state-upcoming'); tmPB.classList.add('chat-state-past'); }
         if (curSkinDone === 'messenger' || curSkinDone === 'teams') {
           const doneTag = '<span class="chat-live-val">' + (isDe ? '100 %' : '100%') + '</span>';
           const doneMsg = curSkinDone === 'teams'
@@ -9929,6 +10415,14 @@
           startReleaseSession();
         });
 
+        document.getElementById('btn-quick-random').addEventListener('click', () => {
+          startQuickRandomSession();
+        });
+
+        document.getElementById('btn-overtrain-release').addEventListener('click', () => {
+          startReleaseSession();
+        });
+
         document.getElementById('btn-offer-start-release').addEventListener('click', () => {
           startReleaseSession();
         });
@@ -10009,6 +10503,11 @@
         document.getElementById('btn-onb-finish').addEventListener('click', () => {
           if (onbSelectedLevel === 'maintenance') {
             appState.selectedMode = 'maintenance';
+            appState.unlockedLevelId = 10;
+          } else if (onbSelectedLevel === 'all') {
+            appState.selectedMode = 'level';
+            appState.selectedLevelId = 7;
+            appState.unlockedLevelId = 10;
           } else {
             appState.selectedMode = 'level';
             appState.selectedLevelId = Number(onbSelectedLevel) || 3;
@@ -10016,6 +10515,14 @@
           }
           appState.dailyGoal = onbSelectedGoal;
           closeOnboarding();
+        });
+
+        document.querySelectorAll('#onb-lang-group .onb-lang-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            appState.lang = btn.dataset.onbLang === 'de' ? 'de' : 'en';
+            saveState();
+            updateDashboard();
+          });
         });
 
         document.getElementById('btn-onb-skip').addEventListener('click', closeOnboarding);
@@ -10057,7 +10564,8 @@
             const field = btn.dataset.field;
             const delta = Number(btn.dataset.delta);
             const [min, max] = limits[field];
-            const currentVal = appState.customWorkout[field] !== undefined ? appState.customWorkout[field] : min;
+            const fallback = defaultState.customWorkout[field] !== undefined ? defaultState.customWorkout[field] : min;
+            const currentVal = appState.customWorkout[field] !== undefined ? appState.customWorkout[field] : fallback;
             appState.customWorkout[field] = Math.max(min, Math.min(max, currentVal + delta));
             renderCustomBuilder();
           });
@@ -10068,6 +10576,14 @@
           saveState();
           updateDashboard();
           closeSheet('sheet-levels');
+        });
+
+        document.getElementById('btn-save-start-custom').addEventListener('click', () => {
+          appState.selectedMode = 'custom';
+          saveState();
+          updateDashboard();
+          closeSheet('sheet-levels');
+          startWorkout();
         });
 
         document.querySelectorAll('.goal-opt').forEach((btn) => {
@@ -10093,6 +10609,7 @@
         document.querySelectorAll('#stealth-skin-group .pill-opt').forEach((btn) => {
           btn.addEventListener('click', () => {
             appState.stealthSkin = btn.dataset.skin;
+            stealthSessionOverrideSkin = null;
             saveState();
             renderSettingsSheet();
           });
@@ -10103,8 +10620,7 @@
           const fl = document.getElementById('stealth-fake-list');
           if (fl && !fl.classList.contains('hidden')) {
             fl.classList.add('hidden');
-            updateFloatingPillUI();
-          } else {
+              } else {
             openStealthFakeList();
           }
         };
@@ -10143,27 +10659,6 @@
           });
         }
 
-        // v36/v37: Omnipresent Floating Control Pill (‹ ▶ ›)
-        bindTapAndHold(
-          document.getElementById('pill-btn-prev'),
-          450,
-          () => stepViewPill(-1),
-          () => { if (stealthActive) exitStealthMode(); }
-        );
-        const pillPlayBtn = document.getElementById('pill-btn-play');
-        if (pillPlayBtn) {
-          pillPlayBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleStealthWorkout();
-          });
-        }
-        const pillNextBtn = document.getElementById('pill-btn-next');
-        if (pillNextBtn) {
-          pillNextBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            stepViewPill(1);
-          });
-        }
 
         // Unified Top-Right Master Play/Pause (Tap) + Long-Press Reset (Hold 700ms) across ALL 5 skins
         bindTapAndHold(
@@ -10209,12 +10704,31 @@
           scheduleStealthNameSave();
         });
 
+        [0, 1, 2].forEach((idx) => {
+          const inp = document.getElementById('rem-time-' + idx);
+          if (inp) {
+            inp.addEventListener('change', (e) => {
+              if (!Array.isArray(appState.reminderTimes) || appState.reminderTimes.length !== 3) {
+                appState.reminderTimes = ['09:00', '14:00', '19:00'];
+              }
+              appState.reminderTimes[idx] = e.target.value || '';
+              saveState();
+            });
+          }
+        });
+
         document.getElementById('btn-export-ics').addEventListener('click', () => {
           const isDe = getLang() === 'de';
           const dtStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
           const d = new Date();
           const ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-          const slots = ['090000', '140000', '190000'];
+          const rawTimes = [0, 1, 2]
+            .map((i) => {
+              const el = document.getElementById('rem-time-' + i);
+              return el ? (el.value || '').trim() : '';
+            })
+            .filter((v) => /^\d{2}:\d{2}$/.test(v));
+          const slots = (rawTimes.length ? rawTimes : ['09:00', '14:00', '19:00']).map((v) => v.replace(':', '') + '00');
           const summary = isDe ? 'Fokus-Pause (2 Min.)' : 'Focus Break (2 min)';
           const crlf = String.fromCharCode(13, 10);
           const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Vorn//Focus//EN'];
@@ -10252,14 +10766,32 @@
         });
 
         document.getElementById('btn-mkt-toggle').addEventListener('click', toggleStealthWorkout);
-        document.getElementById('btn-mkt-1d').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-mkt-buy').addEventListener('click', toggleStealthWorkout);
-        document.getElementById('btn-mkt-max').addEventListener('click', () => {
-          if (isWorkoutRunning() && isPaused) {
-            stopWorkout();
-            initStealthChartBaseline();
-            updateStealthIdleUI();
-          }
+        document.getElementById('btn-mkt-sell').addEventListener('click', (e) => {
+          const b = e.currentTarget;
+          const isDe = getLang() === 'de';
+          const active = b.dataset.saved === '1';
+          b.dataset.saved = active ? '0' : '1';
+          b.textContent = active ? (isDe ? 'Sparplan' : 'Recurring') : (isDe ? 'Sparplan ✓' : 'Recurring ✓');
+        });
+        document.querySelectorAll('#mkt-tabs .mkt-tab').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const tf = tab.dataset.mktTf;
+            document.querySelectorAll('#mkt-tabs .mkt-tab').forEach((tEl) => tEl.classList.toggle('active', tEl === tab));
+            if (tf === '1d') {
+              toggleStealthWorkout();
+            } else if (tf === 'max') {
+              if (isWorkoutRunning() && isPaused) {
+                stopWorkout();
+                initStealthChartBaseline();
+                updateStealthIdleUI();
+              } else if (!isWorkoutRunning()) {
+                initStealthChartBaseline();
+              }
+            } else if (!isWorkoutRunning()) {
+              initStealthChartBaseline();
+            }
+          });
         });
         document.querySelectorAll('#mkt-watchlist .mkt-wl-row').forEach((row) => {
           row.addEventListener('click', () => {
@@ -10295,6 +10827,12 @@
         document.getElementById('btn-reader-toggle').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-reader-bm').addEventListener('click', toggleStealthWorkout);
         document.getElementById('btn-chat-toggle').addEventListener('click', toggleStealthWorkout);
+        document.getElementById('chat-input-fake').addEventListener('click', () => {
+          const curSkin = resolveStealthSkin();
+          if (curSkin === 'messenger' || curSkin === 'teams') {
+            appendStealthOutgoingReply(curSkin);
+          }
+        });
 
         // Unified Horizontal Swipe Navigation:
         // - In Stealth: Swipe Right -> Standard View
@@ -10420,10 +10958,22 @@
 
         document.getElementById('btn-player-close').addEventListener('click', stopWorkout);
         document.getElementById('btn-complete-done').addEventListener('click', stopWorkout);
+        document.getElementById('btn-complete-repeat').addEventListener('click', () => {
+          activeReleaseSession = false;
+          if (lastCompletedQuickLevelId) {
+            activeQuickLevelId = lastCompletedQuickLevelId;
+          }
+          startWorkout();
+        });
         document.getElementById('btn-complete-backup').addEventListener('click', exportBackupFile);
 
         document.getElementById('btn-player-pause').addEventListener('click', () => togglePlayerPause(false));
-        document.getElementById('btn-player-skip').addEventListener('click', skipCurrentStep);
+        bindTapAndHold(
+          document.getElementById('btn-player-skip'),
+          550,
+          () => skipCurrentStep(),
+          () => skipToPulseBlock()
+        );
 
         document.getElementById('btn-player-mute').addEventListener('click', () => {
           playerMuted = !playerMuted;
