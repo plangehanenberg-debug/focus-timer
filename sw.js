@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vorn-v47';
+const CACHE_NAME = 'vorn-v49';
 const ASSETS = [
   './',
   './index.html',
